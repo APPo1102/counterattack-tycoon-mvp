@@ -1,0 +1,209 @@
+import { create } from 'zustand';
+import { persist } from 'zustand/middleware';
+
+export const INITIAL_BUSINESSES = [
+  { id: 'cafe', name: '星河咖啡館', desc: '隱於鬧市的秘密據點', level: 1, baseCost: 100, baseIncome: 3 },
+  { id: 'tech', name: '星河科技', desc: '掌握核心演算法的新創', level: 0, baseCost: 1200, baseIncome: 22 },
+  { id: 'holdings', name: '星河控股', desc: '橫跨江城的資本巨鱷', level: 0, baseCost: 12000, baseIncome: 180 },
+];
+
+export const ROUTE_PROFILES = {
+  male: { protagonist: '林辰', partner: '沈清歡', partnerTitle: '新銳策展總監', pronoun: '他' },
+  female: { protagonist: '林汐', partner: '顧沉舟', partnerTitle: '獨立建築設計總監', pronoun: '她' },
+};
+
+export function getUpgradeCost(biz) {
+  return Math.floor(biz.baseCost * Math.pow(1.45, biz.level));
+}
+
+export function calcIncomePerSec(businesses, storyMultiplier, bondLevel, reincarnationBonus) {
+  const base = businesses.reduce((sum, b) => sum + b.level * b.baseIncome, 0);
+  const bondMult = 1 + bondLevel * 0.005;
+  return Math.max(1, Math.floor(base * storyMultiplier * bondMult * reincarnationBonus));
+}
+
+export const useGameStore = create(
+  persist(
+    (set, get) => ({
+      hasSeenIntro: false,
+      route: 'male',
+      artStyle: '3d_anime',
+      storyDisplayMode: 'cinema',
+      reincarnationCount: 1,
+      reincarnationBonus: 1,
+      startingWealthBonus: 0,
+      wealth: 150,
+      storyMultiplier: 1,
+      bondLevel: 10,
+      businesses: INITIAL_BUSINESSES,
+      lastSavedAt: Date.now(),
+      pendingOfflineEarnings: 0,
+      viewMode: 'IDLE',
+      currentEpisodeIndex: 0,
+      currentNodeId: null,
+      isTempCardActive: false,
+      completedEpisodes: [],
+      lastEpisodeResult: null,
+      analytics: [],
+
+      trackEvent: (eventName, payload = {}) => {
+        const entry = {
+          id: `${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+          event: eventName,
+          time: new Date().toLocaleTimeString(),
+          ...payload,
+        };
+        set((state) => ({ analytics: [entry, ...state.analytics].slice(0, 80) }));
+      },
+
+      completeIntro: (selectedRoute) => {
+        set({ hasSeenIntro: true, route: selectedRoute || get().route });
+        get().trackEvent('intro_completed', { route: selectedRoute || get().route });
+      },
+
+      setRoute: (route) => set({ route }),
+      setArtStyle: (artStyle) => set({ artStyle }),
+      setStoryDisplayMode: (storyDisplayMode) => set({ storyDisplayMode }),
+
+      tick: () => {
+        const state = get();
+        const inc = calcIncomePerSec(state.businesses, state.storyMultiplier, state.bondLevel, state.reincarnationBonus);
+        set({ wealth: state.wealth + inc, lastSavedAt: Date.now() });
+      },
+
+      checkOfflineEarnings: () => {
+        const state = get();
+        const now = Date.now();
+        const diffSec = Math.floor((now - state.lastSavedAt) / 1000);
+        if (diffSec >= 15) {
+          const cappedSec = Math.min(diffSec, 4 * 3600);
+          const inc = calcIncomePerSec(state.businesses, state.storyMultiplier, state.bondLevel, state.reincarnationBonus);
+          set({ pendingOfflineEarnings: cappedSec * inc, lastSavedAt: now });
+        }
+      },
+
+      claimOfflineEarnings: () => {
+        const { pendingOfflineEarnings, wealth } = get();
+        if (pendingOfflineEarnings > 0) {
+          set({ wealth: wealth + pendingOfflineEarnings, pendingOfflineEarnings: 0 });
+          get().trackEvent('offline_claimed', { amount: pendingOfflineEarnings });
+        }
+      },
+
+      upgradeBusiness: (id) => {
+        const state = get();
+        const target = state.businesses.find((b) => b.id === id);
+        if (!target) return;
+        const cost = getUpgradeCost(target);
+        if (state.wealth < cost) return;
+        set({
+          wealth: state.wealth - cost,
+          businesses: state.businesses.map((b) => (b.id === id ? { ...b, level: b.level + 1 } : b)),
+        });
+        get().trackEvent('business_upgraded', { id, newLevel: target.level + 1 });
+      },
+
+      enterStory: (episodeId, firstNodeId) => {
+        const state = get();
+        set({ viewMode: 'STORY', currentNodeId: state.currentNodeId || firstNodeId });
+        get().trackEvent('episode_start', { episodeId, resumed: Boolean(state.currentNodeId) });
+      },
+
+      setCurrentNodeId: (nodeId) => set({ currentNodeId: nodeId }),
+
+      addBond: (amount, choiceId) => {
+        set((state) => ({ bondLevel: state.bondLevel + amount }));
+        get().trackEvent('bond_choice_selected', { choiceId, amount });
+      },
+
+      // Keeps currentNodeId so the player resumes right at the choice gate.
+      retreatToIdle: (episodeId) => {
+        set({ viewMode: 'IDLE' });
+        get().trackEvent('retreat_to_idle', { episodeId, nodeId: get().currentNodeId });
+      },
+
+      activateTempCard: (episodeId) => {
+        set({ isTempCardActive: true });
+        get().trackEvent('ad_completed_temp_card', { episodeId });
+      },
+
+      finishEpisode: (episode, slapStyle) => {
+        const state = get();
+        const alreadyDone = state.completedEpisodes.includes(episode.id);
+        const newMult = alreadyDone
+          ? state.storyMultiplier
+          : Number((state.storyMultiplier + episode.rewardMultiplier).toFixed(2));
+        const bonusWealth = alreadyDone ? Math.floor(episode.rewardWealth * 0.25) : episode.rewardWealth;
+        set({
+          wealth: state.wealth + bonusWealth,
+          storyMultiplier: newMult,
+          completedEpisodes: alreadyDone ? state.completedEpisodes : [...state.completedEpisodes, episode.id],
+          lastEpisodeResult: {
+            title: episode.title,
+            slapStyle,
+            rewardMultiplier: alreadyDone ? 0 : episode.rewardMultiplier,
+            rewardWealth: bonusWealth,
+          },
+        });
+        get().trackEvent('episode_completed', { episodeId: episode.id, slapStyle });
+      },
+
+      closeEpisodeResult: (totalEpisodes) => {
+        const state = get();
+        set({
+          viewMode: 'IDLE',
+          currentEpisodeIndex: Math.min(state.currentEpisodeIndex + 1, totalEpisodes - 1),
+          currentNodeId: null,
+          isTempCardActive: false,
+          lastEpisodeResult: null,
+        });
+      },
+
+      triggerReincarnation: () => {
+        const state = get();
+        const nextCount = state.reincarnationCount + 1;
+        const addedBonus = Number((Math.log10(Math.max(100, state.wealth)) * 0.25).toFixed(2));
+        const nextBonus = Number((state.reincarnationBonus + addedBonus).toFixed(2));
+        const nextStartWealth = Math.floor(150 + state.wealth * 0.08);
+        set({
+          reincarnationCount: nextCount,
+          reincarnationBonus: nextBonus,
+          startingWealthBonus: nextStartWealth,
+          wealth: nextStartWealth,
+          storyMultiplier: 1,
+          businesses: INITIAL_BUSINESSES,
+          viewMode: 'IDLE',
+          currentEpisodeIndex: 0,
+          currentNodeId: null,
+          isTempCardActive: false,
+          completedEpisodes: [],
+          lastEpisodeResult: null,
+        });
+        get().trackEvent('reincarnation_triggered', { world: nextCount, nextBonus, nextStartWealth });
+      },
+
+      resetAllData: () => {
+        set({
+          hasSeenIntro: false,
+          reincarnationCount: 1,
+          reincarnationBonus: 1,
+          startingWealthBonus: 0,
+          wealth: 150,
+          storyMultiplier: 1,
+          bondLevel: 10,
+          businesses: INITIAL_BUSINESSES,
+          lastSavedAt: Date.now(),
+          pendingOfflineEarnings: 0,
+          viewMode: 'IDLE',
+          currentEpisodeIndex: 0,
+          currentNodeId: null,
+          isTempCardActive: false,
+          completedEpisodes: [],
+          lastEpisodeResult: null,
+          analytics: [],
+        });
+      },
+    }),
+    { name: 'counterattack-tycoon-mvp-storage' }
+  )
+);

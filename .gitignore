@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.claude/
+
+# raw assets already copied into public/images
+*.zip
+Gemini_Generated_Image_*.jpeg
+gemini-code-*.py

@@ -1,0 +1,119 @@
+[
+  {
+    "id": "ep01",
+    "episodeNumber": 1,
+    "title": "同學會上的善意與暗流",
+    "subtitle": "EP01 · 雲頂私宴廳",
+    "nextHint": "明天陪{partner}前往「星輝豪車展廳」討回被扣的尾款",
+    "rewardMultiplier": 0.25,
+    "rewardWealth": 800,
+    "nodes": [
+      { "id": "ep01_n1", "shotId": "ep01_banquet_mock", "speaker": "趙少", "speakerRole": "villain", "emotion": "smug", "text": "喲，這不是咱們當年的學霸{protagonist}嗎？怎麼穿得跟外送員一樣就敢來雲頂私宴？今晚這桌酒水十萬，你刷得起嗎？", "next": "ep01_n2" },
+      { "id": "ep01_n2", "shotId": "ep01_partner_help", "speaker": "{partner}", "speakerRole": "partner", "emotion": "determined", "text": "趙少，別太過分了！這張卡裡是我公司最後的週轉金，{protagonist}那份我替{pronoun}付！我們走！", "next": "ep01_mid_choice" },
+      {
+        "id": "ep01_mid_choice",
+        "type": "bond_choice",
+        "prompt": "{partner}明明自己公司資金吃緊，卻毫不猶豫替你出頭。你要如何回應這份善意？",
+        "options": [
+          { "id": "ep01_bond_1", "label": "輕按住{partner}的手：「把卡收好，今晚的帳不需要你扛。」", "bondGain": 15, "next": "ep01_n3_warm" },
+          { "id": "ep01_bond_2", "label": "低聲承諾：「這份人情我記下了，明天起沒人敢動你的公司。」", "bondGain": 20, "next": "ep01_n3_vow" }
+        ]
+      },
+      { "id": "ep01_n3_warm", "shotId": "ep01_partner_blush", "speaker": "{partner}", "speakerRole": "partner", "emotion": "touched", "text": "{protagonist}……你眼神怎麼突然變了？可是趙少手裡捏著我們明天的尾款合約啊！", "next": "ep01_n4" },
+      { "id": "ep01_n3_vow", "shotId": "ep01_partner_blush", "speaker": "{partner}", "speakerRole": "partner", "emotion": "touched", "text": "你這傢伙還是老樣子愛逞強……不過聽你這麼說，我心裡竟然莫名踏實了。", "next": "ep01_n4" },
+      { "id": "ep01_n4", "shotId": "ep01_zhao_threat", "speaker": "趙少", "speakerRole": "villain", "emotion": "smug", "text": "哈哈哈哈！還英雄救美呢？{partner}，你明天星輝車展的兩百萬尾款別想要了！除非你們兩個現在跪下來求我！", "next": "ep01_choice" },
+      {
+        "id": "ep01_choice",
+        "type": "slap_choice",
+        "prompt": "趙少當眾拿{partner}的生計威脅你，輪迴系統提示：請選擇你的反擊層級！",
+        "options": [
+          { "tier": 1, "style": "保底智取流", "label": "冷笑拿出手機錄音：「剛才威脅毀約的話全錄下來了，等著收律師函吧。」", "reqWealth": 0, "next": "ep01_res_t1" },
+          { "tier": 2, "style": "財力碾壓流", "label": "直接刷卡包下整層雲頂私宴，並當場轉給{partner}雙倍週轉金。", "reqWealth": 500, "next": "ep01_res_t2" },
+          { "tier": 3, "style": "核彈級打臉", "label": "亮出星河黑卡，一通電話收購雲頂酒店，直接將趙少列入全城黑名單！", "reqWealth": 1500, "next": "ep01_res_t3" }
+        ]
+      },
+      { "id": "ep01_res_t1", "shotId": "ep01_zhao_shock", "speaker": "趙少", "speakerRole": "villain", "emotion": "shocked", "text": "你、你竟然敢陰我？！算你狠！明天星輝豪車展廳咱們走著瞧！", "next": "ep01_end" },
+      { "id": "ep01_res_t2", "shotId": "ep01_slap_wealth", "speaker": "趙少", "speakerRole": "villain", "emotion": "shocked", "text": "怎麼可能……你隨手就轉出這麼多錢？！這卡絕對是偷來的！明天在星輝展廳我一定要拆穿你！", "next": "ep01_end" },
+      { "id": "ep01_res_t3", "shotId": "ep01_slap_nuke", "speaker": "酒店總經理", "speakerRole": "npc", "emotion": "flatter", "text": "原來是新任大股東{protagonist}總駕到！保安，立刻把趙先生請出去，永久拉黑！", "next": "ep01_end" },
+      { "id": "ep01_end", "shotId": "ep01_epilogue", "speaker": "{partner}", "speakerRole": "partner", "emotion": "amazed", "text": "剛才真的太解氣了……不過明天星輝展廳的王經理是趙少的表哥，我們得做好準備。", "next": null }
+    ]
+  },
+  {
+    "id": "ep02",
+    "episodeNumber": 2,
+    "title": "豪車展廳的圍剿與反殺",
+    "subtitle": "EP02 · 星輝超跑旗艦館",
+    "nextHint": "趙少搬出蘇家勢力，今晚「蘇家晚宴」將迎來最終攤牌",
+    "rewardMultiplier": 0.4,
+    "rewardWealth": 3500,
+    "nodes": [
+      { "id": "ep02_n1", "shotId": "ep02_showroom_mock", "speaker": "王經理", "speakerRole": "villain", "emotion": "smug", "text": "哎喲，這不是昨晚得罪我表弟的窮酸鬼嗎？這台限量超跑的輪框都比你一年薪水貴，別摸髒了！", "next": "ep02_n2" },
+      { "id": "ep02_n2", "shotId": "ep02_partner_argue", "speaker": "{partner}", "speakerRole": "partner", "emotion": "angry", "text": "王經理，我們今天是按合約來結清布展尾款的，請你不要針對{protagonist}！", "next": "ep02_mid_choice" },
+      {
+        "id": "ep02_mid_choice",
+        "type": "bond_choice",
+        "prompt": "王經理當眾撕毀收據並嘲諷{partner}，你決定先怎麼護短？",
+        "options": [
+          { "id": "ep02_bond_1", "label": "將{partner}拉到身後：「以後談判這種髒活，交給我來。」", "bondGain": 20, "next": "ep02_n3_protect" },
+          { "id": "ep02_bond_2", "label": "笑著遞上黑咖啡：「別氣壞身子，坐著看我怎麼讓他跪著補簽。」", "bondGain": 25, "next": "ep02_n3_calm" }
+        ]
+      },
+      { "id": "ep02_n3_protect", "shotId": "ep02_partner_trust", "speaker": "{partner}", "speakerRole": "partner", "emotion": "touched", "text": "看著你的背影，我突然覺得……你身上藏著一個連我都想像不到的秘密。", "next": "ep02_n4" },
+      { "id": "ep02_n3_calm", "shotId": "ep02_partner_trust", "speaker": "{partner}", "speakerRole": "partner", "emotion": "touched", "text": "好，我信你一次！我倒要看看你還有多少底牌沒亮出來。", "next": "ep02_n4" },
+      { "id": "ep02_n4", "shotId": "ep02_wang_arrogant", "speaker": "王經理", "speakerRole": "villain", "emotion": "smug", "text": "吹什麼牛呢？這間展廳背後是蘇家撐腰！你今天要是買得起這裡任何一台車，我當場把尾款雙倍奉還！", "next": "ep02_choice" },
+      {
+        "id": "ep02_choice",
+        "type": "slap_choice",
+        "prompt": "王經理把話說死了，全場銷售都在看笑話！選擇你的反擊：",
+        "options": [
+          { "tier": 1, "style": "保底智取流", "label": "現場連線市場監管與品牌客服投訴，逼迫展廳立刻按合約結清尾款。", "reqWealth": 0, "next": "ep02_res_t1" },
+          { "tier": 2, "style": "財力碾壓流", "label": "直接刷卡買下鎮店限量超跑，鑰匙隨手拋給{partner}當代步車！", "reqWealth": 8000, "next": "ep02_res_t2" },
+          { "tier": 3, "style": "核彈級打臉", "label": "全款買下展廳全部十台超跑，並通知亞太總裁現場開除王經理！", "reqWealth": 25000, "next": "ep02_res_t3" }
+        ]
+      },
+      { "id": "ep02_res_t1", "shotId": "ep02_wang_defeat", "speaker": "王經理", "speakerRole": "villain", "emotion": "defeated", "text": "可惡……尾款給你就是了！但蘇家今晚的晚宴可不會這麼輕易放過你們！", "next": "ep02_end" },
+      { "id": "ep02_res_t2", "shotId": "ep02_slap_car", "speaker": "王經理", "speakerRole": "villain", "emotion": "shocked", "text": "刷、刷過了？！三千萬的車說買就買？！我立刻雙倍結清尾款，求您高抬貴手！", "next": "ep02_end" },
+      { "id": "ep02_res_t3", "shotId": "ep02_slap_nuke", "speaker": "亞太區總裁", "speakerRole": "npc", "emotion": "flatter", "text": "{protagonist}總，這十台車的產權已全數過戶給您與{partner}！王經理即刻開除並永不錄用！", "next": "ep02_end" },
+      { "id": "ep02_end", "shotId": "ep02_epilogue", "speaker": "秦秘書", "speakerRole": "npc", "emotion": "calm", "text": "{protagonist}總，趙少已向蘇家告狀，蘇家剛剛發來晚宴最後通牒——他們還不知道，蘇氏集團最大的債主正是您。", "next": null }
+    ]
+  },
+  {
+    "id": "ep03",
+    "episodeNumber": 3,
+    "title": "蘇家晚宴的終局翻盤",
+    "subtitle": "EP03 · 蘇氏莊園宴會廳",
+    "nextHint": "本世主線已稱霸！可隨時啟動「輪迴轉世」帶著永久加成進入下一世",
+    "rewardMultiplier": 0.6,
+    "rewardWealth": 15000,
+    "nodes": [
+      { "id": "ep03_n1", "shotId": "ep03_gala_entrance", "speaker": "蘇家代表", "speakerRole": "villain", "emotion": "smug", "text": "{protagonist}，別以為暴發戶賺了點小錢就能在江城橫著走！今天當著全城名流的面，我要正式封殺你跟{partner}的公司！", "next": "ep03_n2" },
+      { "id": "ep03_n2", "shotId": "ep03_partner_stand", "speaker": "{partner}", "speakerRole": "partner", "emotion": "determined", "text": "蘇家真是好大的威風！不管今晚結果如何，我都站在{protagonist}這邊，絕不低頭！", "next": "ep03_mid_choice" },
+      {
+        "id": "ep03_mid_choice",
+        "type": "bond_choice",
+        "prompt": "面對全場名流與蘇家的施壓，{partner}依然堅定與你並肩。在攤牌前，你想對{partner}說什麼？",
+        "options": [
+          { "id": "ep03_bond_1", "label": "微笑牽起{partner}的手：「謝謝你當初拉我一把，現在換我給你整個江城。」", "bondGain": 30, "next": "ep03_n3_romance" },
+          { "id": "ep03_bond_2", "label": "替{partner}整理衣領：「站穩了，接下來這一幕，會成為全城的傳說。」", "bondGain": 30, "next": "ep03_n3_epic" }
+        ]
+      },
+      { "id": "ep03_n3_romance", "shotId": "ep03_partner_smile", "speaker": "{partner}", "speakerRole": "partner", "emotion": "touched", "text": "原來從同學會那天起，你就一直在為我兜底……好，今晚我們一起掀翻這裡！", "next": "ep03_n4" },
+      { "id": "ep03_n3_epic", "shotId": "ep03_partner_smile", "speaker": "{partner}", "speakerRole": "partner", "emotion": "touched", "text": "這才是真正的你吧？星河財團幕後的那位大人物——我就知道我沒看錯人！", "next": "ep03_n4" },
+      { "id": "ep03_n4", "shotId": "ep03_su_mock", "speaker": "蘇家代表", "speakerRole": "villain", "emotion": "smug", "text": "裝神弄鬼！今晚星河財團的新任總裁即將蒞臨，等總裁一到，你們連跪的資格都沒有！", "next": "ep03_choice" },
+      {
+        "id": "ep03_choice",
+        "type": "slap_choice",
+        "prompt": "終局攤牌時刻！全場名流屏息以待，請選擇你的終極打臉方式：",
+        "options": [
+          { "tier": 1, "style": "保底智取流", "label": "出示蘇氏集團違規財務證據，讓銀行代表當場凍結蘇家授信額度。", "reqWealth": 0, "next": "ep03_res_t1" },
+          { "tier": 2, "style": "財力碾壓流", "label": "亮出蘇氏集團 51% 股權轉讓書，當場宣布接管蘇家所有核心業務！", "reqWealth": 60000, "next": "ep03_res_t2" },
+          { "tier": 3, "style": "核彈級打臉", "label": "秦秘書率百名高管齊聲躬身：「恭迎星河財團總裁{protagonist}駕臨！」全場名流集體起立敬酒！", "reqWealth": 150000, "next": "ep03_res_t3" }
+        ]
+      },
+      { "id": "ep03_res_t1", "shotId": "ep03_su_collapse", "speaker": "蘇家代表", "speakerRole": "villain", "emotion": "defeated", "text": "不、不可能！銀行怎麼會突然抽銀根？！蘇家完了……徹底完了！", "next": "ep03_end" },
+      { "id": "ep03_res_t2", "shotId": "ep03_slap_shares", "speaker": "蘇家代表", "speakerRole": "villain", "emotion": "shocked", "text": "51% 股權全在你手裡？！從今天起蘇家竟然改姓了……我求您留條活路！", "next": "ep03_end" },
+      { "id": "ep03_res_t3", "shotId": "ep03_slap_nuke", "speaker": "蘇家代表", "speakerRole": "villain", "emotion": "defeated", "text": "您、您就是星河財團的神秘總裁？！我有眼不識泰山！趙少，都是你害死蘇家了！", "next": "ep03_end" },
+      { "id": "ep03_end", "shotId": "ep03_finale", "speaker": "{partner}", "speakerRole": "partner", "emotion": "amazed", "text": "塵埃落定了。不管下一個世界在等著我們什麼，只要跟你並肩，我都無所畏懼。", "next": null }
+    ]
+  }
+]
