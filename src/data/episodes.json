@@ -853,7 +853,7 @@
       {
         "id": "w03_entertainment_n0",
         "renderMode": "layered",
-        "bgId": "bg_banquet_hall",
+        "bgId": "bg_w03_entertainment",
         "characterId": "snob_rich",
         "emotion": "smug",
         "speaker": "旁白",
@@ -864,7 +864,7 @@
       {
         "id": "w03_entertainment_n1",
         "renderMode": "layered",
-        "bgId": "bg_banquet_hall",
+        "bgId": "bg_w03_entertainment",
         "characterId": "snob_rich",
         "emotion": "smug",
         "speaker": "流量小生",
@@ -875,7 +875,7 @@
       {
         "id": "w03_entertainment_n2",
         "renderMode": "layered",
-        "bgId": "bg_banquet_hall",
+        "bgId": "bg_w03_entertainment",
         "characterId": "partner",
         "emotion": "determined",
         "speaker": "{partner}",
@@ -916,7 +916,7 @@
       {
         "id": "w03_entertainment_res_t1",
         "renderMode": "layered",
-        "bgId": "bg_banquet_hall",
+        "bgId": "bg_w03_entertainment",
         "characterId": "snob_rich",
         "emotion": "defeated",
         "speaker": "流量小生",
@@ -927,7 +927,7 @@
       {
         "id": "w03_entertainment_res_t2",
         "renderMode": "layered",
-        "bgId": "bg_banquet_hall",
+        "bgId": "bg_w03_entertainment",
         "characterId": "snob_rich",
         "emotion": "shocked",
         "speaker": "流量小生",
@@ -937,19 +937,18 @@
       },
       {
         "id": "w03_entertainment_res_t3",
-        "renderMode": "layered",
-        "bgId": "bg_banquet_hall",
-        "characterId": "vip_boss",
-        "emotion": "respectful",
-        "speaker": "界域大人物",
+        "renderMode": "cg",
+        "shotId": "w03_entertainment_ep01_slap_nuke",
+        "speaker": "影業集團董事長",
         "speakerRole": "npc",
+        "emotion": "respectful",
         "text": "恭迎{protagonist}大駕光臨！流量小生有眼無珠，即刻起全界封殺，所有資源雙手奉上！",
         "next": "w03_entertainment_end"
       },
       {
         "id": "w03_entertainment_end",
         "renderMode": "layered",
-        "bgId": "bg_banquet_hall",
+        "bgId": "bg_w03_entertainment",
         "characterId": "partner",
         "emotion": "amazed",
         "speaker": "{partner}",
@@ -957,7 +956,8 @@
         "text": "太痛快了！帶著前世累積的星光熱度降臨這個世界，簡直像開了掛一樣！",
         "next": null
       }
-    ]
+    ],
+    "cgAssetId": "w03_entertainment_ep01_slap_nuke"
   },
   {
     "worldId": "w04_ancient_merchant",
@@ -1448,7 +1448,7 @@
       {
         "id": "w08_esports_n0",
         "renderMode": "layered",
-        "bgId": "bg_supercar_showroom",
+        "bgId": "bg_w08_esports",
         "characterId": "snob_rich",
         "emotion": "smug",
         "speaker": "旁白",
@@ -1459,7 +1459,7 @@
       {
         "id": "w08_esports_n1",
         "renderMode": "layered",
-        "bgId": "bg_supercar_showroom",
+        "bgId": "bg_w08_esports",
         "characterId": "snob_rich",
         "emotion": "smug",
         "speaker": "叛徒隊長",
@@ -1470,7 +1470,7 @@
       {
         "id": "w08_esports_n2",
         "renderMode": "layered",
-        "bgId": "bg_supercar_showroom",
+        "bgId": "bg_w08_esports",
         "characterId": "partner",
         "emotion": "determined",
         "speaker": "{partner}",
@@ -1511,7 +1511,7 @@
       {
         "id": "w08_esports_res_t1",
         "renderMode": "layered",
-        "bgId": "bg_supercar_showroom",
+        "bgId": "bg_w08_esports",
         "characterId": "snob_rich",
         "emotion": "defeated",
         "speaker": "叛徒隊長",
@@ -1522,7 +1522,7 @@
       {
         "id": "w08_esports_res_t2",
         "renderMode": "layered",
-        "bgId": "bg_supercar_showroom",
+        "bgId": "bg_w08_esports",
         "characterId": "snob_rich",
         "emotion": "shocked",
         "speaker": "叛徒隊長",
@@ -1532,19 +1532,18 @@
       },
       {
         "id": "w08_esports_res_t3",
-        "renderMode": "layered",
-        "bgId": "bg_supercar_showroom",
-        "characterId": "vip_boss",
-        "emotion": "respectful",
-        "speaker": "界域大人物",
+        "renderMode": "cg",
+        "shotId": "w08_esports_ep01_slap_nuke",
+        "speaker": "世界電競聯盟主席",
         "speakerRole": "npc",
+        "emotion": "respectful",
         "text": "恭迎{protagonist}大駕光臨！叛徒隊長有眼無珠，即刻起全界封殺，所有資源雙手奉上！",
         "next": "w08_esports_end"
       },
       {
         "id": "w08_esports_end",
         "renderMode": "layered",
-        "bgId": "bg_supercar_showroom",
+        "bgId": "bg_w08_esports",
         "characterId": "partner",
         "emotion": "amazed",
         "speaker": "{partner}",
@@ -1552,7 +1551,8 @@
         "text": "太痛快了！帶著前世累積的戰隊聲望降臨這個世界，簡直像開了掛一樣！",
         "next": null
       }
-    ]
+    ],
+    "cgAssetId": "w08_esports_ep01_slap_nuke"
   },
   {
     "worldId": "w09_campus_genius",
@@ -1567,7 +1567,7 @@
       {
         "id": "w09_campus_genius_n0",
         "renderMode": "layered",
-        "bgId": "bg_auction_house",
+        "bgId": "bg_w09_campus_genius",
         "characterId": "wang",
         "emotion": "smug",
         "speaker": "旁白",
@@ -1578,7 +1578,7 @@
       {
         "id": "w09_campus_genius_n1",
         "renderMode": "layered",
-        "bgId": "bg_auction_house",
+        "bgId": "bg_w09_campus_genius",
         "characterId": "wang",
         "emotion": "smug",
         "speaker": "勢利教務主任",
@@ -1589,7 +1589,7 @@
       {
         "id": "w09_campus_genius_n2",
         "renderMode": "layered",
-        "bgId": "bg_auction_house",
+        "bgId": "bg_w09_campus_genius",
         "characterId": "partner",
         "emotion": "determined",
         "speaker": "{partner}",
@@ -1630,7 +1630,7 @@
       {
         "id": "w09_campus_genius_res_t1",
         "renderMode": "layered",
-        "bgId": "bg_auction_house",
+        "bgId": "bg_w09_campus_genius",
         "characterId": "wang",
         "emotion": "defeated",
         "speaker": "勢利教務主任",
@@ -1641,7 +1641,7 @@
       {
         "id": "w09_campus_genius_res_t2",
         "renderMode": "layered",
-        "bgId": "bg_auction_house",
+        "bgId": "bg_w09_campus_genius",
         "characterId": "wang",
         "emotion": "shocked",
         "speaker": "勢利教務主任",
@@ -1651,19 +1651,18 @@
       },
       {
         "id": "w09_campus_genius_res_t3",
-        "renderMode": "layered",
-        "bgId": "bg_auction_house",
-        "characterId": "vip_boss",
-        "emotion": "respectful",
-        "speaker": "界域大人物",
+        "renderMode": "cg",
+        "shotId": "w09_campus_genius_ep01_slap_nuke",
+        "speaker": "頂尖大學校長",
         "speakerRole": "npc",
+        "emotion": "respectful",
         "text": "恭迎{protagonist}大駕光臨！勢利教務主任有眼無珠，即刻起全界封殺，所有資源雙手奉上！",
         "next": "w09_campus_genius_end"
       },
       {
         "id": "w09_campus_genius_end",
         "renderMode": "layered",
-        "bgId": "bg_auction_house",
+        "bgId": "bg_w09_campus_genius",
         "characterId": "partner",
         "emotion": "amazed",
         "speaker": "{partner}",
@@ -1671,7 +1670,8 @@
         "text": "太痛快了！帶著前世累積的學霸積分降臨這個世界，簡直像開了掛一樣！",
         "next": null
       }
-    ]
+    ],
+    "cgAssetId": "w09_campus_genius_ep01_slap_nuke"
   },
   {
     "worldId": "w10_culinary_god",
@@ -1686,7 +1686,7 @@
       {
         "id": "w10_culinary_god_n0",
         "renderMode": "layered",
-        "bgId": "bg_banquet_hall",
+        "bgId": "bg_w10_culinary_god",
         "characterId": "snob_staff",
         "emotion": "smug",
         "speaker": "旁白",
@@ -1697,7 +1697,7 @@
       {
         "id": "w10_culinary_god_n1",
         "renderMode": "layered",
-        "bgId": "bg_banquet_hall",
+        "bgId": "bg_w10_culinary_god",
         "characterId": "snob_staff",
         "emotion": "smug",
         "speaker": "傲慢美食家",
@@ -1708,7 +1708,7 @@
       {
         "id": "w10_culinary_god_n2",
         "renderMode": "layered",
-        "bgId": "bg_banquet_hall",
+        "bgId": "bg_w10_culinary_god",
         "characterId": "partner",
         "emotion": "determined",
         "speaker": "{partner}",
@@ -1749,7 +1749,7 @@
       {
         "id": "w10_culinary_god_res_t1",
         "renderMode": "layered",
-        "bgId": "bg_banquet_hall",
+        "bgId": "bg_w10_culinary_god",
         "characterId": "snob_staff",
         "emotion": "defeated",
         "speaker": "傲慢美食家",
@@ -1760,7 +1760,7 @@
       {
         "id": "w10_culinary_god_res_t2",
         "renderMode": "layered",
-        "bgId": "bg_banquet_hall",
+        "bgId": "bg_w10_culinary_god",
         "characterId": "snob_staff",
         "emotion": "shocked",
         "speaker": "傲慢美食家",
@@ -1770,19 +1770,18 @@
       },
       {
         "id": "w10_culinary_god_res_t3",
-        "renderMode": "layered",
-        "bgId": "bg_banquet_hall",
-        "characterId": "vip_boss",
-        "emotion": "respectful",
-        "speaker": "界域大人物",
+        "renderMode": "cg",
+        "shotId": "w10_culinary_god_ep01_slap_nuke",
+        "speaker": "傳奇食神",
         "speakerRole": "npc",
+        "emotion": "respectful",
         "text": "恭迎{protagonist}大駕光臨！傲慢美食家有眼無珠，即刻起全界封殺，所有資源雙手奉上！",
         "next": "w10_culinary_god_end"
       },
       {
         "id": "w10_culinary_god_end",
         "renderMode": "layered",
-        "bgId": "bg_banquet_hall",
+        "bgId": "bg_w10_culinary_god",
         "characterId": "partner",
         "emotion": "amazed",
         "speaker": "{partner}",
@@ -1790,7 +1789,8 @@
         "text": "太痛快了！帶著前世累積的美食口碑降臨這個世界，簡直像開了掛一樣！",
         "next": null
       }
-    ]
+    ],
+    "cgAssetId": "w10_culinary_god_ep01_slap_nuke"
   },
   {
     "worldId": "w11_antique_eye",
@@ -1805,7 +1805,7 @@
       {
         "id": "w11_antique_eye_n0",
         "renderMode": "layered",
-        "bgId": "bg_auction_house",
+        "bgId": "bg_w11_antique_eye",
         "characterId": "su_elder",
         "emotion": "smug",
         "speaker": "旁白",
@@ -1816,7 +1816,7 @@
       {
         "id": "w11_antique_eye_n1",
         "renderMode": "layered",
-        "bgId": "bg_auction_house",
+        "bgId": "bg_w11_antique_eye",
         "characterId": "su_elder",
         "emotion": "smug",
         "speaker": "假古董商",
@@ -1827,7 +1827,7 @@
       {
         "id": "w11_antique_eye_n2",
         "renderMode": "layered",
-        "bgId": "bg_auction_house",
+        "bgId": "bg_w11_antique_eye",
         "characterId": "partner",
         "emotion": "determined",
         "speaker": "{partner}",
@@ -1868,7 +1868,7 @@
       {
         "id": "w11_antique_eye_res_t1",
         "renderMode": "layered",
-        "bgId": "bg_auction_house",
+        "bgId": "bg_w11_antique_eye",
         "characterId": "su_elder",
         "emotion": "defeated",
         "speaker": "假古董商",
@@ -1879,7 +1879,7 @@
       {
         "id": "w11_antique_eye_res_t2",
         "renderMode": "layered",
-        "bgId": "bg_auction_house",
+        "bgId": "bg_w11_antique_eye",
         "characterId": "su_elder",
         "emotion": "shocked",
         "speaker": "假古董商",
@@ -1889,19 +1889,18 @@
       },
       {
         "id": "w11_antique_eye_res_t3",
-        "renderMode": "layered",
-        "bgId": "bg_auction_house",
-        "characterId": "vip_boss",
-        "emotion": "respectful",
-        "speaker": "界域大人物",
+        "renderMode": "cg",
+        "shotId": "w11_antique_eye_ep01_slap_nuke",
+        "speaker": "國家博物院院長",
         "speakerRole": "npc",
+        "emotion": "respectful",
         "text": "恭迎{protagonist}大駕光臨！假古董商有眼無珠，即刻起全界封殺，所有資源雙手奉上！",
         "next": "w11_antique_eye_end"
       },
       {
         "id": "w11_antique_eye_end",
         "renderMode": "layered",
-        "bgId": "bg_auction_house",
+        "bgId": "bg_w11_antique_eye",
         "characterId": "partner",
         "emotion": "amazed",
         "speaker": "{partner}",
@@ -1909,7 +1908,8 @@
         "text": "太痛快了！帶著前世累積的鑑賞力降臨這個世界，簡直像開了掛一樣！",
         "next": null
       }
-    ]
+    ],
+    "cgAssetId": "w11_antique_eye_ep01_slap_nuke"
   },
   {
     "worldId": "w12_wall_street",
@@ -1924,7 +1924,7 @@
       {
         "id": "w12_wall_street_n0",
         "renderMode": "layered",
-        "bgId": "bg_banquet_hall",
+        "bgId": "bg_w12_wall_street",
         "characterId": "su_elder",
         "emotion": "smug",
         "speaker": "旁白",
@@ -1935,7 +1935,7 @@
       {
         "id": "w12_wall_street_n1",
         "renderMode": "layered",
-        "bgId": "bg_banquet_hall",
+        "bgId": "bg_w12_wall_street",
         "characterId": "su_elder",
         "emotion": "smug",
         "speaker": "華爾街大鱷",
@@ -1946,7 +1946,7 @@
       {
         "id": "w12_wall_street_n2",
         "renderMode": "layered",
-        "bgId": "bg_banquet_hall",
+        "bgId": "bg_w12_wall_street",
         "characterId": "partner",
         "emotion": "determined",
         "speaker": "{partner}",
@@ -1987,7 +1987,7 @@
       {
         "id": "w12_wall_street_res_t1",
         "renderMode": "layered",
-        "bgId": "bg_banquet_hall",
+        "bgId": "bg_w12_wall_street",
         "characterId": "su_elder",
         "emotion": "defeated",
         "speaker": "華爾街大鱷",
@@ -1998,7 +1998,7 @@
       {
         "id": "w12_wall_street_res_t2",
         "renderMode": "layered",
-        "bgId": "bg_banquet_hall",
+        "bgId": "bg_w12_wall_street",
         "characterId": "su_elder",
         "emotion": "shocked",
         "speaker": "華爾街大鱷",
@@ -2008,19 +2008,18 @@
       },
       {
         "id": "w12_wall_street_res_t3",
-        "renderMode": "layered",
-        "bgId": "bg_banquet_hall",
-        "characterId": "vip_boss",
-        "emotion": "respectful",
-        "speaker": "界域大人物",
+        "renderMode": "cg",
+        "shotId": "w12_wall_street_ep01_slap_nuke",
+        "speaker": "投資銀行董事長",
         "speakerRole": "npc",
+        "emotion": "respectful",
         "text": "恭迎{protagonist}大駕光臨！華爾街大鱷有眼無珠，即刻起全界封殺，所有資源雙手奉上！",
         "next": "w12_wall_street_end"
       },
       {
         "id": "w12_wall_street_end",
         "renderMode": "layered",
-        "bgId": "bg_banquet_hall",
+        "bgId": "bg_w12_wall_street",
         "characterId": "partner",
         "emotion": "amazed",
         "speaker": "{partner}",
@@ -2028,7 +2027,8 @@
         "text": "太痛快了！帶著前世累積的美金資本降臨這個世界，簡直像開了掛一樣！",
         "next": null
       }
-    ]
+    ],
+    "cgAssetId": "w12_wall_street_ep01_slap_nuke"
   },
   {
     "worldId": "w13_palace_scheme",
@@ -2162,7 +2162,7 @@
       {
         "id": "w14_tech_founder_n0",
         "renderMode": "layered",
-        "bgId": "bg_supercar_showroom",
+        "bgId": "bg_w14_tech_founder",
         "characterId": "wang",
         "emotion": "smug",
         "speaker": "旁白",
@@ -2173,7 +2173,7 @@
       {
         "id": "w14_tech_founder_n1",
         "renderMode": "layered",
-        "bgId": "bg_supercar_showroom",
+        "bgId": "bg_w14_tech_founder",
         "characterId": "wang",
         "emotion": "smug",
         "speaker": "傲慢投資人",
@@ -2184,7 +2184,7 @@
       {
         "id": "w14_tech_founder_n2",
         "renderMode": "layered",
-        "bgId": "bg_supercar_showroom",
+        "bgId": "bg_w14_tech_founder",
         "characterId": "partner",
         "emotion": "determined",
         "speaker": "{partner}",
@@ -2225,7 +2225,7 @@
       {
         "id": "w14_tech_founder_res_t1",
         "renderMode": "layered",
-        "bgId": "bg_supercar_showroom",
+        "bgId": "bg_w14_tech_founder",
         "characterId": "wang",
         "emotion": "defeated",
         "speaker": "傲慢投資人",
@@ -2236,7 +2236,7 @@
       {
         "id": "w14_tech_founder_res_t2",
         "renderMode": "layered",
-        "bgId": "bg_supercar_showroom",
+        "bgId": "bg_w14_tech_founder",
         "characterId": "wang",
         "emotion": "shocked",
         "speaker": "傲慢投資人",
@@ -2246,19 +2246,18 @@
       },
       {
         "id": "w14_tech_founder_res_t3",
-        "renderMode": "layered",
-        "bgId": "bg_supercar_showroom",
-        "characterId": "vip_boss",
-        "emotion": "respectful",
-        "speaker": "界域大人物",
+        "renderMode": "cg",
+        "shotId": "w14_tech_founder_ep01_slap_nuke",
+        "speaker": "科技巨頭創辦人",
         "speakerRole": "npc",
+        "emotion": "respectful",
         "text": "恭迎{protagonist}大駕光臨！傲慢投資人有眼無珠，即刻起全界封殺，所有資源雙手奉上！",
         "next": "w14_tech_founder_end"
       },
       {
         "id": "w14_tech_founder_end",
         "renderMode": "layered",
-        "bgId": "bg_supercar_showroom",
+        "bgId": "bg_w14_tech_founder",
         "characterId": "partner",
         "emotion": "amazed",
         "speaker": "{partner}",
@@ -2266,7 +2265,8 @@
         "text": "太痛快了！帶著前世累積的算力股權降臨這個世界，簡直像開了掛一樣！",
         "next": null
       }
-    ]
+    ],
+    "cgAssetId": "w14_tech_founder_ep01_slap_nuke"
   },
   {
     "worldId": "w15_martial_arts",
@@ -2400,7 +2400,7 @@
       {
         "id": "w16_live_commerce_n0",
         "renderMode": "layered",
-        "bgId": "bg_luxury_mall",
+        "bgId": "bg_w16_live_commerce",
         "characterId": "snob_staff",
         "emotion": "smug",
         "speaker": "旁白",
@@ -2411,7 +2411,7 @@
       {
         "id": "w16_live_commerce_n1",
         "renderMode": "layered",
-        "bgId": "bg_luxury_mall",
+        "bgId": "bg_w16_live_commerce",
         "characterId": "snob_staff",
         "emotion": "smug",
         "speaker": "黑心經紀人",
@@ -2422,7 +2422,7 @@
       {
         "id": "w16_live_commerce_n2",
         "renderMode": "layered",
-        "bgId": "bg_luxury_mall",
+        "bgId": "bg_w16_live_commerce",
         "characterId": "partner",
         "emotion": "determined",
         "speaker": "{partner}",
@@ -2463,7 +2463,7 @@
       {
         "id": "w16_live_commerce_res_t1",
         "renderMode": "layered",
-        "bgId": "bg_luxury_mall",
+        "bgId": "bg_w16_live_commerce",
         "characterId": "snob_staff",
         "emotion": "defeated",
         "speaker": "黑心經紀人",
@@ -2474,7 +2474,7 @@
       {
         "id": "w16_live_commerce_res_t2",
         "renderMode": "layered",
-        "bgId": "bg_luxury_mall",
+        "bgId": "bg_w16_live_commerce",
         "characterId": "snob_staff",
         "emotion": "shocked",
         "speaker": "黑心經紀人",
@@ -2484,19 +2484,18 @@
       },
       {
         "id": "w16_live_commerce_res_t3",
-        "renderMode": "layered",
-        "bgId": "bg_luxury_mall",
-        "characterId": "vip_boss",
-        "emotion": "respectful",
-        "speaker": "界域大人物",
+        "renderMode": "cg",
+        "shotId": "w16_live_commerce_ep01_slap_nuke",
+        "speaker": "電商平台董事長",
         "speakerRole": "npc",
+        "emotion": "respectful",
         "text": "恭迎{protagonist}大駕光臨！黑心經紀人有眼無珠，即刻起全界封殺，所有資源雙手奉上！",
         "next": "w16_live_commerce_end"
       },
       {
         "id": "w16_live_commerce_end",
         "renderMode": "layered",
-        "bgId": "bg_luxury_mall",
+        "bgId": "bg_w16_live_commerce",
         "characterId": "partner",
         "emotion": "amazed",
         "speaker": "{partner}",
@@ -2504,7 +2503,8 @@
         "text": "太痛快了！帶著前世累積的帶貨流量降臨這個世界，簡直像開了掛一樣！",
         "next": null
       }
-    ]
+    ],
+    "cgAssetId": "w16_live_commerce_ep01_slap_nuke"
   },
   {
     "worldId": "w17_racing_god",
@@ -2519,7 +2519,7 @@
       {
         "id": "w17_racing_god_n0",
         "renderMode": "layered",
-        "bgId": "bg_supercar_showroom",
+        "bgId": "bg_w17_racing_god",
         "characterId": "snob_rich",
         "emotion": "smug",
         "speaker": "旁白",
@@ -2530,7 +2530,7 @@
       {
         "id": "w17_racing_god_n1",
         "renderMode": "layered",
-        "bgId": "bg_supercar_showroom",
+        "bgId": "bg_w17_racing_god",
         "characterId": "snob_rich",
         "emotion": "smug",
         "speaker": "狂妄車隊少主",
@@ -2541,7 +2541,7 @@
       {
         "id": "w17_racing_god_n2",
         "renderMode": "layered",
-        "bgId": "bg_supercar_showroom",
+        "bgId": "bg_w17_racing_god",
         "characterId": "partner",
         "emotion": "determined",
         "speaker": "{partner}",
@@ -2582,7 +2582,7 @@
       {
         "id": "w17_racing_god_res_t1",
         "renderMode": "layered",
-        "bgId": "bg_supercar_showroom",
+        "bgId": "bg_w17_racing_god",
         "characterId": "snob_rich",
         "emotion": "defeated",
         "speaker": "狂妄車隊少主",
@@ -2593,7 +2593,7 @@
       {
         "id": "w17_racing_god_res_t2",
         "renderMode": "layered",
-        "bgId": "bg_supercar_showroom",
+        "bgId": "bg_w17_racing_god",
         "characterId": "snob_rich",
         "emotion": "shocked",
         "speaker": "狂妄車隊少主",
@@ -2603,19 +2603,18 @@
       },
       {
         "id": "w17_racing_god_res_t3",
-        "renderMode": "layered",
-        "bgId": "bg_supercar_showroom",
-        "characterId": "vip_boss",
-        "emotion": "respectful",
-        "speaker": "界域大人物",
+        "renderMode": "cg",
+        "shotId": "w17_racing_god_ep01_slap_nuke",
+        "speaker": "冠軍車隊老闆",
         "speakerRole": "npc",
+        "emotion": "respectful",
         "text": "恭迎{protagonist}大駕光臨！狂妄車隊少主有眼無珠，即刻起全界封殺，所有資源雙手奉上！",
         "next": "w17_racing_god_end"
       },
       {
         "id": "w17_racing_god_end",
         "renderMode": "layered",
-        "bgId": "bg_supercar_showroom",
+        "bgId": "bg_w17_racing_god",
         "characterId": "partner",
         "emotion": "amazed",
         "speaker": "{partner}",
@@ -2623,7 +2622,8 @@
         "text": "太痛快了！帶著前世累積的改裝點數降臨這個世界，簡直像開了掛一樣！",
         "next": null
       }
-    ]
+    ],
+    "cgAssetId": "w17_racing_god_ep01_slap_nuke"
   },
   {
     "worldId": "w18_real_estate",
@@ -2638,7 +2638,7 @@
       {
         "id": "w18_real_estate_n0",
         "renderMode": "layered",
-        "bgId": "bg_night_street",
+        "bgId": "bg_w18_real_estate",
         "characterId": "wang",
         "emotion": "smug",
         "speaker": "旁白",
@@ -2649,7 +2649,7 @@
       {
         "id": "w18_real_estate_n1",
         "renderMode": "layered",
-        "bgId": "bg_night_street",
+        "bgId": "bg_w18_real_estate",
         "characterId": "wang",
         "emotion": "smug",
         "speaker": "黑心開發商",
@@ -2660,7 +2660,7 @@
       {
         "id": "w18_real_estate_n2",
         "renderMode": "layered",
-        "bgId": "bg_night_street",
+        "bgId": "bg_w18_real_estate",
         "characterId": "partner",
         "emotion": "determined",
         "speaker": "{partner}",
@@ -2701,7 +2701,7 @@
       {
         "id": "w18_real_estate_res_t1",
         "renderMode": "layered",
-        "bgId": "bg_night_street",
+        "bgId": "bg_w18_real_estate",
         "characterId": "wang",
         "emotion": "defeated",
         "speaker": "黑心開發商",
@@ -2712,7 +2712,7 @@
       {
         "id": "w18_real_estate_res_t2",
         "renderMode": "layered",
-        "bgId": "bg_night_street",
+        "bgId": "bg_w18_real_estate",
         "characterId": "wang",
         "emotion": "shocked",
         "speaker": "黑心開發商",
@@ -2722,19 +2722,18 @@
       },
       {
         "id": "w18_real_estate_res_t3",
-        "renderMode": "layered",
-        "bgId": "bg_night_street",
-        "characterId": "vip_boss",
-        "emotion": "respectful",
-        "speaker": "界域大人物",
+        "renderMode": "cg",
+        "shotId": "w18_real_estate_ep01_slap_nuke",
+        "speaker": "都市計畫委員會主委",
         "speakerRole": "npc",
+        "emotion": "respectful",
         "text": "恭迎{protagonist}大駕光臨！黑心開發商有眼無珠，即刻起全界封殺，所有資源雙手奉上！",
         "next": "w18_real_estate_end"
       },
       {
         "id": "w18_real_estate_end",
         "renderMode": "layered",
-        "bgId": "bg_night_street",
+        "bgId": "bg_w18_real_estate",
         "characterId": "partner",
         "emotion": "amazed",
         "speaker": "{partner}",
@@ -2742,7 +2741,8 @@
         "text": "太痛快了！帶著前世累積的地契資產降臨這個世界，簡直像開了掛一樣！",
         "next": null
       }
-    ]
+    ],
+    "cgAssetId": "w18_real_estate_ep01_slap_nuke"
   },
   {
     "worldId": "w19_interstellar",

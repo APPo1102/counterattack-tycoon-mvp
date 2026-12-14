@@ -34,6 +34,56 @@
       "id": "bg_night_street",
       "name": "江城霓虹夜街",
       "path": "public/images/backgrounds/bg_night_street.webp"
+    },
+    {
+      "id": "bg_w03_entertainment",
+      "name": "紅毯晚宴",
+      "path": "public/images/backgrounds/bg_w03_entertainment.jpg"
+    },
+    {
+      "id": "bg_w08_esports",
+      "name": "電競世界賽主舞台",
+      "path": "public/images/backgrounds/bg_w08_esports.jpg"
+    },
+    {
+      "id": "bg_w09_campus_genius",
+      "name": "學校大禮堂",
+      "path": "public/images/backgrounds/bg_w09_campus_genius.jpg"
+    },
+    {
+      "id": "bg_w10_culinary_god",
+      "name": "廚藝大賽舞台",
+      "path": "public/images/backgrounds/bg_w10_culinary_god.jpg"
+    },
+    {
+      "id": "bg_w11_antique_eye",
+      "name": "古玩街",
+      "path": "public/images/backgrounds/bg_w11_antique_eye.jpg"
+    },
+    {
+      "id": "bg_w12_wall_street",
+      "name": "曼哈頓頂樓酒會",
+      "path": "public/images/backgrounds/bg_w12_wall_street.jpg"
+    },
+    {
+      "id": "bg_w14_tech_founder",
+      "name": "矽谷創投辦公室",
+      "path": "public/images/backgrounds/bg_w14_tech_founder.jpg"
+    },
+    {
+      "id": "bg_w16_live_commerce",
+      "name": "直播帶貨棚",
+      "path": "public/images/backgrounds/bg_w16_live_commerce.jpg"
+    },
+    {
+      "id": "bg_w17_racing_god",
+      "name": "山道賽車起點",
+      "path": "public/images/backgrounds/bg_w17_racing_god.jpg"
+    },
+    {
+      "id": "bg_w18_real_estate",
+      "name": "老街",
+      "path": "public/images/backgrounds/bg_w18_real_estate.jpg"
     }
   ],
   "characters": [
