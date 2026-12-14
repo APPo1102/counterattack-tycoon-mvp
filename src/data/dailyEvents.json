@@ -1,0 +1,202 @@
+[
+  {
+    "id": "de_01",
+    "title": "電梯裡的勢利主管",
+    "bgId": "bg_luxury_mall",
+    "villainId": "snob_staff",
+    "villainName": "勢利主管",
+    "opening": "這部是 VIP 專用電梯，穿得這麼普通別擠進來弄髒地毯！",
+    "choices": [
+      {
+        "label": "亮出整棟大樓業主電子卡：「那我把這層租約收回來吧。」",
+        "reaction": "業、業主大人？！我馬上下去走樓梯！",
+        "emotion": "shocked",
+        "rewardType": "boost",
+        "boostSec": 180,
+        "boostMult": 2
+      },
+      {
+        "label": "微笑按住開門鍵：「別急，樓下物業經理正找你談資遣。」",
+        "reaction": "別啊！我剛剛眼拙說錯話了！",
+        "emotion": "defeated",
+        "rewardType": "cash",
+        "cashSec": 120
+      }
+    ]
+  },
+  {
+    "id": "de_02",
+    "title": "停車場的搶位少爺",
+    "bgId": "bg_supercar_showroom",
+    "villainId": "snob_rich",
+    "villainName": "紈絝少爺",
+    "opening": "這台超跑刮傷一根漆你賠得起嗎？趕緊把你的車挪走，這車位我徵用了！",
+    "choices": [
+      {
+        "label": "按響身旁三台限量超跑的車鑰匙：「不好意思，整排車位都是我的。」",
+        "reaction": "三、三台限量版全都是你的？！大哥對不起我馬上滾！",
+        "emotion": "shocked",
+        "rewardType": "boost",
+        "boostSec": 180,
+        "boostMult": 2
+      },
+      {
+        "label": "打給拖吊公司與商場主管：「這裡有台違停車佔了我的私人位。」",
+        "reaction": "別拖別拖！我立刻開走！",
+        "emotion": "defeated",
+        "rewardType": "cash",
+        "cashSec": 120
+      }
+    ]
+  },
+  {
+    "id": "de_03",
+    "title": "咖啡廳的勢利同學",
+    "bgId": "bg_night_street",
+    "villainId": "zhao",
+    "villainName": "昔日同學",
+    "opening": "聽說你最近在搞小公司？要不要來給我端茶倒水，一個月給你三萬塊！",
+    "choices": [
+      {
+        "label": "遞出星河控股收購意向書：「剛買下你現在任職的公司，明天來我辦公室報到。」",
+        "reaction": "什、什麼？！你竟然是新老闆？！",
+        "emotion": "shocked",
+        "rewardType": "boost",
+        "boostSec": 180,
+        "boostMult": 2
+      },
+      {
+        "label": "順手替全場客人買單：「你這杯也算我的，當作資遣費。」",
+        "reaction": "你……算你厲害！",
+        "emotion": "defeated",
+        "rewardType": "cash",
+        "cashSec": 150
+      }
+    ]
+  },
+  {
+    "id": "de_04",
+    "title": "拍賣預展的假鑑定師",
+    "bgId": "bg_auction_house",
+    "villainId": "wang",
+    "villainName": "勢利顧問",
+    "opening": "這區只開放給資產過億的藏家預覽，沒邀請函別在這裡蹭冷氣拍照！",
+    "choices": [
+      {
+        "label": "展示拍賣行最高等級黑金卡：「今晚一半的拍品，都是我委託寄拍的。」",
+        "reaction": "失敬失敬！原來您就是神秘大藏家！",
+        "emotion": "flatter",
+        "rewardType": "boost",
+        "boostSec": 240,
+        "boostMult": 2
+      },
+      {
+        "label": "請秦秘書打電話給拍賣行主管：「順便評估一下你們顧問的專業度。」",
+        "reaction": "求您別打！我馬上親自為您導覽！",
+        "emotion": "defeated",
+        "rewardType": "cash",
+        "cashSec": 150
+      }
+    ]
+  },
+  {
+    "id": "de_05",
+    "title": "高級餐廳的預約刁難",
+    "bgId": "bg_banquet_hall",
+    "villainId": "snob_staff",
+    "villainName": "勢利領班",
+    "opening": "抱歉，靠窗景觀位只留給名流貴賓，二位請去廁所旁邊的散座將就一下吧。",
+    "choices": [
+      {
+        "label": "刷卡包下今晚整間餐廳：「現在全場都沒別人了，景觀位空出來沒？」",
+        "reaction": "空、空出來了！主廚馬上親自出來迎接您！",
+        "emotion": "shocked",
+        "rewardType": "boost",
+        "boostSec": 180,
+        "boostMult": 2
+      },
+      {
+        "label": "讓米其林主廚親自出來打招呼：「這間店是我投資的，你明天不用來了。」",
+        "reaction": "老闆饒命啊！我有眼不識泰山！",
+        "emotion": "defeated",
+        "rewardType": "cash",
+        "cashSec": 140
+      }
+    ]
+  },
+  {
+    "id": "de_06",
+    "title": "會所門口的攔路保安",
+    "bgId": "bg_manor_ballroom",
+    "villainId": "wang",
+    "villainName": "會所經理",
+    "opening": "我們私人會所年費百萬起跳，不是穿西裝就能混進來發傳單的！",
+    "choices": [
+      {
+        "label": "秦秘書遞上會所 100% 股權證明：「剛完成交割，來視察一下員工素質。」",
+        "reaction": "董事長好！剛才是我瞎了眼，請您裡面請！",
+        "emotion": "flatter",
+        "rewardType": "boost",
+        "boostSec": 240,
+        "boostMult": 2
+      },
+      {
+        "label": "直接報出頂級黑卡編號：「查完再決定要不要跪著開門。」",
+        "reaction": "竟、竟然是創始黑卡！我立刻開門！",
+        "emotion": "shocked",
+        "rewardType": "cash",
+        "cashSec": 160
+      }
+    ]
+  },
+  {
+    "id": "de_07",
+    "title": "醫院櫃檯的插隊貴婦",
+    "bgId": "bg_vip_hospital",
+    "villainId": "su_elder",
+    "villainName": "傲慢家屬",
+    "opening": "讓開讓開！我認識院長，你們這種普通掛號的排後面去！",
+    "choices": [
+      {
+        "label": "撥通院長專線開擴音：「聽說有人拿你的名號在 VIP 層插隊？」",
+        "reaction": "院長怎麼對你這麼客氣？！對不起我立刻排隊！",
+        "emotion": "shocked",
+        "rewardType": "boost",
+        "boostSec": 180,
+        "boostMult": 2
+      },
+      {
+        "label": "出示星河醫療慈善基金榮譽卡：「這層樓的設備都是我捐的。」",
+        "reaction": "失禮了……我們馬上讓位！",
+        "emotion": "defeated",
+        "rewardType": "cash",
+        "cashSec": 130
+      }
+    ]
+  },
+  {
+    "id": "de_08",
+    "title": "夜街遇見挑釁富少",
+    "bgId": "bg_night_street",
+    "villainId": "snob_rich",
+    "villainName": "街頭富少",
+    "opening": "喂！看什麼看？這條街的酒吧都是我哥們開的，識相的趕緊繞道！",
+    "choices": [
+      {
+        "label": "微笑看著剛走過來的商會會長：「聽說這條街現在歸你管？」",
+        "reaction": "會、會長怎麼跟您走在一起？！大哥我錯了！",
+        "emotion": "shocked",
+        "rewardType": "boost",
+        "boostSec": 200,
+        "boostMult": 2
+      },
+      {
+        "label": "轉帳十萬給路邊街頭藝人：「噪音太大，請你幫我演奏一首壓壓驚。」",
+        "reaction": "這、這傢伙也太豪橫了吧……快溜！",
+        "emotion": "defeated",
+        "rewardType": "cash",
+        "cashSec": 150
+      }
+    ]
+  }
+]

@@ -121,7 +121,7 @@
     "episodeNumber": 4,
     "title": "拍賣會上的天價打臉",
     "subtitle": "EP04 · 江城頂級拍賣行",
-    "nextHint": "本世主線已稱霸！可隨時啟動「輪迴轉世」帶著永久加成進入下一世",
+    "nextHint": "拿回傳世玉佩後，{partner}想為長輩挑選壽禮，下一站「星光奢華精品專櫃」",
     "rewardMultiplier": 0.8,
     "rewardWealth": 35000,
     "nodes": [
@@ -246,6 +246,477 @@
         "speakerRole": "partner",
         "emotion": "amazed",
         "text": "你竟然真的把家族玉佩拿回來了……我越來越看不透你了。",
+        "next": null
+      }
+    ]
+  },
+  {
+    "id": "ep05",
+    "episodeNumber": 5,
+    "title": "精品專櫃的勢利眼與全店買斷",
+    "subtitle": "EP05 · 星光奢華精品專櫃",
+    "nextHint": "{partner}的長輩突發急病住進仁和私人醫院，明天需前往探視",
+    "rewardMultiplier": 0.85,
+    "rewardWealth": 85000,
+    "cgAssetId": "ep05_slap_nuke",
+    "nodes": [
+      {
+        "id": "ep05_n1",
+        "renderMode": "layered",
+        "bgId": "bg_luxury_mall",
+        "characterId": "snob_staff",
+        "emotion": "smug",
+        "speaker": "勢利專櫃員",
+        "speakerRole": "villain",
+        "text": "不好意思，這條高訂項鍊是本季全球限量，不是隨便路人都能試戴的。你們二位身上的行頭加起來，恐怕連我們這兒的包裝盒都買不起吧？",
+        "next": "ep05_n2"
+      },
+      {
+        "id": "ep05_n2",
+        "renderMode": "layered",
+        "bgId": "bg_luxury_mall",
+        "characterId": "partner",
+        "emotion": "determined",
+        "speaker": "{partner}",
+        "speakerRole": "partner",
+        "text": "我們是正常進店消費的客人，妳連基本禮貌都沒有嗎？{protagonist}，別受這鳥氣，我們換一家看！",
+        "next": "ep05_mid_choice"
+      },
+      {
+        "id": "ep05_mid_choice",
+        "type": "bond_choice",
+        "prompt": "專櫃員當眾嘲諷，{partner}不想讓你難堪準備拉你離開。你決定怎麼回應？",
+        "options": [
+          {
+            "id": "ep05_bond_1",
+            "label": "輕輕拉回{partner}：「既然妳看上了，這條項鍊今天非戴在妳脖子上不可。」",
+            "bondGain": 35,
+            "next": "ep05_n3_a"
+          },
+          {
+            "id": "ep05_bond_2",
+            "label": "微笑安撫：「別走，等會兒讓她親手捧著盒子求我們收下。」",
+            "bondGain": 40,
+            "next": "ep05_n3_b"
+          }
+        ]
+      },
+      {
+        "id": "ep05_n3_a",
+        "renderMode": "layered",
+        "bgId": "bg_luxury_mall",
+        "characterId": "partner",
+        "emotion": "touched",
+        "speaker": "{partner}",
+        "speakerRole": "partner",
+        "text": "你這人真是……每次都把我護得這麼緊。好，那我就站你旁邊看戲！",
+        "next": "ep05_n4"
+      },
+      {
+        "id": "ep05_n3_b",
+        "renderMode": "layered",
+        "bgId": "bg_luxury_mall",
+        "characterId": "partner",
+        "emotion": "touched",
+        "speaker": "{partner}",
+        "speakerRole": "partner",
+        "text": "看你這副胸有成竹的樣子，我就知道這間店今天要變天了。",
+        "next": "ep05_n4"
+      },
+      {
+        "id": "ep05_n4",
+        "renderMode": "layered",
+        "bgId": "bg_luxury_mall",
+        "characterId": "snob_staff",
+        "emotion": "smug",
+        "speaker": "勢利專櫃員",
+        "speakerRole": "villain",
+        "text": "裝什麼大尾巴狼呢！這條項鍊定價八百八十萬，今天你們要是買得起，我當場跪下來給你們擦鞋！保安，把這兩個窮鬼轟出去！",
+        "next": "ep05_choice"
+      },
+      {
+        "id": "ep05_choice",
+        "type": "slap_choice",
+        "prompt": "專櫃員放出狂言還叫了保安，圍觀貴婦議論紛紛！選擇你的反擊層級：",
+        "options": [
+          {
+            "tier": 1,
+            "style": "保底智取流",
+            "label": "出示剛錄下的辱客影片，直接致電品牌亞太客服總部，當場讓值班經理道歉免單。",
+            "reqWealth": 0,
+            "next": "ep05_res_t1"
+          },
+          {
+            "tier": 2,
+            "style": "財力碾壓流",
+            "label": "直接刷卡買下櫃檯整排十二件高訂珠寶，指定給旁邊最菜的實習生算業績！",
+            "reqWealth": 400000,
+            "next": "ep05_res_t2"
+          },
+          {
+            "tier": 3,
+            "style": "核彈級打臉",
+            "label": "一通電話召來品牌全球總裁，現場買下整間旗艦店產權，並當場解雇勢利專櫃員！",
+            "reqWealth": 1200000,
+            "next": "ep05_res_t3"
+          }
+        ]
+      },
+      {
+        "id": "ep05_res_t1",
+        "renderMode": "layered",
+        "bgId": "bg_luxury_mall",
+        "characterId": "snob_staff",
+        "emotion": "defeated",
+        "speaker": "勢利專櫃員",
+        "speakerRole": "villain",
+        "text": "別、別打給總部！我錯了！剛才是我狗眼看人低，求您高抬貴手別讓我丟了飯碗！",
+        "next": "ep05_end"
+      },
+      {
+        "id": "ep05_res_t2",
+        "renderMode": "layered",
+        "bgId": "bg_luxury_mall",
+        "characterId": "snob_staff",
+        "emotion": "shocked",
+        "speaker": "勢利專櫃員",
+        "speakerRole": "villain",
+        "text": "十二件全刷過了？！三千萬的業績全給了實習生？！我、我剛才到底錯過了什麼……",
+        "next": "ep05_end"
+      },
+      {
+        "id": "ep05_res_t3",
+        "renderMode": "cg",
+        "shotId": "ep05_slap_nuke",
+        "speaker": "品牌全球總裁",
+        "speakerRole": "npc",
+        "emotion": "respectful",
+        "text": "{protagonist}總，星光旗艦店的永久產權契約已備妥奉上！至於這位冒犯您與{partner}的員工，即刻開除並全行業拉黑！",
+        "next": "ep05_end"
+      },
+      {
+        "id": "ep05_end",
+        "renderMode": "layered",
+        "bgId": "bg_night_street",
+        "characterId": "qin_sec",
+        "emotion": "serious",
+        "speaker": "秦秘書",
+        "speakerRole": "npc",
+        "text": "{protagonist}總，剛收到消息，{partner}的長輩在仁和私人醫院的 VIP 病房遭人強行驅趕，鬧事的是江城有名的紈絝少爺。",
+        "next": null
+      }
+    ]
+  },
+  {
+    "id": "ep06",
+    "episodeNumber": 6,
+    "title": "私人醫院的強搶病房與院長駕到",
+    "subtitle": "EP06 · 仁和私人醫院 VIP 層",
+    "nextHint": "江城商會慈善晚宴即將揭幕，舊敵趙少與蘇家正策劃最後的反撲",
+    "rewardMultiplier": 1.1,
+    "rewardWealth": 320000,
+    "cgAssetId": "ep06_slap_nuke",
+    "nodes": [
+      {
+        "id": "ep06_n1",
+        "renderMode": "layered",
+        "bgId": "bg_vip_hospital",
+        "characterId": "snob_rich",
+        "emotion": "smug",
+        "speaker": "紈絝富二代",
+        "speakerRole": "villain",
+        "text": "吵什麼吵？這整層 VIP 病房今天本少爺包了！這間採光最好，趕緊把裡面那個老傢伙推去大廳走廊躺著，別礙著我朋友休養！",
+        "next": "ep06_n2"
+      },
+      {
+        "id": "ep06_n2",
+        "renderMode": "layered",
+        "bgId": "bg_vip_hospital",
+        "characterId": "partner",
+        "emotion": "angry",
+        "speaker": "{partner}",
+        "speakerRole": "partner",
+        "text": "你還有沒有人性？！這間病房是我們一個月前就預約付清的，病人剛做完檢查不能移動，你憑什麼趕人！",
+        "next": "ep06_mid_choice"
+      },
+      {
+        "id": "ep06_mid_choice",
+        "type": "bond_choice",
+        "prompt": "富二代一把推開護理師還想動手，{partner}急得眼眶發紅。你立刻上前：",
+        "options": [
+          {
+            "id": "ep06_bond_1",
+            "label": "穩穩擋在病房門前：「有我在，今天沒人能動這扇門半步。」",
+            "bondGain": 40,
+            "next": "ep06_n3_a"
+          },
+          {
+            "id": "ep06_bond_2",
+            "label": "輕拍{partner}肩膀：「進去陪長輩，門外的垃圾交給我三分鐘清理乾淨。」",
+            "bondGain": 45,
+            "next": "ep06_n3_b"
+          }
+        ]
+      },
+      {
+        "id": "ep06_n3_a",
+        "renderMode": "layered",
+        "bgId": "bg_vip_hospital",
+        "characterId": "partner",
+        "emotion": "touched",
+        "speaker": "{partner}",
+        "speakerRole": "partner",
+        "text": "還好你趕來了……只要看到你站在這裡，我慌亂的心一下子就定下來了。",
+        "next": "ep06_n4"
+      },
+      {
+        "id": "ep06_n3_b",
+        "renderMode": "layered",
+        "bgId": "bg_vip_hospital",
+        "characterId": "partner",
+        "emotion": "touched",
+        "speaker": "{partner}",
+        "speakerRole": "partner",
+        "text": "謝謝你，{protagonist}……你每次都在我最無助的時候出現。",
+        "next": "ep06_n4"
+      },
+      {
+        "id": "ep06_n4",
+        "renderMode": "layered",
+        "bgId": "bg_vip_hospital",
+        "characterId": "snob_rich",
+        "emotion": "smug",
+        "speaker": "紈絝富二代",
+        "speakerRole": "villain",
+        "text": "哪來的野狗敢管本少爺的閒事？知道仁和醫院背後的金主是誰嗎？我爸可是醫院董事會的大股東！信不信我一句話讓你們全江城沒醫院敢收？",
+        "next": "ep06_choice"
+      },
+      {
+        "id": "ep06_choice",
+        "type": "slap_choice",
+        "prompt": "富二代搬出醫院董事會威脅，走廊眾人敢怒不敢言！選擇你的反擊：",
+        "options": [
+          {
+            "tier": 1,
+            "style": "保底智取流",
+            "label": "當場開啟直播並致電衛生主管機關與媒體，逼迫院方立刻出面維持病房權益。",
+            "reqWealth": 0,
+            "next": "ep06_res_t1"
+          },
+          {
+            "tier": 2,
+            "style": "財力碾壓流",
+            "label": "直接向醫院捐贈五千萬設立專屬醫療基金，換取整層 VIP 樓層最高優先使用權！",
+            "reqWealth": 2500000,
+            "next": "ep06_res_t2"
+          },
+          {
+            "tier": 3,
+            "style": "核彈級打臉",
+            "label": "致電仁和醫療集團董事長，現場收購 60% 控股權，命令保全把富二代連人帶行李轟出醫院！",
+            "reqWealth": 8000000,
+            "next": "ep06_res_t3"
+          }
+        ]
+      },
+      {
+        "id": "ep06_res_t1",
+        "renderMode": "layered",
+        "bgId": "bg_vip_hospital",
+        "characterId": "snob_rich",
+        "emotion": "defeated",
+        "speaker": "紈絝富二代",
+        "speakerRole": "villain",
+        "text": "靠！別拍了！算你們狠，這間破病房老子不要了，我們走！",
+        "next": "ep06_end"
+      },
+      {
+        "id": "ep06_res_t2",
+        "renderMode": "layered",
+        "bgId": "bg_vip_hospital",
+        "characterId": "snob_rich",
+        "emotion": "shocked",
+        "speaker": "紈絝富二代",
+        "speakerRole": "villain",
+        "text": "隨手捐五千萬？！你、你到底是什麼來頭？！我爸剛才竟然打電話罵我立刻滾回去道歉……",
+        "next": "ep06_end"
+      },
+      {
+        "id": "ep06_res_t3",
+        "renderMode": "cg",
+        "shotId": "ep06_slap_nuke",
+        "speaker": "醫療集團董事長",
+        "speakerRole": "npc",
+        "emotion": "angry",
+        "text": "混帳東西！連新任最大控股股東{protagonist}總的貴客都敢驚動！保安，立刻把這敗類架出去，並撤銷他父親所有董事席位！",
+        "next": "ep06_end"
+      },
+      {
+        "id": "ep06_end",
+        "renderMode": "layered",
+        "bgId": "bg_vip_hospital",
+        "characterId": "partner",
+        "emotion": "amazed",
+        "speaker": "{partner}",
+        "speakerRole": "partner",
+        "text": "長輩已經安穩休息了，多虧有你。對了，剛收到江城商會慈善晚宴的邀請函——聽說趙少跟蘇家準備在那場晚宴上聯手發難。",
+        "next": null
+      }
+    ]
+  },
+  {
+    "id": "ep07",
+    "episodeNumber": 7,
+    "title": "商會慈善晚宴的終極登頂",
+    "subtitle": "EP07 · 雲頂商會慈善宴會廳",
+    "nextHint": "江城商界已無人敢攖其鋒！可繼續累積財力或隨時啟動「輪迴轉世」挑戰更高倍率",
+    "rewardMultiplier": 1.5,
+    "rewardWealth": 1200000,
+    "cgAssetId": "ep07_slap_nuke",
+    "nodes": [
+      {
+        "id": "ep07_n1",
+        "renderMode": "layered",
+        "bgId": "bg_banquet_hall",
+        "characterId": "su_elder",
+        "emotion": "smug",
+        "speaker": "蘇家代表",
+        "speakerRole": "villain",
+        "text": "諸位商界名流請看！{protagonist}這種來路不明的暴發戶，也敢混進江城商會年度慈善晚宴？今晚的壓軸慈善義捐，我看他連一百萬都掏不出來！",
+        "next": "ep07_n2"
+      },
+      {
+        "id": "ep07_n2",
+        "renderMode": "layered",
+        "bgId": "bg_banquet_hall",
+        "characterId": "zhao",
+        "emotion": "smug",
+        "speaker": "趙少",
+        "speakerRole": "villain",
+        "text": "哈哈哈哈！沒錯！我們蘇趙兩家已經聯合十幾位理事，今晚只要他捐不出壓軸善款，就把他和{partner}徹底逐出江城商界！",
+        "next": "ep07_mid_choice"
+      },
+      {
+        "id": "ep07_mid_choice",
+        "type": "bond_choice",
+        "prompt": "全場聚光燈打在你們身上，趙少與蘇家代表滿臉得意。上台前，你想對身旁的{partner}說什麼？",
+        "options": [
+          {
+            "id": "ep07_bond_1",
+            "label": "舉起香檳輕碰{partner}的杯：「準備好了嗎？今晚之後，江城商界換我們定規矩。」",
+            "bondGain": 50,
+            "next": "ep07_n3_a"
+          },
+          {
+            "id": "ep07_bond_2",
+            "label": "握緊{partner}的手：「從第一場同學會到現在，謝謝你一直相信我。」",
+            "bondGain": 55,
+            "next": "ep07_n3_b"
+          }
+        ]
+      },
+      {
+        "id": "ep07_n3_a",
+        "renderMode": "layered",
+        "bgId": "bg_banquet_hall",
+        "characterId": "partner",
+        "emotion": "amazed",
+        "speaker": "{partner}",
+        "speakerRole": "partner",
+        "text": "早就準備好了！讓這些只會抱團欺壓人的傢伙，見識一下真正的實力吧！",
+        "next": "ep07_n4"
+      },
+      {
+        "id": "ep07_n3_b",
+        "renderMode": "layered",
+        "bgId": "bg_banquet_hall",
+        "characterId": "partner",
+        "emotion": "touched",
+        "speaker": "{partner}",
+        "speakerRole": "partner",
+        "text": "無論走多遠、經歷幾個世界，我都會站在你身邊。去吧，全場都在等你！",
+        "next": "ep07_n4"
+      },
+      {
+        "id": "ep07_n4",
+        "renderMode": "layered",
+        "bgId": "bg_banquet_hall",
+        "characterId": "su_elder",
+        "emotion": "smug",
+        "speaker": "蘇家代表",
+        "speakerRole": "villain",
+        "text": "怎麼不說話了？商會會長就在主桌看著呢！要是拿不出錢，現在就乖乖低頭認錯滾出去吧！",
+        "next": "ep07_choice"
+      },
+      {
+        "id": "ep07_choice",
+        "type": "slap_choice",
+        "prompt": "江城商會壓軸義捐時刻！全場名流屏息注視，選擇你的終極登頂方式：",
+        "options": [
+          {
+            "tier": 1,
+            "style": "保底智取流",
+            "label": "當場揭露蘇趙兩家歷年「詐捐逃稅」的審計鐵證，讓商會理事會當場將兩人除名！",
+            "reqWealth": 0,
+            "next": "ep07_res_t1"
+          },
+          {
+            "tier": 2,
+            "style": "財力碾壓流",
+            "label": "以{partner}的名義現場捐出三億成立城市藝術與醫療基金，直接刷新商會百年紀錄！",
+            "reqWealth": 15000000,
+            "next": "ep07_res_t2"
+          },
+          {
+            "tier": 3,
+            "style": "核彈級打臉",
+            "label": "宣布星河財團注資十億接管商會主導權，商會會長親自躬身敬酒，全場起立鼓掌恭迎新主！",
+            "reqWealth": 50000000,
+            "next": "ep07_res_t3"
+          }
+        ]
+      },
+      {
+        "id": "ep07_res_t1",
+        "renderMode": "layered",
+        "bgId": "bg_banquet_hall",
+        "characterId": "su_elder",
+        "emotion": "defeated",
+        "speaker": "蘇家代表",
+        "speakerRole": "villain",
+        "text": "這些帳本你怎麼拿到的？！會長聽我解釋……完了，全完了！",
+        "next": "ep07_end"
+      },
+      {
+        "id": "ep07_res_t2",
+        "renderMode": "layered",
+        "bgId": "bg_banquet_hall",
+        "characterId": "zhao",
+        "emotion": "shocked",
+        "speaker": "趙少",
+        "speakerRole": "villain",
+        "text": "三、三億？！還直接冠名送給{partner}？！我們兩家湊在一起都拿不出這麼多現金啊……",
+        "next": "ep07_end"
+      },
+      {
+        "id": "ep07_res_t3",
+        "renderMode": "cg",
+        "shotId": "ep07_slap_nuke",
+        "speaker": "江城商會會長",
+        "speakerRole": "npc",
+        "emotion": "respectful",
+        "text": "敬星河財團掌舵人{protagonist}總與{partner}！從今夜起，江城商會唯您馬首是瞻！",
+        "next": "ep07_end"
+      },
+      {
+        "id": "ep07_end",
+        "renderMode": "layered",
+        "bgId": "bg_banquet_hall",
+        "characterId": "partner",
+        "emotion": "amazed",
+        "speaker": "{partner}",
+        "speakerRole": "partner",
+        "text": "你看全場的掌聲……我們真的做到了。不管下一世還有什麼挑戰，我都期待與你同行。",
         "next": null
       }
     ]

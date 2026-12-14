@@ -14,11 +14,38 @@ import {
   TrendingUp,
   CheckCircle2,
   X,
+  Images,
+  Zap,
 } from 'lucide-react';
 import episodesData from './data/episodes.json';
-import { useGameStore, ROUTE_PROFILES, getUpgradeCost, calcIncomePerSec } from './store/useGameStore';
+import dailyEvents from './data/dailyEvents.json';
+import {
+  useGameStore,
+  ROUTE_PROFILES,
+  getUpgradeCost,
+  calcIncomePerSec,
+  calcLiveIncomePerSec,
+  getCgId,
+} from './store/useGameStore';
 import { preloadShotImage } from './utils/imageLoader';
+import { showRewardedAd, AD_PLACEMENTS } from './services/adService';
 import SceneRenderer from './components/SceneRenderer';
+import GalleryModal from './components/GalleryModal';
+import DailyEventModal from './components/DailyEventModal';
+import VipPassModal from './components/VipPassModal';
+
+const MOCK_AD_SECONDS = 5;
+
+const AD_COPY = {
+  [AD_PLACEMENTS.TEMP_BLACK_CARD]: { title: '正在調用星河百億黑卡', desc: '倒數結束立即免費解鎖本集核彈級打臉！' },
+  [AD_PLACEMENTS.DOUBLE_OFFLINE]: { title: '離線收益雙倍領取', desc: '倒數結束，本次離線收益 ×2 入帳！' },
+  [AD_PLACEMENTS.DAILY_EVENT_REFRESH]: { title: '立即刷新突發事件', desc: '倒數結束，馬上觸發下一則日常打臉！' },
+};
+
+function formatCountdown(ms) {
+  const sec = Math.max(0, Math.ceil(ms / 1000));
+  return `${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, '0')}`;
+}
 
 function formatMoney(num) {
   if (num >= 1e8) return `${(num / 1e8).toFixed(2)} 億`;
@@ -38,12 +65,25 @@ export default function App() {
   const store = useGameStore();
   const profile = ROUTE_PROFILES[store.route];
   const currentEpisode = episodesData[store.currentEpisodeIndex] || episodesData[0];
-  const incomePerSec = calcIncomePerSec(store.businesses, store.storyMultiplier, store.bondLevel, store.reincarnationBonus);
+  const now = Date.now();
+  const incomePerSec = calcLiveIncomePerSec(store, now);
+  const baseIncomePerSec = calcIncomePerSec(
+    store.businesses,
+    store.storyMultiplier,
+    store.bondLevel,
+    store.reincarnationBonus,
+    store.isMonthlyPassActive
+  );
+  const boostActive = now < store.boostUntil;
+  const dailyCooldownMs = Math.max(0, store.dailyEventCooldownUntil - now);
 
   const [showAnalytics, setShowAnalytics] = useState(false);
-  const [adModalTarget, setAdModalTarget] = useState(null);
-  const [adCountdown, setAdCountdown] = useState(5);
+  const [mockAd, setMockAd] = useState(null); // { placement, resolve }
+  const [adCountdown, setAdCountdown] = useState(MOCK_AD_SECONDS);
   const [selectedIntroRoute, setSelectedIntroRoute] = useState(store.route);
+  const [showGallery, setShowGallery] = useState(false);
+  const [showVipPass, setShowVipPass] = useState(false);
+  const [activeDailyEvent, setActiveDailyEvent] = useState(null);
 
   useEffect(() => {
     store.checkOfflineEarnings();
@@ -51,19 +91,54 @@ export default function App() {
     return () => clearInterval(timer);
   }, []);
 
+  // Mock rewarded-ad countdown; AdService resolves once it reaches zero or the player gives up.
   useEffect(() => {
-    if (!adModalTarget) return;
+    if (!mockAd) return;
     if (adCountdown <= 0) {
-      store.activateTempCard(currentEpisode.id);
-      const nextNode = adModalTarget.next;
-      setAdModalTarget(null);
-      setAdCountdown(5);
-      store.setCurrentNodeId(nextNode);
+      mockAd.resolve(true);
+      setMockAd(null);
       return;
     }
     const t = setTimeout(() => setAdCountdown((c) => c - 1), 1000);
     return () => clearTimeout(t);
-  }, [adModalTarget, adCountdown]);
+  }, [mockAd, adCountdown]);
+
+  const runRewardedAd = (placement) =>
+    showRewardedAd({
+      placement,
+      isMonthlyPassActive: store.isMonthlyPassActive,
+      onTrack: store.trackEvent,
+      onMockStart: (resolve) => {
+        setAdCountdown(MOCK_AD_SECONDS);
+        setMockAd({ placement, resolve });
+      },
+    });
+
+  const unlockTier3WithBlackCard = async (opt) => {
+    const episode = currentEpisode;
+    store.trackEvent('ad_started_temp_card', { episodeId: episode.id });
+    const { granted } = await runRewardedAd(AD_PLACEMENTS.TEMP_BLACK_CARD);
+    if (!granted) return;
+    store.activateTempCard(episode.id);
+    store.unlockCG(getCgId(episode));
+    store.setCurrentNodeId(opt.next);
+  };
+
+  const claimOfflineDouble = async () => {
+    const { granted } = await runRewardedAd(AD_PLACEMENTS.DOUBLE_OFFLINE);
+    if (granted) store.claimOfflineEarnings(2);
+  };
+
+  const openDailyEvent = async () => {
+    if (dailyEvents.length === 0) return;
+    if (dailyCooldownMs > 0) {
+      const { granted } = await runRewardedAd(AD_PLACEMENTS.DAILY_EVENT_REFRESH);
+      if (!granted) return;
+    }
+    const event = dailyEvents[Math.floor(Math.random() * dailyEvents.length)];
+    store.trackEvent('daily_event_opened', { eventId: event.id });
+    setActiveDailyEvent(event);
+  };
 
   const currentNode = useMemo(() => {
     if (!store.currentNodeId) return null;
@@ -162,6 +237,12 @@ export default function App() {
               <div className="flex items-baseline gap-2">
                 <span className="text-base font-extrabold text-amber-200">${formatMoney(store.wealth)}</span>
                 <span className="text-[11px] font-medium text-emerald-400">+${formatMoney(incomePerSec)}/秒</span>
+                {boostActive && (
+                  <span className="rounded bg-emerald-500/15 px-1 text-[10px] font-bold text-emerald-300">
+                    ×{store.boostMult} {formatCountdown(store.boostUntil - now)}
+                  </span>
+                )}
+                {store.isMonthlyPassActive && <Crown className="h-3 w-3 text-amber-300" />}
               </div>
             </div>
           </div>
@@ -209,6 +290,33 @@ export default function App() {
                     啟動輪迴轉世（帶著更高起始資源與倍率重開）
                   </button>
                 )}
+              </div>
+
+              <div className="grid grid-cols-3 gap-2">
+                <button
+                  onClick={() => setShowGallery(true)}
+                  className="relative flex flex-col items-center gap-1 rounded-xl border border-amber-500/30 bg-[#121217] py-2.5 text-[11px] font-bold text-amber-200"
+                >
+                  <Images className="h-4 w-4 text-amber-400" />
+                  名場面圖鑑
+                  <span className="absolute right-1.5 top-1.5 rounded-full bg-amber-500/20 px-1.5 text-[9px] text-amber-300">
+                    {store.unlockedCGs.length}/{episodesData.length}
+                  </span>
+                </button>
+                <button
+                  onClick={openDailyEvent}
+                  className={`flex flex-col items-center gap-1 rounded-xl border py-2.5 text-[11px] font-bold ${dailyCooldownMs > 0 ? 'border-zinc-700 bg-zinc-900/80 text-zinc-400' : 'border-emerald-500/40 bg-emerald-500/10 text-emerald-200'}`}
+                >
+                  <Zap className={`h-4 w-4 ${dailyCooldownMs > 0 ? 'text-zinc-500' : 'fill-emerald-400 text-emerald-400'}`} />
+                  {dailyCooldownMs > 0 ? `${formatCountdown(dailyCooldownMs)} · 刷新` : '日常打臉'}
+                </button>
+                <button
+                  onClick={() => setShowVipPass(true)}
+                  className={`flex flex-col items-center gap-1 rounded-xl border py-2.5 text-[11px] font-bold ${store.isMonthlyPassActive ? 'border-amber-400/70 bg-amber-500/20 text-amber-100' : 'border-amber-500/30 bg-[#121217] text-amber-200'}`}
+                >
+                  <Crown className="h-4 w-4 text-amber-400" />
+                  {store.isMonthlyPassActive ? '月卡生效中' : '星河黑卡'}
+                </button>
               </div>
 
               <div>
@@ -372,6 +480,7 @@ export default function App() {
                                   tier: opt.tier,
                                   usedTempCard: opt.tier === 3 && store.isTempCardActive,
                                 });
+                                if (opt.tier === 3) store.unlockCG(getCgId(currentEpisode));
                                 store.setCurrentNodeId(opt.next);
                               }}
                               className="mt-2.5 w-full rounded-lg bg-amber-400 py-2 text-xs font-bold text-black"
@@ -388,14 +497,11 @@ export default function App() {
                               </button>
                               {opt.tier === 3 && (
                                 <button
-                                  onClick={() => {
-                                    store.trackEvent('ad_started_temp_card', { episodeId: currentEpisode.id });
-                                    setAdCountdown(5);
-                                    setAdModalTarget(opt);
-                                  }}
+                                  onClick={() => unlockTier3WithBlackCard(opt)}
                                   className="flex flex-1 items-center justify-center gap-1 rounded-lg bg-gradient-to-r from-amber-500 to-yellow-400 py-2 text-[11px] font-bold text-black"
                                 >
-                                  <CreditCard className="h-3.5 w-3.5" /> 借百億黑卡(5秒)
+                                  <CreditCard className="h-3.5 w-3.5" />
+                                  {store.isMonthlyPassActive ? '月卡免廣告解鎖' : `借百億黑卡(${MOCK_AD_SECONDS}秒)`}
                                 </button>
                               )}
                             </div>
@@ -422,21 +528,81 @@ export default function App() {
                 <Sparkles className="mx-auto h-8 w-8 text-amber-400" />
                 <h3 className="mt-2 text-base font-bold text-amber-200">離線產業收益結算</h3>
                 <p className="mt-2 text-2xl font-extrabold text-emerald-400">+${formatMoney(store.pendingOfflineEarnings)}</p>
-                <button onClick={store.claimOfflineEarnings} className="mt-4 w-full rounded-xl bg-amber-400 py-2.5 text-sm font-bold text-black">
-                  全額入帳
+                <button
+                  onClick={claimOfflineDouble}
+                  className="mt-4 flex w-full items-center justify-center gap-1.5 rounded-xl bg-gradient-to-r from-amber-500 via-yellow-400 to-amber-500 py-2.5 text-sm font-bold text-black"
+                >
+                  {store.isMonthlyPassActive ? (
+                    <>
+                      <Crown className="h-4 w-4" /> 月卡特權 · 2 倍入帳
+                    </>
+                  ) : (
+                    '看廣告 · 2 倍領取'
+                  )}
+                </button>
+                <button
+                  onClick={() => store.claimOfflineEarnings(1)}
+                  className="mt-2 w-full rounded-xl border border-amber-400/40 py-2 text-xs font-bold text-amber-200"
+                >
+                  直接入帳
                 </button>
               </div>
             </motion.div>
           )}
         </AnimatePresence>
 
-        {adModalTarget && (
-          <div className="absolute inset-0 z-50 flex items-center justify-center bg-black/90 p-6">
+        {showGallery && (
+          <GalleryModal
+            episodes={episodesData}
+            unlockedCGs={store.unlockedCGs}
+            route={store.route}
+            artStyle={store.artStyle}
+            onClose={() => setShowGallery(false)}
+          />
+        )}
+
+        {activeDailyEvent && (
+          <DailyEventModal
+            key={activeDailyEvent.id}
+            event={activeDailyEvent}
+            incomePerSec={baseIncomePerSec}
+            artStyle={store.artStyle}
+            onComplete={(reward) => {
+              store.completeDailyEvent(activeDailyEvent.id, reward);
+              setActiveDailyEvent(null);
+            }}
+            onClose={() => setActiveDailyEvent(null)}
+          />
+        )}
+
+        {showVipPass && (
+          <VipPassModal
+            isMonthlyPassActive={store.isMonthlyPassActive}
+            onToggleTestPass={store.toggleMonthlyPass}
+            onClose={() => setShowVipPass(false)}
+          />
+        )}
+
+        {mockAd && (
+          <div className="absolute inset-0 z-[60] flex items-center justify-center bg-black/90 p-6">
             <div className="w-full rounded-2xl border border-amber-400/60 bg-[#141218] p-6 text-center">
               <CreditCard className="mx-auto h-10 w-10 text-amber-400" />
-              <h3 className="mt-3 text-base font-bold text-amber-200">正在調用星河百億黑卡（MVP 假門測試）</h3>
-              <p className="mt-2 text-xs text-zinc-400">模擬激勵廣告播放中，倒數結束立即免費解鎖本集核彈級打臉！</p>
+              <h3 className="mt-3 text-base font-bold text-amber-200">
+                {(AD_COPY[mockAd.placement] || AD_COPY[AD_PLACEMENTS.TEMP_BLACK_CARD]).title}（MVP 假門測試）
+              </h3>
+              <p className="mt-2 text-xs text-zinc-400">
+                模擬激勵廣告播放中，{(AD_COPY[mockAd.placement] || AD_COPY[AD_PLACEMENTS.TEMP_BLACK_CARD]).desc}
+              </p>
               <div className="mt-4 text-3xl font-black text-amber-400">{adCountdown}s</div>
+              <button
+                onClick={() => {
+                  mockAd.resolve(false);
+                  setMockAd(null);
+                }}
+                className="mt-4 text-[11px] text-zinc-500 hover:text-zinc-300"
+              >
+                放棄獎勵
+              </button>
             </div>
           </div>
         )}

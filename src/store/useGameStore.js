@@ -16,10 +16,31 @@ export function getUpgradeCost(biz) {
   return Math.floor(biz.baseCost * Math.pow(1.45, biz.level));
 }
 
-export function calcIncomePerSec(businesses, storyMultiplier, bondLevel, reincarnationBonus) {
+export const MONTHLY_PASS_MULT = 1.5;
+export const DAILY_EVENT_COOLDOWN_MS = 3 * 60 * 1000;
+
+export function getCgId(episode) {
+  return episode.cgAssetId || `${episode.id}_slap_nuke`;
+}
+
+// Base income per second; the monthly pass is a permanent x1.5 while active.
+export function calcIncomePerSec(businesses, storyMultiplier, bondLevel, reincarnationBonus, isMonthlyPassActive = false) {
   const base = businesses.reduce((sum, b) => sum + b.level * b.baseIncome, 0);
   const bondMult = 1 + bondLevel * 0.005;
-  return Math.max(1, Math.floor(base * storyMultiplier * bondMult * reincarnationBonus));
+  const passMult = isMonthlyPassActive ? MONTHLY_PASS_MULT : 1;
+  return Math.max(1, Math.floor(base * storyMultiplier * bondMult * reincarnationBonus * passMult));
+}
+
+// Live income including a running daily-event boost (offline earnings ignore boosts).
+export function calcLiveIncomePerSec(state, now = Date.now()) {
+  const inc = calcIncomePerSec(
+    state.businesses,
+    state.storyMultiplier,
+    state.bondLevel,
+    state.reincarnationBonus,
+    state.isMonthlyPassActive
+  );
+  return now < (state.boostUntil || 0) ? Math.floor(inc * (state.boostMult || 1)) : inc;
 }
 
 export const useGameStore = create(
@@ -45,6 +66,11 @@ export const useGameStore = create(
       completedEpisodes: [],
       lastEpisodeResult: null,
       analytics: [],
+      unlockedCGs: [],
+      isMonthlyPassActive: false,
+      boostUntil: 0,
+      boostMult: 1,
+      dailyEventCooldownUntil: 0,
 
       trackEvent: (eventName, payload = {}) => {
         const entry = {
@@ -67,8 +93,8 @@ export const useGameStore = create(
 
       tick: () => {
         const state = get();
-        const inc = calcIncomePerSec(state.businesses, state.storyMultiplier, state.bondLevel, state.reincarnationBonus);
-        set({ wealth: state.wealth + inc, lastSavedAt: Date.now() });
+        const now = Date.now();
+        set({ wealth: state.wealth + calcLiveIncomePerSec(state, now), lastSavedAt: now });
       },
 
       checkOfflineEarnings: () => {
@@ -77,17 +103,49 @@ export const useGameStore = create(
         const diffSec = Math.floor((now - state.lastSavedAt) / 1000);
         if (diffSec >= 15) {
           const cappedSec = Math.min(diffSec, 4 * 3600);
-          const inc = calcIncomePerSec(state.businesses, state.storyMultiplier, state.bondLevel, state.reincarnationBonus);
+          const inc = calcIncomePerSec(
+            state.businesses,
+            state.storyMultiplier,
+            state.bondLevel,
+            state.reincarnationBonus,
+            state.isMonthlyPassActive
+          );
           set({ pendingOfflineEarnings: cappedSec * inc, lastSavedAt: now });
         }
       },
 
-      claimOfflineEarnings: () => {
+      claimOfflineEarnings: (multiplier = 1) => {
         const { pendingOfflineEarnings, wealth } = get();
         if (pendingOfflineEarnings > 0) {
-          set({ wealth: wealth + pendingOfflineEarnings, pendingOfflineEarnings: 0 });
-          get().trackEvent('offline_claimed', { amount: pendingOfflineEarnings });
+          const amount = pendingOfflineEarnings * multiplier;
+          set({ wealth: wealth + amount, pendingOfflineEarnings: 0 });
+          get().trackEvent('offline_claimed', { amount, multiplier });
         }
+      },
+
+      unlockCG: (cgId) => {
+        if (!cgId || get().unlockedCGs.includes(cgId)) return;
+        set((state) => ({ unlockedCGs: [...state.unlockedCGs, cgId] }));
+        get().trackEvent('cg_unlocked', { cgId });
+      },
+
+      toggleMonthlyPass: () => {
+        const next = !get().isMonthlyPassActive;
+        set({ isMonthlyPassActive: next });
+        get().trackEvent(next ? 'monthly_pass_activated' : 'monthly_pass_deactivated');
+      },
+
+      completeDailyEvent: (eventId, reward) => {
+        const now = Date.now();
+        const patch = { dailyEventCooldownUntil: now + DAILY_EVENT_COOLDOWN_MS };
+        if (reward.type === 'boost') {
+          patch.boostUntil = now + reward.boostSec * 1000;
+          patch.boostMult = reward.boostMult;
+        } else {
+          patch.wealth = get().wealth + reward.amount;
+        }
+        set(patch);
+        get().trackEvent('daily_event_completed', { eventId, ...reward });
       },
 
       upgradeBusiness: (id) => {
@@ -201,6 +259,11 @@ export const useGameStore = create(
           completedEpisodes: [],
           lastEpisodeResult: null,
           analytics: [],
+          unlockedCGs: [],
+          isMonthlyPassActive: false,
+          boostUntil: 0,
+          boostMult: 1,
+          dailyEventCooldownUntil: 0,
         });
       },
     }),

@@ -7,7 +7,7 @@ import {
   getPortraitCandidateUrls,
 } from '../utils/imageLoader';
 
-function FallbackImage({ candidates, alt, className, placeholderLabel }) {
+export function FallbackImage({ candidates, alt, className, placeholderLabel }) {
   const [idx, setIdx] = useState(0);
   const [failed, setFailed] = useState(false);
 
