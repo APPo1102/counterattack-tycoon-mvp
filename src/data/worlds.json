@@ -1,0 +1,742 @@
+[
+  {
+    "id": "w01_urban_tycoon",
+    "order": 1,
+    "name": "都市財團：星河繼承人",
+    "genre": "都市商戰",
+    "tagline": "從外送員到江城首富，用資本碾壓勢利眼",
+    "isDefault": true,
+    "currency": {
+      "name": "財力",
+      "unit": "$",
+      "conversionRate": 1.0
+    },
+    "industries": [
+      {
+        "id": "cafe",
+        "name": "星河咖啡館",
+        "baseIncome": 3,
+        "baseCost": 100,
+        "growthRate": 1.45
+      },
+      {
+        "id": "tech",
+        "name": "星河科技",
+        "baseIncome": 22,
+        "baseCost": 1200,
+        "growthRate": 1.45
+      },
+      {
+        "id": "holdings",
+        "name": "星河控股",
+        "baseIncome": 180,
+        "baseCost": 12000,
+        "growthRate": 1.45
+      }
+    ],
+    "available": true
+  },
+  {
+    "id": "w02_cultivation",
+    "order": 2,
+    "name": "都市修仙：重返金丹期",
+    "genre": "修仙逆襲",
+    "tagline": "帶著前世資本化為靈石，一劍斬斷豪門婚約",
+    "isDefault": false,
+    "currency": {
+      "name": "靈石",
+      "unit": "靈石",
+      "conversionRate": 0.05
+    },
+    "industries": [
+      {
+        "id": "ind_1",
+        "name": "靈草聚靈陣",
+        "baseIncome": 20,
+        "baseCost": 120,
+        "growthRate": 1.45
+      },
+      {
+        "id": "ind_2",
+        "name": "煉丹閣分號",
+        "baseIncome": 110,
+        "baseCost": 950,
+        "growthRate": 1.45
+      },
+      {
+        "id": "ind_3",
+        "name": "上古靈脈礦場",
+        "baseIncome": 600,
+        "baseCost": 6200,
+        "growthRate": 1.45
+      }
+    ],
+    "available": false
+  },
+  {
+    "id": "w03_entertainment",
+    "order": 3,
+    "name": "娛樂圈：過氣頂流逆襲",
+    "genre": "演藝圈爽劇",
+    "tagline": "資金化為公關熱度，從全網黑一路殺回影帝／影后",
+    "isDefault": false,
+    "currency": {
+      "name": "星光熱度",
+      "unit": "熱度",
+      "conversionRate": 0.2
+    },
+    "industries": [
+      {
+        "id": "ind_1",
+        "name": "短劇爆款工作室",
+        "baseIncome": 18,
+        "baseCost": 110,
+        "growthRate": 1.45
+      },
+      {
+        "id": "ind_2",
+        "name": "頂級經紀公司",
+        "baseIncome": 95,
+        "baseCost": 850,
+        "growthRate": 1.45
+      },
+      {
+        "id": "ind_3",
+        "name": "星光影視集團",
+        "baseIncome": 520,
+        "baseCost": 5400,
+        "growthRate": 1.45
+      }
+    ],
+    "available": true
+  },
+  {
+    "id": "w04_ancient_merchant",
+    "order": 4,
+    "name": "古代商賈：江南第一皇商",
+    "genre": "古風經商",
+    "tagline": "現代財富折算紋銀，買斷江南絲綢與鹽鐵",
+    "isDefault": false,
+    "currency": {
+      "name": "紋銀",
+      "unit": "兩",
+      "conversionRate": 0.1
+    },
+    "industries": [
+      {
+        "id": "ind_1",
+        "name": "江南絲綢坊",
+        "baseIncome": 16,
+        "baseCost": 105,
+        "growthRate": 1.45
+      },
+      {
+        "id": "ind_2",
+        "name": "京城連鎖茶樓",
+        "baseIncome": 90,
+        "baseCost": 820,
+        "growthRate": 1.45
+      },
+      {
+        "id": "ind_3",
+        "name": "官辦漕運票號",
+        "baseIncome": 480,
+        "baseCost": 5100,
+        "growthRate": 1.45
+      }
+    ],
+    "available": false
+  },
+  {
+    "id": "w05_medical_god",
+    "order": 5,
+    "name": "神醫下山：絕世聖手",
+    "genre": "神醫打臉",
+    "tagline": "財力化作行醫功德，一針救活首富震驚醫學界",
+    "isDefault": false,
+    "currency": {
+      "name": "功德值",
+      "unit": "功德",
+      "conversionRate": 0.08
+    },
+    "industries": [
+      {
+        "id": "ind_1",
+        "name": "古方養生堂",
+        "baseIncome": 22,
+        "baseCost": 130,
+        "growthRate": 1.45
+      },
+      {
+        "id": "ind_2",
+        "name": "私立名醫診所",
+        "baseIncome": 120,
+        "baseCost": 1000,
+        "growthRate": 1.45
+      },
+      {
+        "id": "ind_3",
+        "name": "國際生技製藥",
+        "baseIncome": 640,
+        "baseCost": 6500,
+        "growthRate": 1.45
+      }
+    ],
+    "available": false
+  },
+  {
+    "id": "w06_cyberpunk",
+    "order": 6,
+    "name": "賽博財閥：霓虹夜城之王",
+    "genre": "賽博龐克",
+    "tagline": "舊世貨幣兌換加密信用點，駭入巨企核心",
+    "isDefault": false,
+    "currency": {
+      "name": "信用點",
+      "unit": "CR",
+      "conversionRate": 0.5
+    },
+    "industries": [
+      {
+        "id": "ind_1",
+        "name": "地下義體診所",
+        "baseIncome": 25,
+        "baseCost": 150,
+        "growthRate": 1.45
+      },
+      {
+        "id": "ind_2",
+        "name": "量子算力黑市",
+        "baseIncome": 135,
+        "baseCost": 1100,
+        "growthRate": 1.45
+      },
+      {
+        "id": "ind_3",
+        "name": "軌道空間站控股",
+        "baseIncome": 720,
+        "baseCost": 7200,
+        "growthRate": 1.45
+      }
+    ],
+    "available": false
+  },
+  {
+    "id": "w07_apocalypse",
+    "order": 7,
+    "name": "末日囤貨：百億安全屋",
+    "genre": "末日爽劇",
+    "tagline": "把前世存款全換成生存物資，極寒降臨坐看反派求饒",
+    "isDefault": false,
+    "currency": {
+      "name": "生存物資",
+      "unit": "物資",
+      "conversionRate": 0.15
+    },
+    "industries": [
+      {
+        "id": "ind_1",
+        "name": "太陽能溫室農場",
+        "baseIncome": 20,
+        "baseCost": 125,
+        "growthRate": 1.45
+      },
+      {
+        "id": "ind_2",
+        "name": "地下恆溫倉儲",
+        "baseIncome": 105,
+        "baseCost": 900,
+        "growthRate": 1.45
+      },
+      {
+        "id": "ind_3",
+        "name": "堡壘級淨水核心",
+        "baseIncome": 580,
+        "baseCost": 5900,
+        "growthRate": 1.45
+      }
+    ],
+    "available": false
+  },
+  {
+    "id": "w08_esports",
+    "order": 8,
+    "name": "電競傳奇：退役戰神歸來",
+    "genre": "熱血電競",
+    "tagline": "財力轉為戰隊聲望，買下俱樂部暴打叛徒隊友",
+    "isDefault": false,
+    "currency": {
+      "name": "戰隊聲望",
+      "unit": "聲望",
+      "conversionRate": 0.25
+    },
+    "industries": [
+      {
+        "id": "ind_1",
+        "name": "青訓電競網咖",
+        "baseIncome": 18,
+        "baseCost": 110,
+        "growthRate": 1.45
+      },
+      {
+        "id": "ind_2",
+        "name": "頂流實況公會",
+        "baseIncome": 98,
+        "baseCost": 860,
+        "growthRate": 1.45
+      },
+      {
+        "id": "ind_3",
+        "name": "世界賽冠軍戰隊",
+        "baseIncome": 540,
+        "baseCost": 5600,
+        "growthRate": 1.45
+      }
+    ],
+    "available": true
+  },
+  {
+    "id": "w09_campus_genius",
+    "order": 9,
+    "name": "校園學神：重回高三逆襲",
+    "genre": "校園重生",
+    "tagline": "輪迴閱歷化為學霸積分，滿分屠榜打臉勢利班導",
+    "isDefault": false,
+    "currency": {
+      "name": "學霸積分",
+      "unit": "積分",
+      "conversionRate": 0.3
+    },
+    "industries": [
+      {
+        "id": "ind_1",
+        "name": "狀元筆記出版",
+        "baseIncome": 15,
+        "baseCost": 100,
+        "growthRate": 1.45
+      },
+      {
+        "id": "ind_2",
+        "name": "AI 線上家教平台",
+        "baseIncome": 88,
+        "baseCost": 780,
+        "growthRate": 1.45
+      },
+      {
+        "id": "ind_3",
+        "name": "國際奧賽獎學基金",
+        "baseIncome": 470,
+        "baseCost": 4900,
+        "growthRate": 1.45
+      }
+    ],
+    "available": true
+  },
+  {
+    "id": "w10_culinary_god",
+    "order": 10,
+    "name": "食神降臨：米其林暗黑料理王",
+    "genre": "美食逆襲",
+    "tagline": "財力化為美食口碑，一道蛋炒飯征服評審團",
+    "isDefault": false,
+    "currency": {
+      "name": "美食口碑",
+      "unit": "口碑",
+      "conversionRate": 0.2
+    },
+    "industries": [
+      {
+        "id": "ind_1",
+        "name": "深夜排隊大排檔",
+        "baseIncome": 17,
+        "baseCost": 105,
+        "growthRate": 1.45
+      },
+      {
+        "id": "ind_2",
+        "name": "黑珍珠私房菜",
+        "baseIncome": 92,
+        "baseCost": 830,
+        "growthRate": 1.45
+      },
+      {
+        "id": "ind_3",
+        "name": "全球米其林餐飲集團",
+        "baseIncome": 510,
+        "baseCost": 5300,
+        "growthRate": 1.45
+      }
+    ],
+    "available": true
+  },
+  {
+    "id": "w11_antique_eye",
+    "order": 11,
+    "name": "黃金瞳：古玩撿漏之王",
+    "genre": "鑑寶撿漏",
+    "tagline": "資本化為鑑賞眼力，地攤百元撿漏億元國寶",
+    "isDefault": false,
+    "currency": {
+      "name": "鑑賞力",
+      "unit": "眼力",
+      "conversionRate": 0.12
+    },
+    "industries": [
+      {
+        "id": "ind_1",
+        "name": "古玩街撿漏攤",
+        "baseIncome": 19,
+        "baseCost": 115,
+        "growthRate": 1.45
+      },
+      {
+        "id": "ind_2",
+        "name": "名家修復工坊",
+        "baseIncome": 102,
+        "baseCost": 890,
+        "growthRate": 1.45
+      },
+      {
+        "id": "ind_3",
+        "name": "皇家拍賣行股份",
+        "baseIncome": 560,
+        "baseCost": 5700,
+        "growthRate": 1.45
+      }
+    ],
+    "available": true
+  },
+  {
+    "id": "w12_wall_street",
+    "order": 12,
+    "name": "華爾街之狼：做空華爾街",
+    "genre": "金融商戰",
+    "tagline": "財力兌換美金資本，一夜間狙擊空頭大鱷",
+    "isDefault": false,
+    "currency": {
+      "name": "美金資本",
+      "unit": "USD",
+      "conversionRate": 0.03
+    },
+    "industries": [
+      {
+        "id": "ind_1",
+        "name": "高頻量化交易",
+        "baseIncome": 28,
+        "baseCost": 160,
+        "growthRate": 1.45
+      },
+      {
+        "id": "ind_2",
+        "name": "對沖基金合夥",
+        "baseIncome": 150,
+        "baseCost": 1250,
+        "growthRate": 1.45
+      },
+      {
+        "id": "ind_3",
+        "name": "跨國投資銀行",
+        "baseIncome": 800,
+        "baseCost": 8000,
+        "growthRate": 1.45
+      }
+    ],
+    "available": true
+  },
+  {
+    "id": "w13_palace_scheme",
+    "order": 13,
+    "name": "宮鬥權謀：冷宮逆襲掌權",
+    "genre": "古風權謀",
+    "tagline": "資本轉化為宮廷威望，步步為營掀翻權貴",
+    "isDefault": false,
+    "currency": {
+      "name": "威望值",
+      "unit": "威望",
+      "conversionRate": 0.1
+    },
+    "industries": [
+      {
+        "id": "ind_1",
+        "name": "御膳茶點坊",
+        "baseIncome": 16,
+        "baseCost": 100,
+        "growthRate": 1.45
+      },
+      {
+        "id": "ind_2",
+        "name": "內務府採辦權",
+        "baseIncome": 90,
+        "baseCost": 810,
+        "growthRate": 1.45
+      },
+      {
+        "id": "ind_3",
+        "name": "皇室宗親盟約",
+        "baseIncome": 490,
+        "baseCost": 5100,
+        "growthRate": 1.45
+      }
+    ],
+    "available": false
+  },
+  {
+    "id": "w14_tech_founder",
+    "order": 14,
+    "name": "矽谷神話：AI 獨角獸創辦人",
+    "genre": "科技創業",
+    "tagline": "資金化作算力股權，用開源大模型橫掃巨頭",
+    "isDefault": false,
+    "currency": {
+      "name": "算力股權",
+      "unit": "算力",
+      "conversionRate": 0.18
+    },
+    "industries": [
+      {
+        "id": "ind_1",
+        "name": "獨立開發者應用",
+        "baseIncome": 24,
+        "baseCost": 140,
+        "growthRate": 1.45
+      },
+      {
+        "id": "ind_2",
+        "name": "GPU 算力叢集",
+        "baseIncome": 130,
+        "baseCost": 1050,
+        "growthRate": 1.45
+      },
+      {
+        "id": "ind_3",
+        "name": "通用 AI 實驗室",
+        "baseIncome": 690,
+        "baseCost": 7000,
+        "growthRate": 1.45
+      }
+    ],
+    "available": true
+  },
+  {
+    "id": "w15_martial_arts",
+    "order": 15,
+    "name": "武道宗師：國術無雙",
+    "genre": "武道熱血",
+    "tagline": "財力化為修煉真氣，踢館擂台一拳震懾全場",
+    "isDefault": false,
+    "currency": {
+      "name": "真氣修為",
+      "unit": "真氣",
+      "conversionRate": 0.06
+    },
+    "industries": [
+      {
+        "id": "ind_1",
+        "name": "傳統國術武館",
+        "baseIncome": 20,
+        "baseCost": 120,
+        "growthRate": 1.45
+      },
+      {
+        "id": "ind_2",
+        "name": "武道藥浴秘方",
+        "baseIncome": 112,
+        "baseCost": 960,
+        "growthRate": 1.45
+      },
+      {
+        "id": "ind_3",
+        "name": "天下武盟總舵",
+        "baseIncome": 610,
+        "baseCost": 6200,
+        "growthRate": 1.45
+      }
+    ],
+    "available": false
+  },
+  {
+    "id": "w16_live_commerce",
+    "order": 16,
+    "name": "直播帶貨：百億銷冠傳奇",
+    "genre": "網紅商戰",
+    "tagline": "財力轉為帶貨流量，單場破億打臉黑心 MCN",
+    "isDefault": false,
+    "currency": {
+      "name": "帶貨流量",
+      "unit": "流量",
+      "conversionRate": 0.4
+    },
+    "industries": [
+      {
+        "id": "ind_1",
+        "name": "爆款選品供應鏈",
+        "baseIncome": 19,
+        "baseCost": 115,
+        "growthRate": 1.45
+      },
+      {
+        "id": "ind_2",
+        "name": "萬人直播基地",
+        "baseIncome": 104,
+        "baseCost": 910,
+        "growthRate": 1.45
+      },
+      {
+        "id": "ind_3",
+        "name": "全網超級 MCN 帝國",
+        "baseIncome": 570,
+        "baseCost": 5800,
+        "growthRate": 1.45
+      }
+    ],
+    "available": true
+  },
+  {
+    "id": "w17_racing_god",
+    "order": 17,
+    "name": "秋名車神：地下賽車帝王",
+    "genre": "極速飆車",
+    "tagline": "財力換成改裝點數，開老爺車海放千萬超跑",
+    "isDefault": false,
+    "currency": {
+      "name": "改裝點數",
+      "unit": "改裝點",
+      "conversionRate": 0.22
+    },
+    "industries": [
+      {
+        "id": "ind_1",
+        "name": "深夜改裝車房",
+        "baseIncome": 21,
+        "baseCost": 125,
+        "growthRate": 1.45
+      },
+      {
+        "id": "ind_2",
+        "name": "碳纖維空力廠",
+        "baseIncome": 115,
+        "baseCost": 980,
+        "growthRate": 1.45
+      },
+      {
+        "id": "ind_3",
+        "name": "國際 F1 私人車隊",
+        "baseIncome": 620,
+        "baseCost": 6300,
+        "growthRate": 1.45
+      }
+    ],
+    "available": true
+  },
+  {
+    "id": "w18_real_estate",
+    "order": 18,
+    "name": "地產大亨：舊城改造之王",
+    "genre": "地產逆襲",
+    "tagline": "資金轉成黃金地契，搶先囤地讓開發商跪求合作",
+    "isDefault": false,
+    "currency": {
+      "name": "地契資產",
+      "unit": "地契",
+      "conversionRate": 0.04
+    },
+    "industries": [
+      {
+        "id": "ind_1",
+        "name": "老街精品民宿",
+        "baseIncome": 23,
+        "baseCost": 135,
+        "growthRate": 1.45
+      },
+      {
+        "id": "ind_2",
+        "name": "捷運商圈商場",
+        "baseIncome": 125,
+        "baseCost": 1020,
+        "growthRate": 1.45
+      },
+      {
+        "id": "ind_3",
+        "name": "CBD 摩天大樓群",
+        "baseIncome": 670,
+        "baseCost": 6800,
+        "growthRate": 1.45
+      }
+    ],
+    "available": true
+  },
+  {
+    "id": "w19_interstellar",
+    "order": 19,
+    "name": "星際艦長：銀河貿易帝國",
+    "genre": "星際科幻",
+    "tagline": "地球財富壓縮為星際能源，買下艦隊稱霸星海",
+    "isDefault": false,
+    "currency": {
+      "name": "星際能源",
+      "unit": "星能",
+      "conversionRate": 0.02
+    },
+    "industries": [
+      {
+        "id": "ind_1",
+        "name": "小行星採礦船",
+        "baseIncome": 30,
+        "baseCost": 180,
+        "growthRate": 1.45
+      },
+      {
+        "id": "ind_2",
+        "name": "躍遷星門收費站",
+        "baseIncome": 165,
+        "baseCost": 1350,
+        "growthRate": 1.45
+      },
+      {
+        "id": "ind_3",
+        "name": "銀河聯邦商會艦隊",
+        "baseIncome": 880,
+        "baseCost": 8800,
+        "growthRate": 1.45
+      }
+    ],
+    "available": false
+  },
+  {
+    "id": "w20_reborn_80s",
+    "order": 20,
+    "name": "重返八零：擺攤成首富",
+    "genre": "年代重生",
+    "tagline": "跨世資金化為時代紅利，從夜市小攤做到實業巨頭",
+    "isDefault": false,
+    "currency": {
+      "name": "時代紅利",
+      "unit": "萬元戶",
+      "conversionRate": 0.15
+    },
+    "industries": [
+      {
+        "id": "ind_1",
+        "name": "夜市爆款服裝攤",
+        "baseIncome": 14,
+        "baseCost": 90,
+        "growthRate": 1.45
+      },
+      {
+        "id": "ind_2",
+        "name": "外貿家電代工廠",
+        "baseIncome": 82,
+        "baseCost": 750,
+        "growthRate": 1.45
+      },
+      {
+        "id": "ind_3",
+        "name": "跨國實業貿易集團",
+        "baseIncome": 440,
+        "baseCost": 4600,
+        "growthRate": 1.45
+      }
+    ],
+    "available": false
+  }
+]

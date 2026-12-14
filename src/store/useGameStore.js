@@ -1,5 +1,8 @@
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
+import worldsData from '../data/worlds.json';
+import episodesData from '../data/episodes.json';
+import { HOME_WORLD_ID, getStartingResource } from '../utils/reincarnationConverter';
 
 export const INITIAL_BUSINESSES = [
   { id: 'cafe', name: '星河咖啡館', desc: '隱於鬧市的秘密據點', level: 1, baseCost: 100, baseIncome: 3 },
@@ -13,7 +16,30 @@ export const ROUTE_PROFILES = {
 };
 
 export function getUpgradeCost(biz) {
-  return Math.floor(biz.baseCost * Math.pow(1.45, biz.level));
+  return Math.floor(biz.baseCost * Math.pow(biz.growthRate || 1.45, biz.level));
+}
+
+export function getWorld(worldId) {
+  return worldsData.find((w) => w.id === worldId) || worldsData.find((w) => w.id === HOME_WORLD_ID);
+}
+
+// Episodes without a worldId belong to the home world.
+export function getActiveEpisodes(worldId) {
+  const id = worldId || HOME_WORLD_ID;
+  return episodesData.filter((ep) => (ep.worldId || HOME_WORLD_ID) === id);
+}
+
+function buildBusinesses(world) {
+  if (!world || world.id === HOME_WORLD_ID) return INITIAL_BUSINESSES;
+  return world.industries.map((ind, i) => ({
+    id: ind.id,
+    name: ind.name,
+    desc: world.genre,
+    level: i === 0 ? 1 : 0,
+    baseCost: ind.baseCost,
+    baseIncome: ind.baseIncome,
+    growthRate: ind.growthRate,
+  }));
 }
 
 export const MONTHLY_PASS_MULT = 1.5;
@@ -71,6 +97,9 @@ export const useGameStore = create(
       boostUntil: 0,
       boostMult: 1,
       dailyEventCooldownUntil: 0,
+      currentWorldId: HOME_WORLD_ID,
+      visitedWorlds: [HOME_WORLD_ID],
+      worldStartResource: 0,
 
       trackEvent: (eventName, payload = {}) => {
         const entry = {
@@ -217,27 +246,42 @@ export const useGameStore = create(
         });
       },
 
-      triggerReincarnation: () => {
+      reincarnateToWorld: (targetWorldId) => {
         const state = get();
+        const targetWorld = getWorld(targetWorldId);
+        if (!targetWorld?.available) return;
         const nextCount = state.reincarnationCount + 1;
         const addedBonus = Number((Math.log10(Math.max(100, state.wealth)) * 0.25).toFixed(2));
         const nextBonus = Number((state.reincarnationBonus + addedBonus).toFixed(2));
-        const nextStartWealth = Math.floor(150 + state.wealth * 0.08);
+        const startingResource = getStartingResource(state.wealth, targetWorld, state.reincarnationCount);
+        const isHome = targetWorld.id === HOME_WORLD_ID;
+        const firstEpisode = getActiveEpisodes(targetWorld.id)[0];
         set({
+          currentWorldId: targetWorld.id,
+          visitedWorlds: state.visitedWorlds.includes(targetWorld.id)
+            ? state.visitedWorlds
+            : [...state.visitedWorlds, targetWorld.id],
+          worldStartResource: isHome ? 0 : startingResource,
           reincarnationCount: nextCount,
           reincarnationBonus: nextBonus,
-          startingWealthBonus: nextStartWealth,
-          wealth: nextStartWealth,
+          startingWealthBonus: startingResource,
+          wealth: startingResource,
           storyMultiplier: 1,
-          businesses: INITIAL_BUSINESSES,
-          viewMode: 'IDLE',
+          businesses: buildBusinesses(targetWorld),
+          // Other worlds open straight into their first episode; the home world starts idle as before.
+          viewMode: isHome || !firstEpisode ? 'IDLE' : 'STORY',
           currentEpisodeIndex: 0,
-          currentNodeId: null,
+          currentNodeId: isHome || !firstEpisode ? null : firstEpisode.nodes[0].id,
           isTempCardActive: false,
           completedEpisodes: [],
           lastEpisodeResult: null,
         });
-        get().trackEvent('reincarnation_triggered', { world: nextCount, nextBonus, nextStartWealth });
+        get().trackEvent('reincarnation_triggered', {
+          world: nextCount,
+          worldId: targetWorld.id,
+          nextBonus,
+          startingResource,
+        });
       },
 
       resetAllData: () => {
@@ -264,6 +308,9 @@ export const useGameStore = create(
           boostUntil: 0,
           boostMult: 1,
           dailyEventCooldownUntil: 0,
+          currentWorldId: HOME_WORLD_ID,
+          visitedWorlds: [HOME_WORLD_ID],
+          worldStartResource: 0,
         });
       },
     }),

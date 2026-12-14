@@ -17,7 +17,6 @@ import {
   Images,
   Zap,
 } from 'lucide-react';
-import episodesData from './data/episodes.json';
 import dailyEvents from './data/dailyEvents.json';
 import {
   useGameStore,
@@ -26,13 +25,17 @@ import {
   calcIncomePerSec,
   calcLiveIncomePerSec,
   getCgId,
+  getWorld,
+  getActiveEpisodes,
 } from './store/useGameStore';
+import { HOME_WORLD_ID, formatWorldCurrency, getEffectiveReqWealth } from './utils/reincarnationConverter';
 import { preloadShotImage } from './utils/imageLoader';
 import { showRewardedAd, AD_PLACEMENTS } from './services/adService';
 import SceneRenderer from './components/SceneRenderer';
 import GalleryModal from './components/GalleryModal';
 import DailyEventModal from './components/DailyEventModal';
 import VipPassModal from './components/VipPassModal';
+import ReincarnationModal from './components/ReincarnationModal';
 
 const MOCK_AD_SECONDS = 5;
 
@@ -64,7 +67,13 @@ function interpolateText(text, route) {
 export default function App() {
   const store = useGameStore();
   const profile = ROUTE_PROFILES[store.route];
-  const currentEpisode = episodesData[store.currentEpisodeIndex] || episodesData[0];
+  const world = getWorld(store.currentWorldId);
+  const isHomeWorld = world.id === HOME_WORLD_ID;
+  const activeEpisodes = getActiveEpisodes(world.id);
+  // Only the home world has Tier 3 CGs, so the gallery lists its episodes.
+  const galleryEpisodes = getActiveEpisodes(HOME_WORLD_ID);
+  const currentEpisode = activeEpisodes[store.currentEpisodeIndex] || activeEpisodes[0];
+  const money = (n) => (isHomeWorld ? `$${formatMoney(n)}` : formatWorldCurrency(n, world.currency));
   const now = Date.now();
   const incomePerSec = calcLiveIncomePerSec(store, now);
   const baseIncomePerSec = calcIncomePerSec(
@@ -84,6 +93,7 @@ export default function App() {
   const [showGallery, setShowGallery] = useState(false);
   const [showVipPass, setShowVipPass] = useState(false);
   const [activeDailyEvent, setActiveDailyEvent] = useState(null);
+  const [showReincarnation, setShowReincarnation] = useState(false);
 
   useEffect(() => {
     store.checkOfflineEarnings();
@@ -120,7 +130,7 @@ export default function App() {
     const { granted } = await runRewardedAd(AD_PLACEMENTS.TEMP_BLACK_CARD);
     if (!granted) return;
     store.activateTempCard(episode.id);
-    store.unlockCG(getCgId(episode));
+    if (!episode.worldId) store.unlockCG(getCgId(episode));
     store.setCurrentNodeId(opt.next);
   };
 
@@ -186,7 +196,7 @@ export default function App() {
     else store.finishEpisode(currentEpisode, '完美逆襲');
   };
 
-  const allCompleted = store.completedEpisodes.length >= episodesData.length;
+  const allCompleted = store.completedEpisodes.length >= activeEpisodes.length;
 
   if (!store.hasSeenIntro) {
     return (
@@ -233,10 +243,10 @@ export default function App() {
           <div className="flex items-center gap-2">
             <Crown className="h-5 w-5 text-amber-400" />
             <div className="leading-tight">
-              <div className="text-[11px] text-amber-300/80">第 {store.reincarnationCount} 世 · 總財力</div>
+              <div className="text-[11px] text-amber-300/80">第 {store.reincarnationCount} 世 · {isHomeWorld ? '總財力' : world.currency.name}</div>
               <div className="flex items-baseline gap-2">
-                <span className="text-base font-extrabold text-amber-200">${formatMoney(store.wealth)}</span>
-                <span className="text-[11px] font-medium text-emerald-400">+${formatMoney(incomePerSec)}/秒</span>
+                <span className="text-base font-extrabold text-amber-200">{money(store.wealth)}</span>
+                <span className="text-[11px] font-medium text-emerald-400">+{money(incomePerSec)}/秒</span>
                 {boostActive && (
                   <span className="rounded bg-emerald-500/15 px-1 text-[10px] font-bold text-emerald-300">
                     ×{store.boostMult} {formatCountdown(store.boostUntil - now)}
@@ -270,6 +280,9 @@ export default function App() {
                   </span>
                 </div>
                 <div className="mt-3 rounded-xl border border-white/5 bg-black/50 p-3">
+                  {!isHomeWorld && (
+                    <div className="mb-1 text-[10px] font-bold tracking-wider text-emerald-300">{world.name}</div>
+                  )}
                   <div className="text-[11px] text-amber-400/90">{currentEpisode.subtitle}</div>
                   <div className="mt-0.5 text-base font-bold text-white">{currentEpisode.title}</div>
                   <p className="mt-1 text-xs text-zinc-400">{interpolateText(currentEpisode.nextHint, store.route)}</p>
@@ -283,7 +296,7 @@ export default function App() {
                 </button>
                 {allCompleted && (
                   <button
-                    onClick={store.triggerReincarnation}
+                    onClick={() => setShowReincarnation(true)}
                     className="mt-2.5 flex w-full items-center justify-center gap-2 rounded-xl border border-amber-400/50 bg-amber-500/15 py-2.5 text-xs font-bold text-amber-200"
                   >
                     <Sparkles className="h-4 w-4" />
@@ -300,7 +313,7 @@ export default function App() {
                   <Images className="h-4 w-4 text-amber-400" />
                   名場面圖鑑
                   <span className="absolute right-1.5 top-1.5 rounded-full bg-amber-500/20 px-1.5 text-[9px] text-amber-300">
-                    {store.unlockedCGs.length}/{episodesData.length}
+                    {store.unlockedCGs.length}/{galleryEpisodes.length}
                   </span>
                 </button>
                 <button
@@ -344,7 +357,7 @@ export default function App() {
                           className={`rounded-lg px-3.5 py-2 text-xs font-bold transition ${canAfford ? 'bg-amber-400 text-black active:scale-95' : 'cursor-not-allowed bg-zinc-800 text-zinc-500'}`}
                         >
                           <div>升級</div>
-                          <div className="text-[10px] font-normal">${formatMoney(cost)}</div>
+                          <div className="text-[10px] font-normal">{money(cost)}</div>
                         </button>
                       </div>
                     );
@@ -451,9 +464,10 @@ export default function App() {
                   <p className="mb-4 text-sm font-medium text-white">{interpolateText(currentNode.prompt, store.route)}</p>
                   <div className="space-y-3">
                     {currentNode.options.map((opt) => {
+                      const req = getEffectiveReqWealth(opt, store.worldStartResource);
                       const unlocked =
-                        opt.reqWealth === 0 || store.wealth >= opt.reqWealth || (opt.tier === 3 && store.isTempCardActive);
-                      const deficit = Math.max(0, opt.reqWealth - store.wealth);
+                        req === 0 || store.wealth >= req || (opt.tier === 3 && store.isTempCardActive);
+                      const deficit = Math.max(0, req - store.wealth);
                       return (
                         <div
                           key={opt.tier}
@@ -464,11 +478,11 @@ export default function App() {
                               Tier {opt.tier} · {opt.style}
                             </span>
                             <span className={unlocked ? 'text-emerald-400' : 'text-rose-400'}>
-                              {opt.reqWealth === 0
+                              {req === 0
                                 ? '無門檻'
                                 : unlocked
                                   ? '已達標'
-                                  : `需 $${formatMoney(opt.reqWealth)}（差 $${formatMoney(deficit)}）`}
+                                  : `需 ${money(req)}（差 ${money(deficit)}）`}
                             </span>
                           </div>
                           <p className="mt-1.5 text-xs leading-relaxed text-amber-50">{interpolateText(opt.label, store.route)}</p>
@@ -480,7 +494,7 @@ export default function App() {
                                   tier: opt.tier,
                                   usedTempCard: opt.tier === 3 && store.isTempCardActive,
                                 });
-                                if (opt.tier === 3) store.unlockCG(getCgId(currentEpisode));
+                                if (opt.tier === 3 && !currentEpisode.worldId) store.unlockCG(getCgId(currentEpisode));
                                 store.setCurrentNodeId(opt.next);
                               }}
                               className="mt-2.5 w-full rounded-lg bg-amber-400 py-2 text-xs font-bold text-black"
@@ -527,7 +541,7 @@ export default function App() {
               <div className="w-full rounded-2xl border border-amber-400/50 bg-[#121116] p-5 text-center">
                 <Sparkles className="mx-auto h-8 w-8 text-amber-400" />
                 <h3 className="mt-2 text-base font-bold text-amber-200">離線產業收益結算</h3>
-                <p className="mt-2 text-2xl font-extrabold text-emerald-400">+${formatMoney(store.pendingOfflineEarnings)}</p>
+                <p className="mt-2 text-2xl font-extrabold text-emerald-400">+{money(store.pendingOfflineEarnings)}</p>
                 <button
                   onClick={claimOfflineDouble}
                   className="mt-4 flex w-full items-center justify-center gap-1.5 rounded-xl bg-gradient-to-r from-amber-500 via-yellow-400 to-amber-500 py-2.5 text-sm font-bold text-black"
@@ -553,7 +567,7 @@ export default function App() {
 
         {showGallery && (
           <GalleryModal
-            episodes={episodesData}
+            episodes={galleryEpisodes}
             unlockedCGs={store.unlockedCGs}
             route={store.route}
             artStyle={store.artStyle}
@@ -572,6 +586,19 @@ export default function App() {
               setActiveDailyEvent(null);
             }}
             onClose={() => setActiveDailyEvent(null)}
+          />
+        )}
+
+        {showReincarnation && (
+          <ReincarnationModal
+            currentWorldId={world.id}
+            currentWealth={store.wealth}
+            reincarnationCount={store.reincarnationCount}
+            onConfirmReincarnate={(targetWorld) => {
+              store.reincarnateToWorld(targetWorld.id);
+              setShowReincarnation(false);
+            }}
+            onClose={() => setShowReincarnation(false)}
           />
         )}
 
@@ -613,7 +640,7 @@ export default function App() {
               <CheckCircle2 className="mx-auto h-10 w-10 text-emerald-400" />
               <h3 className="mt-2 text-lg font-bold text-amber-200">{store.lastEpisodeResult.title} · 通關！</h3>
               <div className="mt-3 space-y-1 text-xs text-zinc-300">
-                <div>財富獎勵：+${formatMoney(store.lastEpisodeResult.rewardWealth)}</div>
+                <div>財富獎勵：+{money(store.lastEpisodeResult.rewardWealth)}</div>
                 {store.lastEpisodeResult.rewardMultiplier > 0 && (
                   <div className="text-amber-300">
                     永久秒產倍率：+{Math.round(store.lastEpisodeResult.rewardMultiplier * 100)}%
@@ -621,7 +648,7 @@ export default function App() {
                 )}
               </div>
               <button
-                onClick={() => store.closeEpisodeResult(episodesData.length)}
+                onClick={() => store.closeEpisodeResult(activeEpisodes.length)}
                 className="mt-5 w-full rounded-xl bg-amber-400 py-3 text-sm font-bold text-black"
               >
                 領取獎勵並返回財團

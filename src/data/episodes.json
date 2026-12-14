@@ -720,5 +720,2266 @@
         "next": null
       }
     ]
+  },
+  {
+    "worldId": "w02_cultivation",
+    "id": "w02_cultivation_ep01",
+    "episodeNumber": 1,
+    "title": "重返金丹期 · 初露鋒芒",
+    "subtitle": "EP01 · 修仙逆襲世界",
+    "nextHint": "已在「都市修仙：重返金丹期」站穩腳跟！繼續累積靈石，或開啟下一次諸天輪迴",
+    "rewardMultiplier": 0.5,
+    "rewardWealth": 2500,
+    "nodes": [
+      {
+        "id": "w02_cultivation_n0",
+        "renderMode": "layered",
+        "bgId": "bg_manor_ballroom",
+        "characterId": "su_elder",
+        "emotion": "smug",
+        "speaker": "旁白",
+        "speakerRole": "narrator",
+        "text": "丹宗長老嘲笑你靈根廢柴，當眾撕毀婚約！",
+        "next": "w02_cultivation_n1"
+      },
+      {
+        "id": "w02_cultivation_n1",
+        "renderMode": "layered",
+        "bgId": "bg_manor_ballroom",
+        "characterId": "su_elder",
+        "emotion": "smug",
+        "speaker": "丹宗長老",
+        "speakerRole": "villain",
+        "text": "哼，{protagonist}，憑你這點微末家底也敢跟我叫板？",
+        "next": "w02_cultivation_n2"
+      },
+      {
+        "id": "w02_cultivation_n2",
+        "renderMode": "layered",
+        "bgId": "bg_manor_ballroom",
+        "characterId": "partner",
+        "emotion": "determined",
+        "speaker": "{partner}",
+        "speakerRole": "partner",
+        "text": "別聽丹宗長老胡說！{protagonist}，就算這一世從頭開始，我也會站在你這邊！",
+        "next": "w02_cultivation_choice"
+      },
+      {
+        "id": "w02_cultivation_choice",
+        "type": "slap_choice",
+        "prompt": "面對丹宗長老的羞辱，動用你轉世帶來的「靈石」展開反擊：",
+        "options": [
+          {
+            "tier": 1,
+            "style": "保底智取流",
+            "label": "憑藉前世輪迴記憶一眼看穿丹宗長老的破綻，三言兩語反將一軍！",
+            "reqWealth": 0,
+            "next": "w02_cultivation_res_t1"
+          },
+          {
+            "tier": 2,
+            "style": "靈石碾壓流",
+            "label": "直接砸出海量靈石，讓丹宗長老引以為傲的資本瞬間變成笑話！",
+            "reqWealth": 1500,
+            "next": "w02_cultivation_res_t2",
+            "reqWealthStartMult": 3
+          },
+          {
+            "tier": 3,
+            "style": "諸天核彈打臉",
+            "label": "引爆跨世輪迴紅利！頂級大人物親自現身替你撐腰，當場讓丹宗長老身敗名裂！",
+            "reqWealth": 5000,
+            "next": "w02_cultivation_res_t3",
+            "reqWealthStartMult": 10
+          }
+        ]
+      },
+      {
+        "id": "w02_cultivation_res_t1",
+        "renderMode": "layered",
+        "bgId": "bg_manor_ballroom",
+        "characterId": "su_elder",
+        "emotion": "defeated",
+        "speaker": "丹宗長老",
+        "speakerRole": "villain",
+        "text": "你、你怎麼會知道我的底細？！這次算你狠，我們走著瞧！",
+        "next": "w02_cultivation_end"
+      },
+      {
+        "id": "w02_cultivation_res_t2",
+        "renderMode": "layered",
+        "bgId": "bg_manor_ballroom",
+        "characterId": "su_elder",
+        "emotion": "shocked",
+        "speaker": "丹宗長老",
+        "speakerRole": "villain",
+        "text": "這、這麼多靈石？！你根本不是普通人，你到底是什麼來頭？！",
+        "next": "w02_cultivation_end"
+      },
+      {
+        "id": "w02_cultivation_res_t3",
+        "renderMode": "layered",
+        "bgId": "bg_manor_ballroom",
+        "characterId": "vip_boss",
+        "emotion": "respectful",
+        "speaker": "界域大人物",
+        "speakerRole": "npc",
+        "text": "恭迎{protagonist}大駕光臨！丹宗長老有眼無珠，即刻起全界封殺，所有資源雙手奉上！",
+        "next": "w02_cultivation_end"
+      },
+      {
+        "id": "w02_cultivation_end",
+        "renderMode": "layered",
+        "bgId": "bg_manor_ballroom",
+        "characterId": "partner",
+        "emotion": "amazed",
+        "speaker": "{partner}",
+        "speakerRole": "partner",
+        "text": "太痛快了！帶著前世累積的靈石降臨這個世界，簡直像開了掛一樣！",
+        "next": null
+      }
+    ]
+  },
+  {
+    "worldId": "w03_entertainment",
+    "id": "w03_entertainment_ep01",
+    "episodeNumber": 1,
+    "title": "過氣頂流逆襲 · 初露鋒芒",
+    "subtitle": "EP01 · 演藝圈爽劇世界",
+    "nextHint": "已在「娛樂圈：過氣頂流逆襲」站穩腳跟！繼續累積星光熱度，或開啟下一次諸天輪迴",
+    "rewardMultiplier": 0.5,
+    "rewardWealth": 2500,
+    "nodes": [
+      {
+        "id": "w03_entertainment_n0",
+        "renderMode": "layered",
+        "bgId": "bg_banquet_hall",
+        "characterId": "snob_rich",
+        "emotion": "smug",
+        "speaker": "旁白",
+        "speakerRole": "narrator",
+        "text": "流量小生在紅毯晚宴搶走你的壓軸位，還買水軍全網黑你！",
+        "next": "w03_entertainment_n1"
+      },
+      {
+        "id": "w03_entertainment_n1",
+        "renderMode": "layered",
+        "bgId": "bg_banquet_hall",
+        "characterId": "snob_rich",
+        "emotion": "smug",
+        "speaker": "流量小生",
+        "speakerRole": "villain",
+        "text": "哼，{protagonist}，憑你這點微末家底也敢跟我叫板？",
+        "next": "w03_entertainment_n2"
+      },
+      {
+        "id": "w03_entertainment_n2",
+        "renderMode": "layered",
+        "bgId": "bg_banquet_hall",
+        "characterId": "partner",
+        "emotion": "determined",
+        "speaker": "{partner}",
+        "speakerRole": "partner",
+        "text": "別聽流量小生胡說！{protagonist}，就算這一世從頭開始，我也會站在你這邊！",
+        "next": "w03_entertainment_choice"
+      },
+      {
+        "id": "w03_entertainment_choice",
+        "type": "slap_choice",
+        "prompt": "面對流量小生的羞辱，動用你轉世帶來的「星光熱度」展開反擊：",
+        "options": [
+          {
+            "tier": 1,
+            "style": "保底智取流",
+            "label": "憑藉前世輪迴記憶一眼看穿流量小生的破綻，三言兩語反將一軍！",
+            "reqWealth": 0,
+            "next": "w03_entertainment_res_t1"
+          },
+          {
+            "tier": 2,
+            "style": "星光熱度碾壓流",
+            "label": "直接砸出海量星光熱度，讓流量小生引以為傲的資本瞬間變成笑話！",
+            "reqWealth": 1500,
+            "next": "w03_entertainment_res_t2",
+            "reqWealthStartMult": 3
+          },
+          {
+            "tier": 3,
+            "style": "諸天核彈打臉",
+            "label": "引爆跨世輪迴紅利！頂級大人物親自現身替你撐腰，當場讓流量小生身敗名裂！",
+            "reqWealth": 5000,
+            "next": "w03_entertainment_res_t3",
+            "reqWealthStartMult": 10
+          }
+        ]
+      },
+      {
+        "id": "w03_entertainment_res_t1",
+        "renderMode": "layered",
+        "bgId": "bg_banquet_hall",
+        "characterId": "snob_rich",
+        "emotion": "defeated",
+        "speaker": "流量小生",
+        "speakerRole": "villain",
+        "text": "你、你怎麼會知道我的底細？！這次算你狠，我們走著瞧！",
+        "next": "w03_entertainment_end"
+      },
+      {
+        "id": "w03_entertainment_res_t2",
+        "renderMode": "layered",
+        "bgId": "bg_banquet_hall",
+        "characterId": "snob_rich",
+        "emotion": "shocked",
+        "speaker": "流量小生",
+        "speakerRole": "villain",
+        "text": "這、這麼多星光熱度？！你根本不是普通人，你到底是什麼來頭？！",
+        "next": "w03_entertainment_end"
+      },
+      {
+        "id": "w03_entertainment_res_t3",
+        "renderMode": "layered",
+        "bgId": "bg_banquet_hall",
+        "characterId": "vip_boss",
+        "emotion": "respectful",
+        "speaker": "界域大人物",
+        "speakerRole": "npc",
+        "text": "恭迎{protagonist}大駕光臨！流量小生有眼無珠，即刻起全界封殺，所有資源雙手奉上！",
+        "next": "w03_entertainment_end"
+      },
+      {
+        "id": "w03_entertainment_end",
+        "renderMode": "layered",
+        "bgId": "bg_banquet_hall",
+        "characterId": "partner",
+        "emotion": "amazed",
+        "speaker": "{partner}",
+        "speakerRole": "partner",
+        "text": "太痛快了！帶著前世累積的星光熱度降臨這個世界，簡直像開了掛一樣！",
+        "next": null
+      }
+    ]
+  },
+  {
+    "worldId": "w04_ancient_merchant",
+    "id": "w04_ancient_merchant_ep01",
+    "episodeNumber": 1,
+    "title": "江南第一皇商 · 初露鋒芒",
+    "subtitle": "EP01 · 古風經商世界",
+    "nextHint": "已在「古代商賈：江南第一皇商」站穩腳跟！繼續累積紋銀，或開啟下一次諸天輪迴",
+    "rewardMultiplier": 0.5,
+    "rewardWealth": 2500,
+    "nodes": [
+      {
+        "id": "w04_ancient_merchant_n0",
+        "renderMode": "layered",
+        "bgId": "bg_manor_ballroom",
+        "characterId": "wang",
+        "emotion": "smug",
+        "speaker": "旁白",
+        "speakerRole": "narrator",
+        "text": "錢莊掌櫃看你衣著樸素，拒絕兌換銀票還想把你趕出商會！",
+        "next": "w04_ancient_merchant_n1"
+      },
+      {
+        "id": "w04_ancient_merchant_n1",
+        "renderMode": "layered",
+        "bgId": "bg_manor_ballroom",
+        "characterId": "wang",
+        "emotion": "smug",
+        "speaker": "錢莊掌櫃",
+        "speakerRole": "villain",
+        "text": "哼，{protagonist}，憑你這點微末家底也敢跟我叫板？",
+        "next": "w04_ancient_merchant_n2"
+      },
+      {
+        "id": "w04_ancient_merchant_n2",
+        "renderMode": "layered",
+        "bgId": "bg_manor_ballroom",
+        "characterId": "partner",
+        "emotion": "determined",
+        "speaker": "{partner}",
+        "speakerRole": "partner",
+        "text": "別聽錢莊掌櫃胡說！{protagonist}，就算這一世從頭開始，我也會站在你這邊！",
+        "next": "w04_ancient_merchant_choice"
+      },
+      {
+        "id": "w04_ancient_merchant_choice",
+        "type": "slap_choice",
+        "prompt": "面對錢莊掌櫃的羞辱，動用你轉世帶來的「紋銀」展開反擊：",
+        "options": [
+          {
+            "tier": 1,
+            "style": "保底智取流",
+            "label": "憑藉前世輪迴記憶一眼看穿錢莊掌櫃的破綻，三言兩語反將一軍！",
+            "reqWealth": 0,
+            "next": "w04_ancient_merchant_res_t1"
+          },
+          {
+            "tier": 2,
+            "style": "紋銀碾壓流",
+            "label": "直接砸出海量紋銀，讓錢莊掌櫃引以為傲的資本瞬間變成笑話！",
+            "reqWealth": 1500,
+            "next": "w04_ancient_merchant_res_t2",
+            "reqWealthStartMult": 3
+          },
+          {
+            "tier": 3,
+            "style": "諸天核彈打臉",
+            "label": "引爆跨世輪迴紅利！頂級大人物親自現身替你撐腰，當場讓錢莊掌櫃身敗名裂！",
+            "reqWealth": 5000,
+            "next": "w04_ancient_merchant_res_t3",
+            "reqWealthStartMult": 10
+          }
+        ]
+      },
+      {
+        "id": "w04_ancient_merchant_res_t1",
+        "renderMode": "layered",
+        "bgId": "bg_manor_ballroom",
+        "characterId": "wang",
+        "emotion": "defeated",
+        "speaker": "錢莊掌櫃",
+        "speakerRole": "villain",
+        "text": "你、你怎麼會知道我的底細？！這次算你狠，我們走著瞧！",
+        "next": "w04_ancient_merchant_end"
+      },
+      {
+        "id": "w04_ancient_merchant_res_t2",
+        "renderMode": "layered",
+        "bgId": "bg_manor_ballroom",
+        "characterId": "wang",
+        "emotion": "shocked",
+        "speaker": "錢莊掌櫃",
+        "speakerRole": "villain",
+        "text": "這、這麼多紋銀？！你根本不是普通人，你到底是什麼來頭？！",
+        "next": "w04_ancient_merchant_end"
+      },
+      {
+        "id": "w04_ancient_merchant_res_t3",
+        "renderMode": "layered",
+        "bgId": "bg_manor_ballroom",
+        "characterId": "vip_boss",
+        "emotion": "respectful",
+        "speaker": "界域大人物",
+        "speakerRole": "npc",
+        "text": "恭迎{protagonist}大駕光臨！錢莊掌櫃有眼無珠，即刻起全界封殺，所有資源雙手奉上！",
+        "next": "w04_ancient_merchant_end"
+      },
+      {
+        "id": "w04_ancient_merchant_end",
+        "renderMode": "layered",
+        "bgId": "bg_manor_ballroom",
+        "characterId": "partner",
+        "emotion": "amazed",
+        "speaker": "{partner}",
+        "speakerRole": "partner",
+        "text": "太痛快了！帶著前世累積的紋銀降臨這個世界，簡直像開了掛一樣！",
+        "next": null
+      }
+    ]
+  },
+  {
+    "worldId": "w05_medical_god",
+    "id": "w05_medical_god_ep01",
+    "episodeNumber": 1,
+    "title": "絕世聖手 · 初露鋒芒",
+    "subtitle": "EP01 · 神醫打臉世界",
+    "nextHint": "已在「神醫下山：絕世聖手」站穩腳跟！繼續累積功德值，或開啟下一次諸天輪迴",
+    "rewardMultiplier": 0.5,
+    "rewardWealth": 2500,
+    "nodes": [
+      {
+        "id": "w05_medical_god_n0",
+        "renderMode": "layered",
+        "bgId": "bg_vip_hospital",
+        "characterId": "snob_staff",
+        "emotion": "smug",
+        "speaker": "旁白",
+        "speakerRole": "narrator",
+        "text": "海歸名醫在 VIP 病房嘲諷你的古法針灸是江湖騙術！",
+        "next": "w05_medical_god_n1"
+      },
+      {
+        "id": "w05_medical_god_n1",
+        "renderMode": "layered",
+        "bgId": "bg_vip_hospital",
+        "characterId": "snob_staff",
+        "emotion": "smug",
+        "speaker": "海歸名醫",
+        "speakerRole": "villain",
+        "text": "哼，{protagonist}，憑你這點微末家底也敢跟我叫板？",
+        "next": "w05_medical_god_n2"
+      },
+      {
+        "id": "w05_medical_god_n2",
+        "renderMode": "layered",
+        "bgId": "bg_vip_hospital",
+        "characterId": "partner",
+        "emotion": "determined",
+        "speaker": "{partner}",
+        "speakerRole": "partner",
+        "text": "別聽海歸名醫胡說！{protagonist}，就算這一世從頭開始，我也會站在你這邊！",
+        "next": "w05_medical_god_choice"
+      },
+      {
+        "id": "w05_medical_god_choice",
+        "type": "slap_choice",
+        "prompt": "面對海歸名醫的羞辱，動用你轉世帶來的「功德值」展開反擊：",
+        "options": [
+          {
+            "tier": 1,
+            "style": "保底智取流",
+            "label": "憑藉前世輪迴記憶一眼看穿海歸名醫的破綻，三言兩語反將一軍！",
+            "reqWealth": 0,
+            "next": "w05_medical_god_res_t1"
+          },
+          {
+            "tier": 2,
+            "style": "功德值碾壓流",
+            "label": "直接砸出海量功德值，讓海歸名醫引以為傲的資本瞬間變成笑話！",
+            "reqWealth": 1500,
+            "next": "w05_medical_god_res_t2",
+            "reqWealthStartMult": 3
+          },
+          {
+            "tier": 3,
+            "style": "諸天核彈打臉",
+            "label": "引爆跨世輪迴紅利！頂級大人物親自現身替你撐腰，當場讓海歸名醫身敗名裂！",
+            "reqWealth": 5000,
+            "next": "w05_medical_god_res_t3",
+            "reqWealthStartMult": 10
+          }
+        ]
+      },
+      {
+        "id": "w05_medical_god_res_t1",
+        "renderMode": "layered",
+        "bgId": "bg_vip_hospital",
+        "characterId": "snob_staff",
+        "emotion": "defeated",
+        "speaker": "海歸名醫",
+        "speakerRole": "villain",
+        "text": "你、你怎麼會知道我的底細？！這次算你狠，我們走著瞧！",
+        "next": "w05_medical_god_end"
+      },
+      {
+        "id": "w05_medical_god_res_t2",
+        "renderMode": "layered",
+        "bgId": "bg_vip_hospital",
+        "characterId": "snob_staff",
+        "emotion": "shocked",
+        "speaker": "海歸名醫",
+        "speakerRole": "villain",
+        "text": "這、這麼多功德值？！你根本不是普通人，你到底是什麼來頭？！",
+        "next": "w05_medical_god_end"
+      },
+      {
+        "id": "w05_medical_god_res_t3",
+        "renderMode": "layered",
+        "bgId": "bg_vip_hospital",
+        "characterId": "vip_boss",
+        "emotion": "respectful",
+        "speaker": "界域大人物",
+        "speakerRole": "npc",
+        "text": "恭迎{protagonist}大駕光臨！海歸名醫有眼無珠，即刻起全界封殺，所有資源雙手奉上！",
+        "next": "w05_medical_god_end"
+      },
+      {
+        "id": "w05_medical_god_end",
+        "renderMode": "layered",
+        "bgId": "bg_vip_hospital",
+        "characterId": "partner",
+        "emotion": "amazed",
+        "speaker": "{partner}",
+        "speakerRole": "partner",
+        "text": "太痛快了！帶著前世累積的功德值降臨這個世界，簡直像開了掛一樣！",
+        "next": null
+      }
+    ]
+  },
+  {
+    "worldId": "w06_cyberpunk",
+    "id": "w06_cyberpunk_ep01",
+    "episodeNumber": 1,
+    "title": "霓虹夜城之王 · 初露鋒芒",
+    "subtitle": "EP01 · 賽博龐克世界",
+    "nextHint": "已在「賽博財閥：霓虹夜城之王」站穩腳跟！繼續累積信用點，或開啟下一次諸天輪迴",
+    "rewardMultiplier": 0.5,
+    "rewardWealth": 2500,
+    "nodes": [
+      {
+        "id": "w06_cyberpunk_n0",
+        "renderMode": "layered",
+        "bgId": "bg_night_street",
+        "characterId": "zhao",
+        "emotion": "smug",
+        "speaker": "旁白",
+        "speakerRole": "narrator",
+        "text": "巨企特派員在下城區切斷你的神經網路權限，威脅沒收你的據點！",
+        "next": "w06_cyberpunk_n1"
+      },
+      {
+        "id": "w06_cyberpunk_n1",
+        "renderMode": "layered",
+        "bgId": "bg_night_street",
+        "characterId": "zhao",
+        "emotion": "smug",
+        "speaker": "企業特派員",
+        "speakerRole": "villain",
+        "text": "哼，{protagonist}，憑你這點微末家底也敢跟我叫板？",
+        "next": "w06_cyberpunk_n2"
+      },
+      {
+        "id": "w06_cyberpunk_n2",
+        "renderMode": "layered",
+        "bgId": "bg_night_street",
+        "characterId": "partner",
+        "emotion": "determined",
+        "speaker": "{partner}",
+        "speakerRole": "partner",
+        "text": "別聽企業特派員胡說！{protagonist}，就算這一世從頭開始，我也會站在你這邊！",
+        "next": "w06_cyberpunk_choice"
+      },
+      {
+        "id": "w06_cyberpunk_choice",
+        "type": "slap_choice",
+        "prompt": "面對企業特派員的羞辱，動用你轉世帶來的「信用點」展開反擊：",
+        "options": [
+          {
+            "tier": 1,
+            "style": "保底智取流",
+            "label": "憑藉前世輪迴記憶一眼看穿企業特派員的破綻，三言兩語反將一軍！",
+            "reqWealth": 0,
+            "next": "w06_cyberpunk_res_t1"
+          },
+          {
+            "tier": 2,
+            "style": "信用點碾壓流",
+            "label": "直接砸出海量信用點，讓企業特派員引以為傲的資本瞬間變成笑話！",
+            "reqWealth": 1500,
+            "next": "w06_cyberpunk_res_t2",
+            "reqWealthStartMult": 3
+          },
+          {
+            "tier": 3,
+            "style": "諸天核彈打臉",
+            "label": "引爆跨世輪迴紅利！頂級大人物親自現身替你撐腰，當場讓企業特派員身敗名裂！",
+            "reqWealth": 5000,
+            "next": "w06_cyberpunk_res_t3",
+            "reqWealthStartMult": 10
+          }
+        ]
+      },
+      {
+        "id": "w06_cyberpunk_res_t1",
+        "renderMode": "layered",
+        "bgId": "bg_night_street",
+        "characterId": "zhao",
+        "emotion": "defeated",
+        "speaker": "企業特派員",
+        "speakerRole": "villain",
+        "text": "你、你怎麼會知道我的底細？！這次算你狠，我們走著瞧！",
+        "next": "w06_cyberpunk_end"
+      },
+      {
+        "id": "w06_cyberpunk_res_t2",
+        "renderMode": "layered",
+        "bgId": "bg_night_street",
+        "characterId": "zhao",
+        "emotion": "shocked",
+        "speaker": "企業特派員",
+        "speakerRole": "villain",
+        "text": "這、這麼多信用點？！你根本不是普通人，你到底是什麼來頭？！",
+        "next": "w06_cyberpunk_end"
+      },
+      {
+        "id": "w06_cyberpunk_res_t3",
+        "renderMode": "layered",
+        "bgId": "bg_night_street",
+        "characterId": "vip_boss",
+        "emotion": "respectful",
+        "speaker": "界域大人物",
+        "speakerRole": "npc",
+        "text": "恭迎{protagonist}大駕光臨！企業特派員有眼無珠，即刻起全界封殺，所有資源雙手奉上！",
+        "next": "w06_cyberpunk_end"
+      },
+      {
+        "id": "w06_cyberpunk_end",
+        "renderMode": "layered",
+        "bgId": "bg_night_street",
+        "characterId": "partner",
+        "emotion": "amazed",
+        "speaker": "{partner}",
+        "speakerRole": "partner",
+        "text": "太痛快了！帶著前世累積的信用點降臨這個世界，簡直像開了掛一樣！",
+        "next": null
+      }
+    ]
+  },
+  {
+    "worldId": "w07_apocalypse",
+    "id": "w07_apocalypse_ep01",
+    "episodeNumber": 1,
+    "title": "百億安全屋 · 初露鋒芒",
+    "subtitle": "EP01 · 末日爽劇世界",
+    "nextHint": "已在「末日囤貨：百億安全屋」站穩腳跟！繼續累積生存物資，或開啟下一次諸天輪迴",
+    "rewardMultiplier": 0.5,
+    "rewardWealth": 2500,
+    "nodes": [
+      {
+        "id": "w07_apocalypse_n0",
+        "renderMode": "layered",
+        "bgId": "bg_luxury_mall",
+        "characterId": "snob_rich",
+        "emotion": "smug",
+        "speaker": "旁白",
+        "speakerRole": "narrator",
+        "text": "末日降臨前夕，勢利鄰居嘲笑你瘋狂囤貨是傻子，還想白嫖你的物資！",
+        "next": "w07_apocalypse_n1"
+      },
+      {
+        "id": "w07_apocalypse_n1",
+        "renderMode": "layered",
+        "bgId": "bg_luxury_mall",
+        "characterId": "snob_rich",
+        "emotion": "smug",
+        "speaker": "勢利鄰居",
+        "speakerRole": "villain",
+        "text": "哼，{protagonist}，憑你這點微末家底也敢跟我叫板？",
+        "next": "w07_apocalypse_n2"
+      },
+      {
+        "id": "w07_apocalypse_n2",
+        "renderMode": "layered",
+        "bgId": "bg_luxury_mall",
+        "characterId": "partner",
+        "emotion": "determined",
+        "speaker": "{partner}",
+        "speakerRole": "partner",
+        "text": "別聽勢利鄰居胡說！{protagonist}，就算這一世從頭開始，我也會站在你這邊！",
+        "next": "w07_apocalypse_choice"
+      },
+      {
+        "id": "w07_apocalypse_choice",
+        "type": "slap_choice",
+        "prompt": "面對勢利鄰居的羞辱，動用你轉世帶來的「生存物資」展開反擊：",
+        "options": [
+          {
+            "tier": 1,
+            "style": "保底智取流",
+            "label": "憑藉前世輪迴記憶一眼看穿勢利鄰居的破綻，三言兩語反將一軍！",
+            "reqWealth": 0,
+            "next": "w07_apocalypse_res_t1"
+          },
+          {
+            "tier": 2,
+            "style": "生存物資碾壓流",
+            "label": "直接砸出海量生存物資，讓勢利鄰居引以為傲的資本瞬間變成笑話！",
+            "reqWealth": 1500,
+            "next": "w07_apocalypse_res_t2",
+            "reqWealthStartMult": 3
+          },
+          {
+            "tier": 3,
+            "style": "諸天核彈打臉",
+            "label": "引爆跨世輪迴紅利！頂級大人物親自現身替你撐腰，當場讓勢利鄰居身敗名裂！",
+            "reqWealth": 5000,
+            "next": "w07_apocalypse_res_t3",
+            "reqWealthStartMult": 10
+          }
+        ]
+      },
+      {
+        "id": "w07_apocalypse_res_t1",
+        "renderMode": "layered",
+        "bgId": "bg_luxury_mall",
+        "characterId": "snob_rich",
+        "emotion": "defeated",
+        "speaker": "勢利鄰居",
+        "speakerRole": "villain",
+        "text": "你、你怎麼會知道我的底細？！這次算你狠，我們走著瞧！",
+        "next": "w07_apocalypse_end"
+      },
+      {
+        "id": "w07_apocalypse_res_t2",
+        "renderMode": "layered",
+        "bgId": "bg_luxury_mall",
+        "characterId": "snob_rich",
+        "emotion": "shocked",
+        "speaker": "勢利鄰居",
+        "speakerRole": "villain",
+        "text": "這、這麼多生存物資？！你根本不是普通人，你到底是什麼來頭？！",
+        "next": "w07_apocalypse_end"
+      },
+      {
+        "id": "w07_apocalypse_res_t3",
+        "renderMode": "layered",
+        "bgId": "bg_luxury_mall",
+        "characterId": "vip_boss",
+        "emotion": "respectful",
+        "speaker": "界域大人物",
+        "speakerRole": "npc",
+        "text": "恭迎{protagonist}大駕光臨！勢利鄰居有眼無珠，即刻起全界封殺，所有資源雙手奉上！",
+        "next": "w07_apocalypse_end"
+      },
+      {
+        "id": "w07_apocalypse_end",
+        "renderMode": "layered",
+        "bgId": "bg_luxury_mall",
+        "characterId": "partner",
+        "emotion": "amazed",
+        "speaker": "{partner}",
+        "speakerRole": "partner",
+        "text": "太痛快了！帶著前世累積的生存物資降臨這個世界，簡直像開了掛一樣！",
+        "next": null
+      }
+    ]
+  },
+  {
+    "worldId": "w08_esports",
+    "id": "w08_esports_ep01",
+    "episodeNumber": 1,
+    "title": "退役戰神歸來 · 初露鋒芒",
+    "subtitle": "EP01 · 熱血電競世界",
+    "nextHint": "已在「電競傳奇：退役戰神歸來」站穩腳跟！繼續累積戰隊聲望，或開啟下一次諸天輪迴",
+    "rewardMultiplier": 0.5,
+    "rewardWealth": 2500,
+    "nodes": [
+      {
+        "id": "w08_esports_n0",
+        "renderMode": "layered",
+        "bgId": "bg_supercar_showroom",
+        "characterId": "snob_rich",
+        "emotion": "smug",
+        "speaker": "旁白",
+        "speakerRole": "narrator",
+        "text": "叛徒隊長把你踢出先發名單，還在發布會上嘲笑你手速老化！",
+        "next": "w08_esports_n1"
+      },
+      {
+        "id": "w08_esports_n1",
+        "renderMode": "layered",
+        "bgId": "bg_supercar_showroom",
+        "characterId": "snob_rich",
+        "emotion": "smug",
+        "speaker": "叛徒隊長",
+        "speakerRole": "villain",
+        "text": "哼，{protagonist}，憑你這點微末家底也敢跟我叫板？",
+        "next": "w08_esports_n2"
+      },
+      {
+        "id": "w08_esports_n2",
+        "renderMode": "layered",
+        "bgId": "bg_supercar_showroom",
+        "characterId": "partner",
+        "emotion": "determined",
+        "speaker": "{partner}",
+        "speakerRole": "partner",
+        "text": "別聽叛徒隊長胡說！{protagonist}，就算這一世從頭開始，我也會站在你這邊！",
+        "next": "w08_esports_choice"
+      },
+      {
+        "id": "w08_esports_choice",
+        "type": "slap_choice",
+        "prompt": "面對叛徒隊長的羞辱，動用你轉世帶來的「戰隊聲望」展開反擊：",
+        "options": [
+          {
+            "tier": 1,
+            "style": "保底智取流",
+            "label": "憑藉前世輪迴記憶一眼看穿叛徒隊長的破綻，三言兩語反將一軍！",
+            "reqWealth": 0,
+            "next": "w08_esports_res_t1"
+          },
+          {
+            "tier": 2,
+            "style": "戰隊聲望碾壓流",
+            "label": "直接砸出海量戰隊聲望，讓叛徒隊長引以為傲的資本瞬間變成笑話！",
+            "reqWealth": 1500,
+            "next": "w08_esports_res_t2",
+            "reqWealthStartMult": 3
+          },
+          {
+            "tier": 3,
+            "style": "諸天核彈打臉",
+            "label": "引爆跨世輪迴紅利！頂級大人物親自現身替你撐腰，當場讓叛徒隊長身敗名裂！",
+            "reqWealth": 5000,
+            "next": "w08_esports_res_t3",
+            "reqWealthStartMult": 10
+          }
+        ]
+      },
+      {
+        "id": "w08_esports_res_t1",
+        "renderMode": "layered",
+        "bgId": "bg_supercar_showroom",
+        "characterId": "snob_rich",
+        "emotion": "defeated",
+        "speaker": "叛徒隊長",
+        "speakerRole": "villain",
+        "text": "你、你怎麼會知道我的底細？！這次算你狠，我們走著瞧！",
+        "next": "w08_esports_end"
+      },
+      {
+        "id": "w08_esports_res_t2",
+        "renderMode": "layered",
+        "bgId": "bg_supercar_showroom",
+        "characterId": "snob_rich",
+        "emotion": "shocked",
+        "speaker": "叛徒隊長",
+        "speakerRole": "villain",
+        "text": "這、這麼多戰隊聲望？！你根本不是普通人，你到底是什麼來頭？！",
+        "next": "w08_esports_end"
+      },
+      {
+        "id": "w08_esports_res_t3",
+        "renderMode": "layered",
+        "bgId": "bg_supercar_showroom",
+        "characterId": "vip_boss",
+        "emotion": "respectful",
+        "speaker": "界域大人物",
+        "speakerRole": "npc",
+        "text": "恭迎{protagonist}大駕光臨！叛徒隊長有眼無珠，即刻起全界封殺，所有資源雙手奉上！",
+        "next": "w08_esports_end"
+      },
+      {
+        "id": "w08_esports_end",
+        "renderMode": "layered",
+        "bgId": "bg_supercar_showroom",
+        "characterId": "partner",
+        "emotion": "amazed",
+        "speaker": "{partner}",
+        "speakerRole": "partner",
+        "text": "太痛快了！帶著前世累積的戰隊聲望降臨這個世界，簡直像開了掛一樣！",
+        "next": null
+      }
+    ]
+  },
+  {
+    "worldId": "w09_campus_genius",
+    "id": "w09_campus_genius_ep01",
+    "episodeNumber": 1,
+    "title": "重回高三逆襲 · 初露鋒芒",
+    "subtitle": "EP01 · 校園重生世界",
+    "nextHint": "已在「校園學神：重回高三逆襲」站穩腳跟！繼續累積學霸積分，或開啟下一次諸天輪迴",
+    "rewardMultiplier": 0.5,
+    "rewardWealth": 2500,
+    "nodes": [
+      {
+        "id": "w09_campus_genius_n0",
+        "renderMode": "layered",
+        "bgId": "bg_auction_house",
+        "characterId": "wang",
+        "emotion": "smug",
+        "speaker": "旁白",
+        "speakerRole": "narrator",
+        "text": "教務主任當著全校師生認定你作弊，要直接取消你的保送資格！",
+        "next": "w09_campus_genius_n1"
+      },
+      {
+        "id": "w09_campus_genius_n1",
+        "renderMode": "layered",
+        "bgId": "bg_auction_house",
+        "characterId": "wang",
+        "emotion": "smug",
+        "speaker": "勢利教務主任",
+        "speakerRole": "villain",
+        "text": "哼，{protagonist}，憑你這點微末家底也敢跟我叫板？",
+        "next": "w09_campus_genius_n2"
+      },
+      {
+        "id": "w09_campus_genius_n2",
+        "renderMode": "layered",
+        "bgId": "bg_auction_house",
+        "characterId": "partner",
+        "emotion": "determined",
+        "speaker": "{partner}",
+        "speakerRole": "partner",
+        "text": "別聽勢利教務主任胡說！{protagonist}，就算這一世從頭開始，我也會站在你這邊！",
+        "next": "w09_campus_genius_choice"
+      },
+      {
+        "id": "w09_campus_genius_choice",
+        "type": "slap_choice",
+        "prompt": "面對勢利教務主任的羞辱，動用你轉世帶來的「學霸積分」展開反擊：",
+        "options": [
+          {
+            "tier": 1,
+            "style": "保底智取流",
+            "label": "憑藉前世輪迴記憶一眼看穿勢利教務主任的破綻，三言兩語反將一軍！",
+            "reqWealth": 0,
+            "next": "w09_campus_genius_res_t1"
+          },
+          {
+            "tier": 2,
+            "style": "學霸積分碾壓流",
+            "label": "直接砸出海量學霸積分，讓勢利教務主任引以為傲的資本瞬間變成笑話！",
+            "reqWealth": 1500,
+            "next": "w09_campus_genius_res_t2",
+            "reqWealthStartMult": 3
+          },
+          {
+            "tier": 3,
+            "style": "諸天核彈打臉",
+            "label": "引爆跨世輪迴紅利！頂級大人物親自現身替你撐腰，當場讓勢利教務主任身敗名裂！",
+            "reqWealth": 5000,
+            "next": "w09_campus_genius_res_t3",
+            "reqWealthStartMult": 10
+          }
+        ]
+      },
+      {
+        "id": "w09_campus_genius_res_t1",
+        "renderMode": "layered",
+        "bgId": "bg_auction_house",
+        "characterId": "wang",
+        "emotion": "defeated",
+        "speaker": "勢利教務主任",
+        "speakerRole": "villain",
+        "text": "你、你怎麼會知道我的底細？！這次算你狠，我們走著瞧！",
+        "next": "w09_campus_genius_end"
+      },
+      {
+        "id": "w09_campus_genius_res_t2",
+        "renderMode": "layered",
+        "bgId": "bg_auction_house",
+        "characterId": "wang",
+        "emotion": "shocked",
+        "speaker": "勢利教務主任",
+        "speakerRole": "villain",
+        "text": "這、這麼多學霸積分？！你根本不是普通人，你到底是什麼來頭？！",
+        "next": "w09_campus_genius_end"
+      },
+      {
+        "id": "w09_campus_genius_res_t3",
+        "renderMode": "layered",
+        "bgId": "bg_auction_house",
+        "characterId": "vip_boss",
+        "emotion": "respectful",
+        "speaker": "界域大人物",
+        "speakerRole": "npc",
+        "text": "恭迎{protagonist}大駕光臨！勢利教務主任有眼無珠，即刻起全界封殺，所有資源雙手奉上！",
+        "next": "w09_campus_genius_end"
+      },
+      {
+        "id": "w09_campus_genius_end",
+        "renderMode": "layered",
+        "bgId": "bg_auction_house",
+        "characterId": "partner",
+        "emotion": "amazed",
+        "speaker": "{partner}",
+        "speakerRole": "partner",
+        "text": "太痛快了！帶著前世累積的學霸積分降臨這個世界，簡直像開了掛一樣！",
+        "next": null
+      }
+    ]
+  },
+  {
+    "worldId": "w10_culinary_god",
+    "id": "w10_culinary_god_ep01",
+    "episodeNumber": 1,
+    "title": "米其林暗黑料理王 · 初露鋒芒",
+    "subtitle": "EP01 · 美食逆襲世界",
+    "nextHint": "已在「食神降臨：米其林暗黑料理王」站穩腳跟！繼續累積美食口碑，或開啟下一次諸天輪迴",
+    "rewardMultiplier": 0.5,
+    "rewardWealth": 2500,
+    "nodes": [
+      {
+        "id": "w10_culinary_god_n0",
+        "renderMode": "layered",
+        "bgId": "bg_banquet_hall",
+        "characterId": "snob_staff",
+        "emotion": "smug",
+        "speaker": "旁白",
+        "speakerRole": "narrator",
+        "text": "傲慢美食家連筷子都沒動，就當眾把你做的料理批評得一文不值！",
+        "next": "w10_culinary_god_n1"
+      },
+      {
+        "id": "w10_culinary_god_n1",
+        "renderMode": "layered",
+        "bgId": "bg_banquet_hall",
+        "characterId": "snob_staff",
+        "emotion": "smug",
+        "speaker": "傲慢美食家",
+        "speakerRole": "villain",
+        "text": "哼，{protagonist}，憑你這點微末家底也敢跟我叫板？",
+        "next": "w10_culinary_god_n2"
+      },
+      {
+        "id": "w10_culinary_god_n2",
+        "renderMode": "layered",
+        "bgId": "bg_banquet_hall",
+        "characterId": "partner",
+        "emotion": "determined",
+        "speaker": "{partner}",
+        "speakerRole": "partner",
+        "text": "別聽傲慢美食家胡說！{protagonist}，就算這一世從頭開始，我也會站在你這邊！",
+        "next": "w10_culinary_god_choice"
+      },
+      {
+        "id": "w10_culinary_god_choice",
+        "type": "slap_choice",
+        "prompt": "面對傲慢美食家的羞辱，動用你轉世帶來的「美食口碑」展開反擊：",
+        "options": [
+          {
+            "tier": 1,
+            "style": "保底智取流",
+            "label": "憑藉前世輪迴記憶一眼看穿傲慢美食家的破綻，三言兩語反將一軍！",
+            "reqWealth": 0,
+            "next": "w10_culinary_god_res_t1"
+          },
+          {
+            "tier": 2,
+            "style": "美食口碑碾壓流",
+            "label": "直接砸出海量美食口碑，讓傲慢美食家引以為傲的資本瞬間變成笑話！",
+            "reqWealth": 1500,
+            "next": "w10_culinary_god_res_t2",
+            "reqWealthStartMult": 3
+          },
+          {
+            "tier": 3,
+            "style": "諸天核彈打臉",
+            "label": "引爆跨世輪迴紅利！頂級大人物親自現身替你撐腰，當場讓傲慢美食家身敗名裂！",
+            "reqWealth": 5000,
+            "next": "w10_culinary_god_res_t3",
+            "reqWealthStartMult": 10
+          }
+        ]
+      },
+      {
+        "id": "w10_culinary_god_res_t1",
+        "renderMode": "layered",
+        "bgId": "bg_banquet_hall",
+        "characterId": "snob_staff",
+        "emotion": "defeated",
+        "speaker": "傲慢美食家",
+        "speakerRole": "villain",
+        "text": "你、你怎麼會知道我的底細？！這次算你狠，我們走著瞧！",
+        "next": "w10_culinary_god_end"
+      },
+      {
+        "id": "w10_culinary_god_res_t2",
+        "renderMode": "layered",
+        "bgId": "bg_banquet_hall",
+        "characterId": "snob_staff",
+        "emotion": "shocked",
+        "speaker": "傲慢美食家",
+        "speakerRole": "villain",
+        "text": "這、這麼多美食口碑？！你根本不是普通人，你到底是什麼來頭？！",
+        "next": "w10_culinary_god_end"
+      },
+      {
+        "id": "w10_culinary_god_res_t3",
+        "renderMode": "layered",
+        "bgId": "bg_banquet_hall",
+        "characterId": "vip_boss",
+        "emotion": "respectful",
+        "speaker": "界域大人物",
+        "speakerRole": "npc",
+        "text": "恭迎{protagonist}大駕光臨！傲慢美食家有眼無珠，即刻起全界封殺，所有資源雙手奉上！",
+        "next": "w10_culinary_god_end"
+      },
+      {
+        "id": "w10_culinary_god_end",
+        "renderMode": "layered",
+        "bgId": "bg_banquet_hall",
+        "characterId": "partner",
+        "emotion": "amazed",
+        "speaker": "{partner}",
+        "speakerRole": "partner",
+        "text": "太痛快了！帶著前世累積的美食口碑降臨這個世界，簡直像開了掛一樣！",
+        "next": null
+      }
+    ]
+  },
+  {
+    "worldId": "w11_antique_eye",
+    "id": "w11_antique_eye_ep01",
+    "episodeNumber": 1,
+    "title": "古玩撿漏之王 · 初露鋒芒",
+    "subtitle": "EP01 · 鑑寶撿漏世界",
+    "nextHint": "已在「黃金瞳：古玩撿漏之王」站穩腳跟！繼續累積鑑賞力，或開啟下一次諸天輪迴",
+    "rewardMultiplier": 0.5,
+    "rewardWealth": 2500,
+    "nodes": [
+      {
+        "id": "w11_antique_eye_n0",
+        "renderMode": "layered",
+        "bgId": "bg_auction_house",
+        "characterId": "su_elder",
+        "emotion": "smug",
+        "speaker": "旁白",
+        "speakerRole": "narrator",
+        "text": "古玩街惡霸設局賣你贗品，還笑你連真假青花瓷都分不清！",
+        "next": "w11_antique_eye_n1"
+      },
+      {
+        "id": "w11_antique_eye_n1",
+        "renderMode": "layered",
+        "bgId": "bg_auction_house",
+        "characterId": "su_elder",
+        "emotion": "smug",
+        "speaker": "假古董商",
+        "speakerRole": "villain",
+        "text": "哼，{protagonist}，憑你這點微末家底也敢跟我叫板？",
+        "next": "w11_antique_eye_n2"
+      },
+      {
+        "id": "w11_antique_eye_n2",
+        "renderMode": "layered",
+        "bgId": "bg_auction_house",
+        "characterId": "partner",
+        "emotion": "determined",
+        "speaker": "{partner}",
+        "speakerRole": "partner",
+        "text": "別聽假古董商胡說！{protagonist}，就算這一世從頭開始，我也會站在你這邊！",
+        "next": "w11_antique_eye_choice"
+      },
+      {
+        "id": "w11_antique_eye_choice",
+        "type": "slap_choice",
+        "prompt": "面對假古董商的羞辱，動用你轉世帶來的「鑑賞力」展開反擊：",
+        "options": [
+          {
+            "tier": 1,
+            "style": "保底智取流",
+            "label": "憑藉前世輪迴記憶一眼看穿假古董商的破綻，三言兩語反將一軍！",
+            "reqWealth": 0,
+            "next": "w11_antique_eye_res_t1"
+          },
+          {
+            "tier": 2,
+            "style": "鑑賞力碾壓流",
+            "label": "直接砸出海量鑑賞力，讓假古董商引以為傲的資本瞬間變成笑話！",
+            "reqWealth": 1500,
+            "next": "w11_antique_eye_res_t2",
+            "reqWealthStartMult": 3
+          },
+          {
+            "tier": 3,
+            "style": "諸天核彈打臉",
+            "label": "引爆跨世輪迴紅利！頂級大人物親自現身替你撐腰，當場讓假古董商身敗名裂！",
+            "reqWealth": 5000,
+            "next": "w11_antique_eye_res_t3",
+            "reqWealthStartMult": 10
+          }
+        ]
+      },
+      {
+        "id": "w11_antique_eye_res_t1",
+        "renderMode": "layered",
+        "bgId": "bg_auction_house",
+        "characterId": "su_elder",
+        "emotion": "defeated",
+        "speaker": "假古董商",
+        "speakerRole": "villain",
+        "text": "你、你怎麼會知道我的底細？！這次算你狠，我們走著瞧！",
+        "next": "w11_antique_eye_end"
+      },
+      {
+        "id": "w11_antique_eye_res_t2",
+        "renderMode": "layered",
+        "bgId": "bg_auction_house",
+        "characterId": "su_elder",
+        "emotion": "shocked",
+        "speaker": "假古董商",
+        "speakerRole": "villain",
+        "text": "這、這麼多鑑賞力？！你根本不是普通人，你到底是什麼來頭？！",
+        "next": "w11_antique_eye_end"
+      },
+      {
+        "id": "w11_antique_eye_res_t3",
+        "renderMode": "layered",
+        "bgId": "bg_auction_house",
+        "characterId": "vip_boss",
+        "emotion": "respectful",
+        "speaker": "界域大人物",
+        "speakerRole": "npc",
+        "text": "恭迎{protagonist}大駕光臨！假古董商有眼無珠，即刻起全界封殺，所有資源雙手奉上！",
+        "next": "w11_antique_eye_end"
+      },
+      {
+        "id": "w11_antique_eye_end",
+        "renderMode": "layered",
+        "bgId": "bg_auction_house",
+        "characterId": "partner",
+        "emotion": "amazed",
+        "speaker": "{partner}",
+        "speakerRole": "partner",
+        "text": "太痛快了！帶著前世累積的鑑賞力降臨這個世界，簡直像開了掛一樣！",
+        "next": null
+      }
+    ]
+  },
+  {
+    "worldId": "w12_wall_street",
+    "id": "w12_wall_street_ep01",
+    "episodeNumber": 1,
+    "title": "做空華爾街 · 初露鋒芒",
+    "subtitle": "EP01 · 金融商戰世界",
+    "nextHint": "已在「華爾街之狼：做空華爾街」站穩腳跟！繼續累積美金資本，或開啟下一次諸天輪迴",
+    "rewardMultiplier": 0.5,
+    "rewardWealth": 2500,
+    "nodes": [
+      {
+        "id": "w12_wall_street_n0",
+        "renderMode": "layered",
+        "bgId": "bg_banquet_hall",
+        "characterId": "su_elder",
+        "emotion": "smug",
+        "speaker": "旁白",
+        "speakerRole": "narrator",
+        "text": "華爾街大鱷在酒會上宣布要聯手做空你的持股，逼你明天破產！",
+        "next": "w12_wall_street_n1"
+      },
+      {
+        "id": "w12_wall_street_n1",
+        "renderMode": "layered",
+        "bgId": "bg_banquet_hall",
+        "characterId": "su_elder",
+        "emotion": "smug",
+        "speaker": "華爾街大鱷",
+        "speakerRole": "villain",
+        "text": "哼，{protagonist}，憑你這點微末家底也敢跟我叫板？",
+        "next": "w12_wall_street_n2"
+      },
+      {
+        "id": "w12_wall_street_n2",
+        "renderMode": "layered",
+        "bgId": "bg_banquet_hall",
+        "characterId": "partner",
+        "emotion": "determined",
+        "speaker": "{partner}",
+        "speakerRole": "partner",
+        "text": "別聽華爾街大鱷胡說！{protagonist}，就算這一世從頭開始，我也會站在你這邊！",
+        "next": "w12_wall_street_choice"
+      },
+      {
+        "id": "w12_wall_street_choice",
+        "type": "slap_choice",
+        "prompt": "面對華爾街大鱷的羞辱，動用你轉世帶來的「美金資本」展開反擊：",
+        "options": [
+          {
+            "tier": 1,
+            "style": "保底智取流",
+            "label": "憑藉前世輪迴記憶一眼看穿華爾街大鱷的破綻，三言兩語反將一軍！",
+            "reqWealth": 0,
+            "next": "w12_wall_street_res_t1"
+          },
+          {
+            "tier": 2,
+            "style": "美金資本碾壓流",
+            "label": "直接砸出海量美金資本，讓華爾街大鱷引以為傲的資本瞬間變成笑話！",
+            "reqWealth": 1500,
+            "next": "w12_wall_street_res_t2",
+            "reqWealthStartMult": 3
+          },
+          {
+            "tier": 3,
+            "style": "諸天核彈打臉",
+            "label": "引爆跨世輪迴紅利！頂級大人物親自現身替你撐腰，當場讓華爾街大鱷身敗名裂！",
+            "reqWealth": 5000,
+            "next": "w12_wall_street_res_t3",
+            "reqWealthStartMult": 10
+          }
+        ]
+      },
+      {
+        "id": "w12_wall_street_res_t1",
+        "renderMode": "layered",
+        "bgId": "bg_banquet_hall",
+        "characterId": "su_elder",
+        "emotion": "defeated",
+        "speaker": "華爾街大鱷",
+        "speakerRole": "villain",
+        "text": "你、你怎麼會知道我的底細？！這次算你狠，我們走著瞧！",
+        "next": "w12_wall_street_end"
+      },
+      {
+        "id": "w12_wall_street_res_t2",
+        "renderMode": "layered",
+        "bgId": "bg_banquet_hall",
+        "characterId": "su_elder",
+        "emotion": "shocked",
+        "speaker": "華爾街大鱷",
+        "speakerRole": "villain",
+        "text": "這、這麼多美金資本？！你根本不是普通人，你到底是什麼來頭？！",
+        "next": "w12_wall_street_end"
+      },
+      {
+        "id": "w12_wall_street_res_t3",
+        "renderMode": "layered",
+        "bgId": "bg_banquet_hall",
+        "characterId": "vip_boss",
+        "emotion": "respectful",
+        "speaker": "界域大人物",
+        "speakerRole": "npc",
+        "text": "恭迎{protagonist}大駕光臨！華爾街大鱷有眼無珠，即刻起全界封殺，所有資源雙手奉上！",
+        "next": "w12_wall_street_end"
+      },
+      {
+        "id": "w12_wall_street_end",
+        "renderMode": "layered",
+        "bgId": "bg_banquet_hall",
+        "characterId": "partner",
+        "emotion": "amazed",
+        "speaker": "{partner}",
+        "speakerRole": "partner",
+        "text": "太痛快了！帶著前世累積的美金資本降臨這個世界，簡直像開了掛一樣！",
+        "next": null
+      }
+    ]
+  },
+  {
+    "worldId": "w13_palace_scheme",
+    "id": "w13_palace_scheme_ep01",
+    "episodeNumber": 1,
+    "title": "冷宮逆襲掌權 · 初露鋒芒",
+    "subtitle": "EP01 · 古風權謀世界",
+    "nextHint": "已在「宮鬥權謀：冷宮逆襲掌權」站穩腳跟！繼續累積威望值，或開啟下一次諸天輪迴",
+    "rewardMultiplier": 0.5,
+    "rewardWealth": 2500,
+    "nodes": [
+      {
+        "id": "w13_palace_scheme_n0",
+        "renderMode": "layered",
+        "bgId": "bg_manor_ballroom",
+        "characterId": "snob_staff",
+        "emotion": "smug",
+        "speaker": "旁白",
+        "speakerRole": "narrator",
+        "text": "囂張管事克扣月例，還敢在宮宴上當眾羞辱你的出身！",
+        "next": "w13_palace_scheme_n1"
+      },
+      {
+        "id": "w13_palace_scheme_n1",
+        "renderMode": "layered",
+        "bgId": "bg_manor_ballroom",
+        "characterId": "snob_staff",
+        "emotion": "smug",
+        "speaker": "囂張管事",
+        "speakerRole": "villain",
+        "text": "哼，{protagonist}，憑你這點微末家底也敢跟我叫板？",
+        "next": "w13_palace_scheme_n2"
+      },
+      {
+        "id": "w13_palace_scheme_n2",
+        "renderMode": "layered",
+        "bgId": "bg_manor_ballroom",
+        "characterId": "partner",
+        "emotion": "determined",
+        "speaker": "{partner}",
+        "speakerRole": "partner",
+        "text": "別聽囂張管事胡說！{protagonist}，就算這一世從頭開始，我也會站在你這邊！",
+        "next": "w13_palace_scheme_choice"
+      },
+      {
+        "id": "w13_palace_scheme_choice",
+        "type": "slap_choice",
+        "prompt": "面對囂張管事的羞辱，動用你轉世帶來的「威望值」展開反擊：",
+        "options": [
+          {
+            "tier": 1,
+            "style": "保底智取流",
+            "label": "憑藉前世輪迴記憶一眼看穿囂張管事的破綻，三言兩語反將一軍！",
+            "reqWealth": 0,
+            "next": "w13_palace_scheme_res_t1"
+          },
+          {
+            "tier": 2,
+            "style": "威望值碾壓流",
+            "label": "直接砸出海量威望值，讓囂張管事引以為傲的資本瞬間變成笑話！",
+            "reqWealth": 1500,
+            "next": "w13_palace_scheme_res_t2",
+            "reqWealthStartMult": 3
+          },
+          {
+            "tier": 3,
+            "style": "諸天核彈打臉",
+            "label": "引爆跨世輪迴紅利！頂級大人物親自現身替你撐腰，當場讓囂張管事身敗名裂！",
+            "reqWealth": 5000,
+            "next": "w13_palace_scheme_res_t3",
+            "reqWealthStartMult": 10
+          }
+        ]
+      },
+      {
+        "id": "w13_palace_scheme_res_t1",
+        "renderMode": "layered",
+        "bgId": "bg_manor_ballroom",
+        "characterId": "snob_staff",
+        "emotion": "defeated",
+        "speaker": "囂張管事",
+        "speakerRole": "villain",
+        "text": "你、你怎麼會知道我的底細？！這次算你狠，我們走著瞧！",
+        "next": "w13_palace_scheme_end"
+      },
+      {
+        "id": "w13_palace_scheme_res_t2",
+        "renderMode": "layered",
+        "bgId": "bg_manor_ballroom",
+        "characterId": "snob_staff",
+        "emotion": "shocked",
+        "speaker": "囂張管事",
+        "speakerRole": "villain",
+        "text": "這、這麼多威望值？！你根本不是普通人，你到底是什麼來頭？！",
+        "next": "w13_palace_scheme_end"
+      },
+      {
+        "id": "w13_palace_scheme_res_t3",
+        "renderMode": "layered",
+        "bgId": "bg_manor_ballroom",
+        "characterId": "vip_boss",
+        "emotion": "respectful",
+        "speaker": "界域大人物",
+        "speakerRole": "npc",
+        "text": "恭迎{protagonist}大駕光臨！囂張管事有眼無珠，即刻起全界封殺，所有資源雙手奉上！",
+        "next": "w13_palace_scheme_end"
+      },
+      {
+        "id": "w13_palace_scheme_end",
+        "renderMode": "layered",
+        "bgId": "bg_manor_ballroom",
+        "characterId": "partner",
+        "emotion": "amazed",
+        "speaker": "{partner}",
+        "speakerRole": "partner",
+        "text": "太痛快了！帶著前世累積的威望值降臨這個世界，簡直像開了掛一樣！",
+        "next": null
+      }
+    ]
+  },
+  {
+    "worldId": "w14_tech_founder",
+    "id": "w14_tech_founder_ep01",
+    "episodeNumber": 1,
+    "title": "AI 獨角獸創辦人 · 初露鋒芒",
+    "subtitle": "EP01 · 科技創業世界",
+    "nextHint": "已在「矽谷神話：AI 獨角獸創辦人」站穩腳跟！繼續累積算力股權，或開啟下一次諸天輪迴",
+    "rewardMultiplier": 0.5,
+    "rewardWealth": 2500,
+    "nodes": [
+      {
+        "id": "w14_tech_founder_n0",
+        "renderMode": "layered",
+        "bgId": "bg_supercar_showroom",
+        "characterId": "wang",
+        "emotion": "smug",
+        "speaker": "旁白",
+        "speakerRole": "narrator",
+        "text": "創投合夥人把你的企劃書扔進垃圾桶，嘲笑小團隊根本做不出 AI！",
+        "next": "w14_tech_founder_n1"
+      },
+      {
+        "id": "w14_tech_founder_n1",
+        "renderMode": "layered",
+        "bgId": "bg_supercar_showroom",
+        "characterId": "wang",
+        "emotion": "smug",
+        "speaker": "傲慢投資人",
+        "speakerRole": "villain",
+        "text": "哼，{protagonist}，憑你這點微末家底也敢跟我叫板？",
+        "next": "w14_tech_founder_n2"
+      },
+      {
+        "id": "w14_tech_founder_n2",
+        "renderMode": "layered",
+        "bgId": "bg_supercar_showroom",
+        "characterId": "partner",
+        "emotion": "determined",
+        "speaker": "{partner}",
+        "speakerRole": "partner",
+        "text": "別聽傲慢投資人胡說！{protagonist}，就算這一世從頭開始，我也會站在你這邊！",
+        "next": "w14_tech_founder_choice"
+      },
+      {
+        "id": "w14_tech_founder_choice",
+        "type": "slap_choice",
+        "prompt": "面對傲慢投資人的羞辱，動用你轉世帶來的「算力股權」展開反擊：",
+        "options": [
+          {
+            "tier": 1,
+            "style": "保底智取流",
+            "label": "憑藉前世輪迴記憶一眼看穿傲慢投資人的破綻，三言兩語反將一軍！",
+            "reqWealth": 0,
+            "next": "w14_tech_founder_res_t1"
+          },
+          {
+            "tier": 2,
+            "style": "算力股權碾壓流",
+            "label": "直接砸出海量算力股權，讓傲慢投資人引以為傲的資本瞬間變成笑話！",
+            "reqWealth": 1500,
+            "next": "w14_tech_founder_res_t2",
+            "reqWealthStartMult": 3
+          },
+          {
+            "tier": 3,
+            "style": "諸天核彈打臉",
+            "label": "引爆跨世輪迴紅利！頂級大人物親自現身替你撐腰，當場讓傲慢投資人身敗名裂！",
+            "reqWealth": 5000,
+            "next": "w14_tech_founder_res_t3",
+            "reqWealthStartMult": 10
+          }
+        ]
+      },
+      {
+        "id": "w14_tech_founder_res_t1",
+        "renderMode": "layered",
+        "bgId": "bg_supercar_showroom",
+        "characterId": "wang",
+        "emotion": "defeated",
+        "speaker": "傲慢投資人",
+        "speakerRole": "villain",
+        "text": "你、你怎麼會知道我的底細？！這次算你狠，我們走著瞧！",
+        "next": "w14_tech_founder_end"
+      },
+      {
+        "id": "w14_tech_founder_res_t2",
+        "renderMode": "layered",
+        "bgId": "bg_supercar_showroom",
+        "characterId": "wang",
+        "emotion": "shocked",
+        "speaker": "傲慢投資人",
+        "speakerRole": "villain",
+        "text": "這、這麼多算力股權？！你根本不是普通人，你到底是什麼來頭？！",
+        "next": "w14_tech_founder_end"
+      },
+      {
+        "id": "w14_tech_founder_res_t3",
+        "renderMode": "layered",
+        "bgId": "bg_supercar_showroom",
+        "characterId": "vip_boss",
+        "emotion": "respectful",
+        "speaker": "界域大人物",
+        "speakerRole": "npc",
+        "text": "恭迎{protagonist}大駕光臨！傲慢投資人有眼無珠，即刻起全界封殺，所有資源雙手奉上！",
+        "next": "w14_tech_founder_end"
+      },
+      {
+        "id": "w14_tech_founder_end",
+        "renderMode": "layered",
+        "bgId": "bg_supercar_showroom",
+        "characterId": "partner",
+        "emotion": "amazed",
+        "speaker": "{partner}",
+        "speakerRole": "partner",
+        "text": "太痛快了！帶著前世累積的算力股權降臨這個世界，簡直像開了掛一樣！",
+        "next": null
+      }
+    ]
+  },
+  {
+    "worldId": "w15_martial_arts",
+    "id": "w15_martial_arts_ep01",
+    "episodeNumber": 1,
+    "title": "國術無雙 · 初露鋒芒",
+    "subtitle": "EP01 · 武道熱血世界",
+    "nextHint": "已在「武道宗師：國術無雙」站穩腳跟！繼續累積真氣修為，或開啟下一次諸天輪迴",
+    "rewardMultiplier": 0.5,
+    "rewardWealth": 2500,
+    "nodes": [
+      {
+        "id": "w15_martial_arts_n0",
+        "renderMode": "layered",
+        "bgId": "bg_manor_ballroom",
+        "characterId": "zhao",
+        "emotion": "smug",
+        "speaker": "旁白",
+        "speakerRole": "narrator",
+        "text": "外來拳王帶人踢館砸招牌，狂言江城武界全是花拳繡腿！",
+        "next": "w15_martial_arts_n1"
+      },
+      {
+        "id": "w15_martial_arts_n1",
+        "renderMode": "layered",
+        "bgId": "bg_manor_ballroom",
+        "characterId": "zhao",
+        "emotion": "smug",
+        "speaker": "囂張拳王",
+        "speakerRole": "villain",
+        "text": "哼，{protagonist}，憑你這點微末家底也敢跟我叫板？",
+        "next": "w15_martial_arts_n2"
+      },
+      {
+        "id": "w15_martial_arts_n2",
+        "renderMode": "layered",
+        "bgId": "bg_manor_ballroom",
+        "characterId": "partner",
+        "emotion": "determined",
+        "speaker": "{partner}",
+        "speakerRole": "partner",
+        "text": "別聽囂張拳王胡說！{protagonist}，就算這一世從頭開始，我也會站在你這邊！",
+        "next": "w15_martial_arts_choice"
+      },
+      {
+        "id": "w15_martial_arts_choice",
+        "type": "slap_choice",
+        "prompt": "面對囂張拳王的羞辱，動用你轉世帶來的「真氣修為」展開反擊：",
+        "options": [
+          {
+            "tier": 1,
+            "style": "保底智取流",
+            "label": "憑藉前世輪迴記憶一眼看穿囂張拳王的破綻，三言兩語反將一軍！",
+            "reqWealth": 0,
+            "next": "w15_martial_arts_res_t1"
+          },
+          {
+            "tier": 2,
+            "style": "真氣修為碾壓流",
+            "label": "直接砸出海量真氣修為，讓囂張拳王引以為傲的資本瞬間變成笑話！",
+            "reqWealth": 1500,
+            "next": "w15_martial_arts_res_t2",
+            "reqWealthStartMult": 3
+          },
+          {
+            "tier": 3,
+            "style": "諸天核彈打臉",
+            "label": "引爆跨世輪迴紅利！頂級大人物親自現身替你撐腰，當場讓囂張拳王身敗名裂！",
+            "reqWealth": 5000,
+            "next": "w15_martial_arts_res_t3",
+            "reqWealthStartMult": 10
+          }
+        ]
+      },
+      {
+        "id": "w15_martial_arts_res_t1",
+        "renderMode": "layered",
+        "bgId": "bg_manor_ballroom",
+        "characterId": "zhao",
+        "emotion": "defeated",
+        "speaker": "囂張拳王",
+        "speakerRole": "villain",
+        "text": "你、你怎麼會知道我的底細？！這次算你狠，我們走著瞧！",
+        "next": "w15_martial_arts_end"
+      },
+      {
+        "id": "w15_martial_arts_res_t2",
+        "renderMode": "layered",
+        "bgId": "bg_manor_ballroom",
+        "characterId": "zhao",
+        "emotion": "shocked",
+        "speaker": "囂張拳王",
+        "speakerRole": "villain",
+        "text": "這、這麼多真氣修為？！你根本不是普通人，你到底是什麼來頭？！",
+        "next": "w15_martial_arts_end"
+      },
+      {
+        "id": "w15_martial_arts_res_t3",
+        "renderMode": "layered",
+        "bgId": "bg_manor_ballroom",
+        "characterId": "vip_boss",
+        "emotion": "respectful",
+        "speaker": "界域大人物",
+        "speakerRole": "npc",
+        "text": "恭迎{protagonist}大駕光臨！囂張拳王有眼無珠，即刻起全界封殺，所有資源雙手奉上！",
+        "next": "w15_martial_arts_end"
+      },
+      {
+        "id": "w15_martial_arts_end",
+        "renderMode": "layered",
+        "bgId": "bg_manor_ballroom",
+        "characterId": "partner",
+        "emotion": "amazed",
+        "speaker": "{partner}",
+        "speakerRole": "partner",
+        "text": "太痛快了！帶著前世累積的真氣修為降臨這個世界，簡直像開了掛一樣！",
+        "next": null
+      }
+    ]
+  },
+  {
+    "worldId": "w16_live_commerce",
+    "id": "w16_live_commerce_ep01",
+    "episodeNumber": 1,
+    "title": "百億銷冠傳奇 · 初露鋒芒",
+    "subtitle": "EP01 · 網紅商戰世界",
+    "nextHint": "已在「直播帶貨：百億銷冠傳奇」站穩腳跟！繼續累積帶貨流量，或開啟下一次諸天輪迴",
+    "rewardMultiplier": 0.5,
+    "rewardWealth": 2500,
+    "nodes": [
+      {
+        "id": "w16_live_commerce_n0",
+        "renderMode": "layered",
+        "bgId": "bg_luxury_mall",
+        "characterId": "snob_staff",
+        "emotion": "smug",
+        "speaker": "旁白",
+        "speakerRole": "narrator",
+        "text": "黑心經紀人惡意雪藏你的帳號，還想用天價違約金逼你退網！",
+        "next": "w16_live_commerce_n1"
+      },
+      {
+        "id": "w16_live_commerce_n1",
+        "renderMode": "layered",
+        "bgId": "bg_luxury_mall",
+        "characterId": "snob_staff",
+        "emotion": "smug",
+        "speaker": "黑心經紀人",
+        "speakerRole": "villain",
+        "text": "哼，{protagonist}，憑你這點微末家底也敢跟我叫板？",
+        "next": "w16_live_commerce_n2"
+      },
+      {
+        "id": "w16_live_commerce_n2",
+        "renderMode": "layered",
+        "bgId": "bg_luxury_mall",
+        "characterId": "partner",
+        "emotion": "determined",
+        "speaker": "{partner}",
+        "speakerRole": "partner",
+        "text": "別聽黑心經紀人胡說！{protagonist}，就算這一世從頭開始，我也會站在你這邊！",
+        "next": "w16_live_commerce_choice"
+      },
+      {
+        "id": "w16_live_commerce_choice",
+        "type": "slap_choice",
+        "prompt": "面對黑心經紀人的羞辱，動用你轉世帶來的「帶貨流量」展開反擊：",
+        "options": [
+          {
+            "tier": 1,
+            "style": "保底智取流",
+            "label": "憑藉前世輪迴記憶一眼看穿黑心經紀人的破綻，三言兩語反將一軍！",
+            "reqWealth": 0,
+            "next": "w16_live_commerce_res_t1"
+          },
+          {
+            "tier": 2,
+            "style": "帶貨流量碾壓流",
+            "label": "直接砸出海量帶貨流量，讓黑心經紀人引以為傲的資本瞬間變成笑話！",
+            "reqWealth": 1500,
+            "next": "w16_live_commerce_res_t2",
+            "reqWealthStartMult": 3
+          },
+          {
+            "tier": 3,
+            "style": "諸天核彈打臉",
+            "label": "引爆跨世輪迴紅利！頂級大人物親自現身替你撐腰，當場讓黑心經紀人身敗名裂！",
+            "reqWealth": 5000,
+            "next": "w16_live_commerce_res_t3",
+            "reqWealthStartMult": 10
+          }
+        ]
+      },
+      {
+        "id": "w16_live_commerce_res_t1",
+        "renderMode": "layered",
+        "bgId": "bg_luxury_mall",
+        "characterId": "snob_staff",
+        "emotion": "defeated",
+        "speaker": "黑心經紀人",
+        "speakerRole": "villain",
+        "text": "你、你怎麼會知道我的底細？！這次算你狠，我們走著瞧！",
+        "next": "w16_live_commerce_end"
+      },
+      {
+        "id": "w16_live_commerce_res_t2",
+        "renderMode": "layered",
+        "bgId": "bg_luxury_mall",
+        "characterId": "snob_staff",
+        "emotion": "shocked",
+        "speaker": "黑心經紀人",
+        "speakerRole": "villain",
+        "text": "這、這麼多帶貨流量？！你根本不是普通人，你到底是什麼來頭？！",
+        "next": "w16_live_commerce_end"
+      },
+      {
+        "id": "w16_live_commerce_res_t3",
+        "renderMode": "layered",
+        "bgId": "bg_luxury_mall",
+        "characterId": "vip_boss",
+        "emotion": "respectful",
+        "speaker": "界域大人物",
+        "speakerRole": "npc",
+        "text": "恭迎{protagonist}大駕光臨！黑心經紀人有眼無珠，即刻起全界封殺，所有資源雙手奉上！",
+        "next": "w16_live_commerce_end"
+      },
+      {
+        "id": "w16_live_commerce_end",
+        "renderMode": "layered",
+        "bgId": "bg_luxury_mall",
+        "characterId": "partner",
+        "emotion": "amazed",
+        "speaker": "{partner}",
+        "speakerRole": "partner",
+        "text": "太痛快了！帶著前世累積的帶貨流量降臨這個世界，簡直像開了掛一樣！",
+        "next": null
+      }
+    ]
+  },
+  {
+    "worldId": "w17_racing_god",
+    "id": "w17_racing_god_ep01",
+    "episodeNumber": 1,
+    "title": "地下賽車帝王 · 初露鋒芒",
+    "subtitle": "EP01 · 極速飆車世界",
+    "nextHint": "已在「秋名車神：地下賽車帝王」站穩腳跟！繼續累積改裝點數，或開啟下一次諸天輪迴",
+    "rewardMultiplier": 0.5,
+    "rewardWealth": 2500,
+    "nodes": [
+      {
+        "id": "w17_racing_god_n0",
+        "renderMode": "layered",
+        "bgId": "bg_supercar_showroom",
+        "characterId": "snob_rich",
+        "emotion": "smug",
+        "speaker": "旁白",
+        "speakerRole": "narrator",
+        "text": "車隊少主開著千萬超跑堵住你的車庫，賭輸了要你把車當場砸毀！",
+        "next": "w17_racing_god_n1"
+      },
+      {
+        "id": "w17_racing_god_n1",
+        "renderMode": "layered",
+        "bgId": "bg_supercar_showroom",
+        "characterId": "snob_rich",
+        "emotion": "smug",
+        "speaker": "狂妄車隊少主",
+        "speakerRole": "villain",
+        "text": "哼，{protagonist}，憑你這點微末家底也敢跟我叫板？",
+        "next": "w17_racing_god_n2"
+      },
+      {
+        "id": "w17_racing_god_n2",
+        "renderMode": "layered",
+        "bgId": "bg_supercar_showroom",
+        "characterId": "partner",
+        "emotion": "determined",
+        "speaker": "{partner}",
+        "speakerRole": "partner",
+        "text": "別聽狂妄車隊少主胡說！{protagonist}，就算這一世從頭開始，我也會站在你這邊！",
+        "next": "w17_racing_god_choice"
+      },
+      {
+        "id": "w17_racing_god_choice",
+        "type": "slap_choice",
+        "prompt": "面對狂妄車隊少主的羞辱，動用你轉世帶來的「改裝點數」展開反擊：",
+        "options": [
+          {
+            "tier": 1,
+            "style": "保底智取流",
+            "label": "憑藉前世輪迴記憶一眼看穿狂妄車隊少主的破綻，三言兩語反將一軍！",
+            "reqWealth": 0,
+            "next": "w17_racing_god_res_t1"
+          },
+          {
+            "tier": 2,
+            "style": "改裝點數碾壓流",
+            "label": "直接砸出海量改裝點數，讓狂妄車隊少主引以為傲的資本瞬間變成笑話！",
+            "reqWealth": 1500,
+            "next": "w17_racing_god_res_t2",
+            "reqWealthStartMult": 3
+          },
+          {
+            "tier": 3,
+            "style": "諸天核彈打臉",
+            "label": "引爆跨世輪迴紅利！頂級大人物親自現身替你撐腰，當場讓狂妄車隊少主身敗名裂！",
+            "reqWealth": 5000,
+            "next": "w17_racing_god_res_t3",
+            "reqWealthStartMult": 10
+          }
+        ]
+      },
+      {
+        "id": "w17_racing_god_res_t1",
+        "renderMode": "layered",
+        "bgId": "bg_supercar_showroom",
+        "characterId": "snob_rich",
+        "emotion": "defeated",
+        "speaker": "狂妄車隊少主",
+        "speakerRole": "villain",
+        "text": "你、你怎麼會知道我的底細？！這次算你狠，我們走著瞧！",
+        "next": "w17_racing_god_end"
+      },
+      {
+        "id": "w17_racing_god_res_t2",
+        "renderMode": "layered",
+        "bgId": "bg_supercar_showroom",
+        "characterId": "snob_rich",
+        "emotion": "shocked",
+        "speaker": "狂妄車隊少主",
+        "speakerRole": "villain",
+        "text": "這、這麼多改裝點數？！你根本不是普通人，你到底是什麼來頭？！",
+        "next": "w17_racing_god_end"
+      },
+      {
+        "id": "w17_racing_god_res_t3",
+        "renderMode": "layered",
+        "bgId": "bg_supercar_showroom",
+        "characterId": "vip_boss",
+        "emotion": "respectful",
+        "speaker": "界域大人物",
+        "speakerRole": "npc",
+        "text": "恭迎{protagonist}大駕光臨！狂妄車隊少主有眼無珠，即刻起全界封殺，所有資源雙手奉上！",
+        "next": "w17_racing_god_end"
+      },
+      {
+        "id": "w17_racing_god_end",
+        "renderMode": "layered",
+        "bgId": "bg_supercar_showroom",
+        "characterId": "partner",
+        "emotion": "amazed",
+        "speaker": "{partner}",
+        "speakerRole": "partner",
+        "text": "太痛快了！帶著前世累積的改裝點數降臨這個世界，簡直像開了掛一樣！",
+        "next": null
+      }
+    ]
+  },
+  {
+    "worldId": "w18_real_estate",
+    "id": "w18_real_estate_ep01",
+    "episodeNumber": 1,
+    "title": "舊城改造之王 · 初露鋒芒",
+    "subtitle": "EP01 · 地產逆襲世界",
+    "nextHint": "已在「地產大亨：舊城改造之王」站穩腳跟！繼續累積地契資產，或開啟下一次諸天輪迴",
+    "rewardMultiplier": 0.5,
+    "rewardWealth": 2500,
+    "nodes": [
+      {
+        "id": "w18_real_estate_n0",
+        "renderMode": "layered",
+        "bgId": "bg_night_street",
+        "characterId": "wang",
+        "emotion": "smug",
+        "speaker": "旁白",
+        "speakerRole": "narrator",
+        "text": "黑心開發商想低價強拆老街，還威脅讓你拿不到半毛補償款！",
+        "next": "w18_real_estate_n1"
+      },
+      {
+        "id": "w18_real_estate_n1",
+        "renderMode": "layered",
+        "bgId": "bg_night_street",
+        "characterId": "wang",
+        "emotion": "smug",
+        "speaker": "黑心開發商",
+        "speakerRole": "villain",
+        "text": "哼，{protagonist}，憑你這點微末家底也敢跟我叫板？",
+        "next": "w18_real_estate_n2"
+      },
+      {
+        "id": "w18_real_estate_n2",
+        "renderMode": "layered",
+        "bgId": "bg_night_street",
+        "characterId": "partner",
+        "emotion": "determined",
+        "speaker": "{partner}",
+        "speakerRole": "partner",
+        "text": "別聽黑心開發商胡說！{protagonist}，就算這一世從頭開始，我也會站在你這邊！",
+        "next": "w18_real_estate_choice"
+      },
+      {
+        "id": "w18_real_estate_choice",
+        "type": "slap_choice",
+        "prompt": "面對黑心開發商的羞辱，動用你轉世帶來的「地契資產」展開反擊：",
+        "options": [
+          {
+            "tier": 1,
+            "style": "保底智取流",
+            "label": "憑藉前世輪迴記憶一眼看穿黑心開發商的破綻，三言兩語反將一軍！",
+            "reqWealth": 0,
+            "next": "w18_real_estate_res_t1"
+          },
+          {
+            "tier": 2,
+            "style": "地契資產碾壓流",
+            "label": "直接砸出海量地契資產，讓黑心開發商引以為傲的資本瞬間變成笑話！",
+            "reqWealth": 1500,
+            "next": "w18_real_estate_res_t2",
+            "reqWealthStartMult": 3
+          },
+          {
+            "tier": 3,
+            "style": "諸天核彈打臉",
+            "label": "引爆跨世輪迴紅利！頂級大人物親自現身替你撐腰，當場讓黑心開發商身敗名裂！",
+            "reqWealth": 5000,
+            "next": "w18_real_estate_res_t3",
+            "reqWealthStartMult": 10
+          }
+        ]
+      },
+      {
+        "id": "w18_real_estate_res_t1",
+        "renderMode": "layered",
+        "bgId": "bg_night_street",
+        "characterId": "wang",
+        "emotion": "defeated",
+        "speaker": "黑心開發商",
+        "speakerRole": "villain",
+        "text": "你、你怎麼會知道我的底細？！這次算你狠，我們走著瞧！",
+        "next": "w18_real_estate_end"
+      },
+      {
+        "id": "w18_real_estate_res_t2",
+        "renderMode": "layered",
+        "bgId": "bg_night_street",
+        "characterId": "wang",
+        "emotion": "shocked",
+        "speaker": "黑心開發商",
+        "speakerRole": "villain",
+        "text": "這、這麼多地契資產？！你根本不是普通人，你到底是什麼來頭？！",
+        "next": "w18_real_estate_end"
+      },
+      {
+        "id": "w18_real_estate_res_t3",
+        "renderMode": "layered",
+        "bgId": "bg_night_street",
+        "characterId": "vip_boss",
+        "emotion": "respectful",
+        "speaker": "界域大人物",
+        "speakerRole": "npc",
+        "text": "恭迎{protagonist}大駕光臨！黑心開發商有眼無珠，即刻起全界封殺，所有資源雙手奉上！",
+        "next": "w18_real_estate_end"
+      },
+      {
+        "id": "w18_real_estate_end",
+        "renderMode": "layered",
+        "bgId": "bg_night_street",
+        "characterId": "partner",
+        "emotion": "amazed",
+        "speaker": "{partner}",
+        "speakerRole": "partner",
+        "text": "太痛快了！帶著前世累積的地契資產降臨這個世界，簡直像開了掛一樣！",
+        "next": null
+      }
+    ]
+  },
+  {
+    "worldId": "w19_interstellar",
+    "id": "w19_interstellar_ep01",
+    "episodeNumber": 1,
+    "title": "銀河貿易帝國 · 初露鋒芒",
+    "subtitle": "EP01 · 星際科幻世界",
+    "nextHint": "已在「星際艦長：銀河貿易帝國」站穩腳跟！繼續累積星際能源，或開啟下一次諸天輪迴",
+    "rewardMultiplier": 0.5,
+    "rewardWealth": 2500,
+    "nodes": [
+      {
+        "id": "w19_interstellar_n0",
+        "renderMode": "layered",
+        "bgId": "bg_night_street",
+        "characterId": "su_elder",
+        "emotion": "smug",
+        "speaker": "旁白",
+        "speakerRole": "narrator",
+        "text": "星際海關總長故意扣押你的貨船，嘲笑邊境星系來的土包子也敢跑星際貿易！",
+        "next": "w19_interstellar_n1"
+      },
+      {
+        "id": "w19_interstellar_n1",
+        "renderMode": "layered",
+        "bgId": "bg_night_street",
+        "characterId": "su_elder",
+        "emotion": "smug",
+        "speaker": "星際海關總長",
+        "speakerRole": "villain",
+        "text": "哼，{protagonist}，憑你這點微末家底也敢跟我叫板？",
+        "next": "w19_interstellar_n2"
+      },
+      {
+        "id": "w19_interstellar_n2",
+        "renderMode": "layered",
+        "bgId": "bg_night_street",
+        "characterId": "partner",
+        "emotion": "determined",
+        "speaker": "{partner}",
+        "speakerRole": "partner",
+        "text": "別聽星際海關總長胡說！{protagonist}，就算這一世從頭開始，我也會站在你這邊！",
+        "next": "w19_interstellar_choice"
+      },
+      {
+        "id": "w19_interstellar_choice",
+        "type": "slap_choice",
+        "prompt": "面對星際海關總長的羞辱，動用你轉世帶來的「星際能源」展開反擊：",
+        "options": [
+          {
+            "tier": 1,
+            "style": "保底智取流",
+            "label": "憑藉前世輪迴記憶一眼看穿星際海關總長的破綻，三言兩語反將一軍！",
+            "reqWealth": 0,
+            "next": "w19_interstellar_res_t1"
+          },
+          {
+            "tier": 2,
+            "style": "星際能源碾壓流",
+            "label": "直接砸出海量星際能源，讓星際海關總長引以為傲的資本瞬間變成笑話！",
+            "reqWealth": 1500,
+            "next": "w19_interstellar_res_t2",
+            "reqWealthStartMult": 3
+          },
+          {
+            "tier": 3,
+            "style": "諸天核彈打臉",
+            "label": "引爆跨世輪迴紅利！頂級大人物親自現身替你撐腰，當場讓星際海關總長身敗名裂！",
+            "reqWealth": 5000,
+            "next": "w19_interstellar_res_t3",
+            "reqWealthStartMult": 10
+          }
+        ]
+      },
+      {
+        "id": "w19_interstellar_res_t1",
+        "renderMode": "layered",
+        "bgId": "bg_night_street",
+        "characterId": "su_elder",
+        "emotion": "defeated",
+        "speaker": "星際海關總長",
+        "speakerRole": "villain",
+        "text": "你、你怎麼會知道我的底細？！這次算你狠，我們走著瞧！",
+        "next": "w19_interstellar_end"
+      },
+      {
+        "id": "w19_interstellar_res_t2",
+        "renderMode": "layered",
+        "bgId": "bg_night_street",
+        "characterId": "su_elder",
+        "emotion": "shocked",
+        "speaker": "星際海關總長",
+        "speakerRole": "villain",
+        "text": "這、這麼多星際能源？！你根本不是普通人，你到底是什麼來頭？！",
+        "next": "w19_interstellar_end"
+      },
+      {
+        "id": "w19_interstellar_res_t3",
+        "renderMode": "layered",
+        "bgId": "bg_night_street",
+        "characterId": "vip_boss",
+        "emotion": "respectful",
+        "speaker": "界域大人物",
+        "speakerRole": "npc",
+        "text": "恭迎{protagonist}大駕光臨！星際海關總長有眼無珠，即刻起全界封殺，所有資源雙手奉上！",
+        "next": "w19_interstellar_end"
+      },
+      {
+        "id": "w19_interstellar_end",
+        "renderMode": "layered",
+        "bgId": "bg_night_street",
+        "characterId": "partner",
+        "emotion": "amazed",
+        "speaker": "{partner}",
+        "speakerRole": "partner",
+        "text": "太痛快了！帶著前世累積的星際能源降臨這個世界，簡直像開了掛一樣！",
+        "next": null
+      }
+    ]
+  },
+  {
+    "worldId": "w20_reborn_80s",
+    "id": "w20_reborn_80s_ep01",
+    "episodeNumber": 1,
+    "title": "擺攤成首富 · 初露鋒芒",
+    "subtitle": "EP01 · 年代重生世界",
+    "nextHint": "已在「重返八零：擺攤成首富」站穩腳跟！繼續累積時代紅利，或開啟下一次諸天輪迴",
+    "rewardMultiplier": 0.5,
+    "rewardWealth": 2500,
+    "nodes": [
+      {
+        "id": "w20_reborn_80s_n0",
+        "renderMode": "layered",
+        "bgId": "bg_night_street",
+        "characterId": "wang",
+        "emotion": "smug",
+        "speaker": "旁白",
+        "speakerRole": "narrator",
+        "text": "批發市場惡霸聯合漲價斷你的貨源，還笑你這輩子只配在街邊喝西北風！",
+        "next": "w20_reborn_80s_n1"
+      },
+      {
+        "id": "w20_reborn_80s_n1",
+        "renderMode": "layered",
+        "bgId": "bg_night_street",
+        "characterId": "wang",
+        "emotion": "smug",
+        "speaker": "勢利批發商",
+        "speakerRole": "villain",
+        "text": "哼，{protagonist}，憑你這點微末家底也敢跟我叫板？",
+        "next": "w20_reborn_80s_n2"
+      },
+      {
+        "id": "w20_reborn_80s_n2",
+        "renderMode": "layered",
+        "bgId": "bg_night_street",
+        "characterId": "partner",
+        "emotion": "determined",
+        "speaker": "{partner}",
+        "speakerRole": "partner",
+        "text": "別聽勢利批發商胡說！{protagonist}，就算這一世從頭開始，我也會站在你這邊！",
+        "next": "w20_reborn_80s_choice"
+      },
+      {
+        "id": "w20_reborn_80s_choice",
+        "type": "slap_choice",
+        "prompt": "面對勢利批發商的羞辱，動用你轉世帶來的「時代紅利」展開反擊：",
+        "options": [
+          {
+            "tier": 1,
+            "style": "保底智取流",
+            "label": "憑藉前世輪迴記憶一眼看穿勢利批發商的破綻，三言兩語反將一軍！",
+            "reqWealth": 0,
+            "next": "w20_reborn_80s_res_t1"
+          },
+          {
+            "tier": 2,
+            "style": "時代紅利碾壓流",
+            "label": "直接砸出海量時代紅利，讓勢利批發商引以為傲的資本瞬間變成笑話！",
+            "reqWealth": 1500,
+            "next": "w20_reborn_80s_res_t2",
+            "reqWealthStartMult": 3
+          },
+          {
+            "tier": 3,
+            "style": "諸天核彈打臉",
+            "label": "引爆跨世輪迴紅利！頂級大人物親自現身替你撐腰，當場讓勢利批發商身敗名裂！",
+            "reqWealth": 5000,
+            "next": "w20_reborn_80s_res_t3",
+            "reqWealthStartMult": 10
+          }
+        ]
+      },
+      {
+        "id": "w20_reborn_80s_res_t1",
+        "renderMode": "layered",
+        "bgId": "bg_night_street",
+        "characterId": "wang",
+        "emotion": "defeated",
+        "speaker": "勢利批發商",
+        "speakerRole": "villain",
+        "text": "你、你怎麼會知道我的底細？！這次算你狠，我們走著瞧！",
+        "next": "w20_reborn_80s_end"
+      },
+      {
+        "id": "w20_reborn_80s_res_t2",
+        "renderMode": "layered",
+        "bgId": "bg_night_street",
+        "characterId": "wang",
+        "emotion": "shocked",
+        "speaker": "勢利批發商",
+        "speakerRole": "villain",
+        "text": "這、這麼多時代紅利？！你根本不是普通人，你到底是什麼來頭？！",
+        "next": "w20_reborn_80s_end"
+      },
+      {
+        "id": "w20_reborn_80s_res_t3",
+        "renderMode": "layered",
+        "bgId": "bg_night_street",
+        "characterId": "vip_boss",
+        "emotion": "respectful",
+        "speaker": "界域大人物",
+        "speakerRole": "npc",
+        "text": "恭迎{protagonist}大駕光臨！勢利批發商有眼無珠，即刻起全界封殺，所有資源雙手奉上！",
+        "next": "w20_reborn_80s_end"
+      },
+      {
+        "id": "w20_reborn_80s_end",
+        "renderMode": "layered",
+        "bgId": "bg_night_street",
+        "characterId": "partner",
+        "emotion": "amazed",
+        "speaker": "{partner}",
+        "speakerRole": "partner",
+        "text": "太痛快了！帶著前世累積的時代紅利降臨這個世界，簡直像開了掛一樣！",
+        "next": null
+      }
+    ]
   }
 ]
