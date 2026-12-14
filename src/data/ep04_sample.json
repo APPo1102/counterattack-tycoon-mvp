@@ -1,0 +1,134 @@
+{
+  "id": "ep04",
+  "episodeNumber": 4,
+  "title": "拍賣會上的天價打臉",
+  "subtitle": "EP04 · 江城頂級拍賣行",
+  "nextHint": "拍下傳世玉佩後，下一站前往「仁和私人醫院」揭穿假神醫",
+  "rewardMultiplier": 0.8,
+  "rewardWealth": 35000,
+  "nodes": [
+    {
+      "id": "ep04_n1",
+      "renderMode": "layered",
+      "bgId": "bg_auction_house",
+      "characterId": "snob_rich",
+      "speaker": "勢利富二代",
+      "speakerRole": "villain",
+      "emotion": "smug",
+      "text": "這件明代玉佩起拍價五百萬，{protagonist}，你連進場的保證金都是借的吧？別舉牌丟人現眼了！",
+      "next": "ep04_n2"
+    },
+    {
+      "id": "ep04_n2",
+      "renderMode": "layered",
+      "bgId": "bg_auction_house",
+      "characterId": "partner",
+      "speaker": "{partner}",
+      "speakerRole": "partner",
+      "emotion": "determined",
+      "text": "這塊玉佩對我家族意義重大，我就算抵押工作室也要拍下來！",
+      "next": "ep04_mid_choice"
+    },
+    {
+      "id": "ep04_mid_choice",
+      "type": "bond_choice",
+      "prompt": "{partner}為了拍回家族遺物準備抵押工作室，你要怎麼表態？",
+      "options": [
+        {
+          "id": "ep04_bond_1",
+          "label": "按住{partner}的舉牌手：「放心坐著，這場拍賣會今天我包場。」",
+          "bondGain": 25,
+          "next": "ep04_n3"
+        },
+        {
+          "id": "ep04_bond_2",
+          "label": "輕笑低語：「工作室留著，玉佩算我送你的見面禮。」",
+          "bondGain": 30,
+          "next": "ep04_n3"
+        }
+      ]
+    },
+    {
+      "id": "ep04_n3",
+      "renderMode": "layered",
+      "bgId": "bg_auction_house",
+      "characterId": "snob_rich",
+      "speaker": "勢利富二代",
+      "speakerRole": "villain",
+      "emotion": "smug",
+      "text": "哈哈哈哈！包場？我出兩千萬！你有種就點天燈啊！",
+      "next": "ep04_choice"
+    },
+    {
+      "id": "ep04_choice",
+      "type": "slap_choice",
+      "prompt": "勢利富二代把價格抬到兩千萬挑釁全場，請選擇你的反擊層級：",
+      "options": [
+        {
+          "tier": 1,
+          "style": "保底智取流",
+          "label": "當眾指出他剛才競拍的另一件古董是贗品，讓他資金鏈斷裂被迫棄標。",
+          "reqWealth": 0,
+          "next": "ep04_res_t1"
+        },
+        {
+          "tier": 2,
+          "style": "財力碾壓流",
+          "label": "直接舉牌喊出五千萬「點天燈」，全場無人敢跟價！",
+          "reqWealth": 250000,
+          "next": "ep04_res_t2"
+        },
+        {
+          "tier": 3,
+          "style": "核彈級打臉",
+          "label": "秦秘書上台宣布星河財團剛收購整間拍賣行，本場所有拍品免費贈予{partner}！",
+          "reqWealth": 600000,
+          "next": "ep04_res_t3"
+        }
+      ]
+    },
+    {
+      "id": "ep04_res_t1",
+      "renderMode": "layered",
+      "bgId": "bg_auction_house",
+      "characterId": "snob_rich",
+      "speaker": "勢利富二代",
+      "speakerRole": "villain",
+      "emotion": "defeated",
+      "text": "什、什麼？！我剛買的青花瓷是假的？！這場我不拍了，算你狠！",
+      "next": "ep04_end"
+    },
+    {
+      "id": "ep04_res_t2",
+      "renderMode": "layered",
+      "bgId": "bg_auction_house",
+      "characterId": "snob_rich",
+      "speaker": "勢利富二代",
+      "speakerRole": "villain",
+      "emotion": "shocked",
+      "text": "五、五千萬點天燈？！你到底是什麼來頭？！",
+      "next": "ep04_end"
+    },
+    {
+      "id": "ep04_res_t3",
+      "renderMode": "cg",
+      "shotId": "ep04_slap_nuke",
+      "speaker": "秦秘書",
+      "speakerRole": "npc",
+      "emotion": "respectful",
+      "text": "各位來賓，星河財團已全資收購本拍賣行！這件明代玉佩，總裁直接贈予{partner}！",
+      "next": "ep04_end"
+    },
+    {
+      "id": "ep04_end",
+      "renderMode": "layered",
+      "bgId": "bg_auction_house",
+      "characterId": "partner",
+      "speaker": "{partner}",
+      "speakerRole": "partner",
+      "emotion": "amazed",
+      "text": "你竟然真的把家族玉佩拿回來了……我越來越看不透你了。",
+      "next": null
+    }
+  ]
+}

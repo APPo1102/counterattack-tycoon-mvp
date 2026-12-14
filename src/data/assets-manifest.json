@@ -1,0 +1,129 @@
+{
+  "backgrounds": [
+    {
+      "id": "bg_banquet_hall",
+      "name": "雲頂私宴廳",
+      "path": "public/images/backgrounds/bg_banquet_hall.webp"
+    },
+    {
+      "id": "bg_supercar_showroom",
+      "name": "星輝超跑旗艦館",
+      "path": "public/images/backgrounds/bg_supercar_showroom.webp"
+    },
+    {
+      "id": "bg_manor_ballroom",
+      "name": "蘇氏莊園宴會廳",
+      "path": "public/images/backgrounds/bg_manor_ballroom.webp"
+    },
+    {
+      "id": "bg_auction_house",
+      "name": "江城頂級拍賣行",
+      "path": "public/images/backgrounds/bg_auction_house.webp"
+    },
+    {
+      "id": "bg_luxury_mall",
+      "name": "星光奢華精品專櫃",
+      "path": "public/images/backgrounds/bg_luxury_mall.webp"
+    },
+    {
+      "id": "bg_vip_hospital",
+      "name": "仁和私人醫院VIP層",
+      "path": "public/images/backgrounds/bg_vip_hospital.webp"
+    },
+    {
+      "id": "bg_night_street",
+      "name": "江城霓虹夜街",
+      "path": "public/images/backgrounds/bg_night_street.webp"
+    }
+  ],
+  "characters": [
+    {
+      "id": "protagonist",
+      "name": "{protagonist}",
+      "emotions": [
+        "calm",
+        "smirk",
+        "serious",
+        "dominant"
+      ]
+    },
+    {
+      "id": "partner",
+      "name": "{partner}",
+      "emotions": [
+        "determined",
+        "touched",
+        "angry",
+        "amazed"
+      ]
+    },
+    {
+      "id": "zhao",
+      "name": "趙少",
+      "emotions": [
+        "smug",
+        "shocked",
+        "defeated",
+        "flatter"
+      ]
+    },
+    {
+      "id": "wang",
+      "name": "王經理",
+      "emotions": [
+        "smug",
+        "shocked",
+        "defeated",
+        "flatter"
+      ]
+    },
+    {
+      "id": "su_elder",
+      "name": "蘇家代表",
+      "emotions": [
+        "smug",
+        "shocked",
+        "defeated",
+        "flatter"
+      ]
+    },
+    {
+      "id": "qin_sec",
+      "name": "秦秘書",
+      "emotions": [
+        "calm",
+        "serious",
+        "respectful"
+      ]
+    },
+    {
+      "id": "snob_rich",
+      "name": "勢利富二代",
+      "emotions": [
+        "smug",
+        "shocked",
+        "defeated",
+        "flatter"
+      ]
+    },
+    {
+      "id": "snob_staff",
+      "name": "勢利眼專員",
+      "emotions": [
+        "smug",
+        "shocked",
+        "defeated",
+        "flatter"
+      ]
+    },
+    {
+      "id": "vip_boss",
+      "name": "頂級大人物",
+      "emotions": [
+        "calm",
+        "respectful",
+        "angry"
+      ]
+    }
+  ]
+}

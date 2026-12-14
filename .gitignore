@@ -6,3 +6,7 @@ dist/
 *.zip
 Gemini_Generated_Image_*.jpeg
 gemini-code-*.py
+
+# python bytecode
+__pycache__/
+*.pyc

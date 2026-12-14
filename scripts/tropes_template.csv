@@ -1,0 +1,4 @@
+episodeNumber,id,title,subtitle,bgId,villainId,villainName,tier2Wealth,tier3Wealth,rewardWealth,rewardMultiplier,coreConflict,nukeSlapIdea
+4,ep04,拍賣會上的天價打臉,EP04 · 江城頂級拍賣行,bg_auction_house,snob_rich,勢利富二代,250000,600000,35000,0.8,反派嘲諷主角買不起搭檔的家族玉佩,星河財團直接收購整間拍賣行把玉佩送給搭檔
+5,ep05,精品專櫃的勢利眼,EP05 · 星光奢華精品專櫃,bg_luxury_mall,snob_staff,勢利眼專員,500000,1200000,65000,1.0,專櫃銷售看不起主角穿著不讓搭檔試穿高定禮服,品牌全球總裁親臨鞠躬並把整間旗艦店送給搭檔
+6,ep06,私人醫院的權貴插隊,EP06 · 仁和私人醫院VIP層,bg_vip_hospital,snob_rich,勢利富二代,1000000,2500000,120000,1.2,反派仗著院董關係強佔搭檔家人的VIP病房,主角亮出醫院最大股東身份當場開除院董並安排頂級醫療團隊

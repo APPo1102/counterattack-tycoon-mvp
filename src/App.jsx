@@ -12,13 +12,13 @@ import {
   CreditCard,
   ArrowLeft,
   TrendingUp,
-  Image as ImageIcon,
   CheckCircle2,
   X,
 } from 'lucide-react';
 import episodesData from './data/episodes.json';
 import { useGameStore, ROUTE_PROFILES, getUpgradeCost, calcIncomePerSec } from './store/useGameStore';
-import { getCandidateImageUrls, preloadShotImage } from './utils/imageLoader';
+import { preloadShotImage } from './utils/imageLoader';
+import SceneRenderer from './components/SceneRenderer';
 
 function formatMoney(num) {
   if (num >= 1e8) return `${(num / 1e8).toFixed(2)} 億`;
@@ -32,44 +32,6 @@ function interpolateText(text, route) {
     .replaceAll('{protagonist}', p.protagonist)
     .replaceAll('{partner}', p.partner)
     .replaceAll('{pronoun}', p.pronoun);
-}
-
-function LocalShotImage({ shotId, route, artStyle, cinemaMode }) {
-  const candidates = useMemo(() => getCandidateImageUrls(shotId, route, artStyle), [shotId, route, artStyle]);
-  const [idx, setIdx] = useState(0);
-  const [failedAll, setFailedAll] = useState(false);
-
-  useEffect(() => {
-    setIdx(0);
-    setFailedAll(false);
-  }, [shotId, route, artStyle]);
-
-  const handleError = () => {
-    if (idx + 1 < candidates.length) setIdx(idx + 1);
-    else setFailedAll(true);
-  };
-
-  if (failedAll || candidates.length === 0) {
-    return (
-      <div className="absolute inset-0 flex flex-col items-center justify-center bg-gradient-to-b from-[#1a1408] via-[#0d0d12] to-black px-6 text-center">
-        <ImageIcon className="h-10 w-10 text-amber-500/40" />
-        <div className="mt-3 text-[11px] font-bold tracking-[0.3em] text-amber-400/70">STATIC SCENE PLACEHOLDER</div>
-        <div className="mt-2 break-all font-mono text-[10px] text-zinc-500">
-          public/images/{route}/{artStyle}/{shotId}.webp
-        </div>
-      </div>
-    );
-  }
-
-  return (
-    <img
-      key={`${shotId}-${idx}`}
-      src={candidates[idx]}
-      alt={shotId}
-      onError={handleError}
-      className={`absolute inset-0 h-full w-full object-cover ${cinemaMode ? 'animate-ken-burns' : ''}`}
-    />
-  );
 }
 
 export default function App() {
@@ -107,6 +69,18 @@ export default function App() {
     if (!store.currentNodeId) return null;
     return currentEpisode.nodes.find((n) => n.id === store.currentNodeId) || null;
   }, [currentEpisode, store.currentNodeId]);
+
+  // Choice nodes carry no artwork; keep showing the nearest earlier scene behind the overlay.
+  const visualNode = useMemo(() => {
+    if (!currentNode) return null;
+    if (currentNode.shotId || currentNode.bgId) return currentNode;
+    const idx = currentEpisode.nodes.findIndex((n) => n.id === currentNode.id);
+    for (let i = idx - 1; i >= 0; i--) {
+      const n = currentEpisode.nodes[i];
+      if (n.shotId || n.bgId) return n;
+    }
+    return currentNode;
+  }, [currentEpisode, currentNode]);
 
   useEffect(() => {
     if (store.viewMode !== 'STORY' || !currentNode) return;
@@ -277,8 +251,8 @@ export default function App() {
                 if (store.storyDisplayMode === 'dialogue') advanceNode();
               }}
             >
-              <LocalShotImage
-                shotId={currentNode?.shotId || 'ep01_banquet_mock'}
+              <SceneRenderer
+                node={visualNode}
                 route={store.route}
                 artStyle={store.artStyle}
                 cinemaMode={store.storyDisplayMode === 'cinema'}
